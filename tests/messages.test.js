@@ -24,6 +24,14 @@ test("l'assistant envoie seul, puis répond à un invité", async () => {
   assert.match(reponse.objet, /^Re : /);
 });
 
+test("l'assistant relance un invité par SMS", async () => {
+  await appeler('/api/invites/invite-1/sms', { methode: 'POST' });
+  const [message] = await boite();
+  assert.equal(message.envoi, 'sms');
+  assert.match(message.a, /Bastien Moreau, 06/);
+  assert.match(message.corps, /Bonjour Bastien/);
+});
+
 test('une relance prend le prénom et la personne fêtée', async () => {
   const { json } = await appeler('/api/equipe/relances/relance-j10/envoyer', { corps: { discours: 'retraite-1' } });
   assert.match(json.corps, /Bonjour Nadia/);

@@ -42,7 +42,8 @@ function recu({ recu: { texte } }) {
 
 const envoi = () => new FormData(formulaire).get('envoi');
 function nommerBouton() {
-  if (envoi() === 'assistant') $('#agir').textContent = "Laisser l'assistant écrire et envoyer";
+  if (envoi() === 'sms') $('#agir').textContent = "Laisser l'assistant envoyer le SMS";
+  else if (envoi() === 'assistant') $('#agir').textContent = "Laisser l'assistant écrire et envoyer";
   else $('#agir').textContent = $('#brouillon').hidden ? 'Préparer le message' : "J'ai relu, envoyer";
 }
 
@@ -64,7 +65,9 @@ formulaire.addEventListener('submit', async (e) => {
   const adresse = `/api/invites/${choisi.id}`;
   const brouillonPret = !$('#brouillon').hidden;
   await pendant($('#agir'), "L'assistant écrit…", async () => {
-    if (envoi() === 'assistant') {
+    if (envoi() === 'sms') {
+      await api(`${adresse}/sms`, { methode: 'POST' });
+    } else if (envoi() === 'assistant') {
       await api(`${adresse}/deleguer`, { methode: 'POST' });
     } else if (brouillonPret) {
       await api(`${adresse}/envoyer`, { corps: { objet: $('#objet').value, corps: $('#corps').value } });

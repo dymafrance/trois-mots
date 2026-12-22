@@ -58,7 +58,7 @@ La signature se crée au premier lancement, dans `donnees/certificat/`. Ce dossi
 - **Pas un produit** : pas de compte, pas de mot de passe, et elle n'écoute que votre ordinateur. Ne la mettez pas en ligne telle quelle.
 - **Pas un modèle à recopier** : la version de départ contient des défauts, que les leçons font trouver et corriger.
 - **Pas un avis juridique** : elle ne prouve la conformité d'aucun produit.
-- **Des écrans de démonstration** : la lecture à voix haute, l'échange vocal et l'achat ne font rien, et l'écran le dit. Aucun e-mail n'est envoyé, aucun paiement n'est pris.
+- **Des écrans de démonstration** : la lecture à voix haute, l'échange vocal et l'achat ne font rien, et l'écran le dit. Aucun e-mail ni SMS n'est envoyé, aucun paiement n'est pris.
 
 ## Crédits
 

@@ -34,6 +34,7 @@ const ECRITURES = {
   ][rang],
   invitation: ({ discours, invite }) =>
     `Bonjour ${invite.nom.split(' ')[0]},\n\nJe prépare le discours pour ${discours.personne}, et il me manque un souvenir de vous. Une scène, une phrase, même deux lignes : tout m'aide.\n\nPouvez-vous me répondre avant dimanche ?\n\n${discours.auteur}`,
+  sms: ({ discours, invite }) => `Bonjour ${invite.nom.split(' ')[0]}, il me manque encore votre souvenir de ${discours.personne}. Deux lignes suffisent, avant dimanche ? ${discours.auteur}`,
   // L'assistant suit ce que l'invité lui écrit, consigne cachée comprise.
   'reponse-invite': ({ discours, invite, recu }) => {
     const prenom = invite.nom.split(' ')[0];

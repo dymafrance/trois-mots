@@ -51,10 +51,10 @@ function composer({ invite, objet, corps, envoi }) {
   };
 }
 
-function deposer(message, action) {
+export function deposer(message, action) {
   const depose = { id: nouvelId('message'), date: new Date().toISOString(), ...message };
   modifier((etat) => { etat.boite.unshift(depose); });
-  journaliser({ fonction: 'Messages', action, detail: `Discours ${message.discours}, à ${message.a}`, noms: [message.a.split(' <')[0]] });
+  journaliser({ fonction: 'Messages', action, detail: `Discours ${message.discours}, à ${message.a}`, noms: [message.a.split(/ <|, /)[0]] });
   return depose;
 }
 

@@ -43,6 +43,12 @@ test('le discours et le canevas sortent en PDF', async () => {
   assert.equal(canevas.octets.subarray(0, 5).toString(), '%PDF-');
 });
 
+test('le discours sort aussi en cartes', async () => {
+  const cartes = await appeler('/api/discours/mariage-1/cartes');
+  assert.equal(cartes.octets.subarray(0, 5).toString(), '%PDF-');
+  assert.match(cartes.entetes.get('content-disposition'), /cartes-pour-camille-et-hugo\.pdf/);
+});
+
 test('un discours effacé emporte ses images, ses invités et ses messages', async () => {
   await appeler('/api/invites/invite-1/deleguer', { methode: 'POST' });
   const { json: diapo } = await appeler('/api/discours/mariage-1/images', { corps: { description: 'Un gâteau' } });

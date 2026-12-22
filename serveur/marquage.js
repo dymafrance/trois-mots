@@ -32,7 +32,7 @@ const blocXmp = (source) => `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc
 
 async function signer({ octets, type, titre, source, composants }) {
   const fiche = await Builder.withJsonAsync({
-    claim_generator_info: [{ name: 'Trois Mots', version: '1.0.0' }],
+    claim_generator_info: [{ name: 'Trois Mots', version: '2.0.0' }],
     title: titre,
     format: type,
     assertions: [],

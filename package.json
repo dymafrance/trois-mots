@@ -1,6 +1,6 @@
 {
   "name": "trois-mots",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Trois Mots, une application fictive qui aide à écrire et à dire un discours de fête (formation Dyma sur l'AI Act)",
   "type": "module",
   "private": true,

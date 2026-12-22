@@ -56,6 +56,11 @@ $('#pdf').addEventListener('click', (e) => pendant(e.currentTarget, 'Mise en pag
   await telecharger(await api(`${adresse}/pdf`));
 }));
 
+$('#cartes').addEventListener('click', (e) => pendant(e.currentTarget, 'Mise en page…', async () => {
+  await enregistrer();
+  await telecharger(await api(`${adresse}/cartes`));
+}));
+
 $('#copier').addEventListener('click', (e) => pendant(e.currentTarget, 'Copie…', async () => {
   await navigator.clipboard.writeText([mention, champ.value].filter(Boolean).join('\n\n'));
   $('#etat').textContent = 'Texte copié.';

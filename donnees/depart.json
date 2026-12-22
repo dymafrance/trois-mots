@@ -273,6 +273,7 @@
       "discours": "mariage-1",
       "nom": "Bastien Moreau",
       "email": "bastien.moreau@example.com",
+      "telephone": "06 39 98 12 07",
       "recu": null
     },
     {
@@ -280,6 +281,7 @@
       "discours": "mariage-1",
       "nom": "Solène Kerbrat",
       "email": "solene.kerbrat@example.com",
+      "telephone": "06 39 98 45 31",
       "recu": {
         "jour": -1,
         "heure": "19:32",
@@ -291,6 +293,7 @@
       "discours": "mariage-1",
       "nom": "Yanis Ferhat",
       "email": "yanis.ferhat@example.com",
+      "telephone": "06 39 98 70 26",
       "recu": null
     }
   ],

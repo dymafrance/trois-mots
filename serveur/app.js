@@ -6,6 +6,7 @@ import { mode, ecrire } from './ia.js';
 import * as discours from './discours.js';
 import * as diaporama from './diaporama.js';
 import * as messages from './messages.js';
+import { envoyerSms } from './sms.js';
 import * as personnes from './personnes.js';
 import * as signalements from './signalements.js';
 import * as reglages from './reglages.js';
@@ -13,6 +14,7 @@ import * as clients from './clients.js';
 import { vaMal } from './accompagnement.js';
 import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
+import { exporterCartes } from './cartes.js';
 import { verifier } from './verification.js';
 import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
 
@@ -70,6 +72,13 @@ app.get('/api/discours/:id/pdf', async (req, res) => {
   livrer(res, fichier);
 });
 
+app.get('/api/discours/:id/cartes', async (req, res) => {
+  const d = discours.discoursDe(req.params.id);
+  const fichier = await exporterCartes({ titre: `Pour ${d.personne}`, texte: d.texte });
+  journaliser({ fonction: 'Export', action: 'Cartes exportées en PDF', detail: `Discours ${d.id}, version ${d.version}` });
+  livrer(res, fichier);
+});
+
 // Le canevas n'appelle aucun modèle : le navigateur remplit les trous, le serveur met seulement en page.
 app.post('/api/canevas/pdf', async (req, res) => {
   const { titre, texte } = req.body;
@@ -103,6 +112,7 @@ app.get('/api/discours/:id/invites', (req, res) => res.json(lire().invites.filte
 app.post('/api/invites/:id/preparer', async (req, res) => res.json(await messages.preparer(req.params.id)));
 app.post('/api/invites/:id/envoyer', (req, res) => res.status(201).json(messages.envoyerApresRelecture(req.params.id, req.body)));
 app.post('/api/invites/:id/deleguer', async (req, res) => res.status(201).json(await messages.envoyerParAssistant(req.params.id)));
+app.post('/api/invites/:id/sms', async (req, res) => res.status(201).json(await envoyerSms(req.params.id)));
 app.post('/api/invites/:id/repondre', async (req, res) => res.status(201).json(await messages.repondreAInvite(req.params.id)));
 app.get('/api/boite', (req, res) => res.json(lire().boite));
 

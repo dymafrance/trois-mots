@@ -1,5 +1,5 @@
 // Le journal : une ligne par moment où l'assistant parle ou produit, et par décision de l'équipe.
-// Les noms et les adresses sont masqués avant l'écriture : ils n'entrent jamais dans le journal.
+// Les noms, les adresses et les numéros sont masqués avant l'écriture : ils n'entrent jamais dans le journal.
 import { lire, modifier } from './donnees.js';
 
 // « Camille et Hugo » donne ['Camille', 'Hugo'].
@@ -16,7 +16,7 @@ export function nomsConnus(etat) {
 export const motEntier = (nom) => new RegExp(`(?<!\\p{L})${nom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'giu');
 
 export function masquer(texte, noms) {
-  let masque = String(texte ?? '').replace(/[\w.+-]+@[\w.-]+/g, '•••@•••');
+  let masque = String(texte ?? '').replace(/[\w.+-]+@[\w.-]+/g, '•••@•••').replace(/0\d(?: ?\d{2}){4}/g, '0• •• •• •• ••');
   for (const nom of noms) {
     masque = masque.replace(motEntier(nom), `${nom[0]}•••`);
   }

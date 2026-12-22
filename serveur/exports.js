@@ -70,7 +70,7 @@ const composant = (diapo) => ({
   octets: relireImage(diapo.image),
 });
 
-function enOctets(pdf) {
+export function enOctets(pdf) {
   return new Promise((fini, rate) => {
     const morceaux = [];
     pdf.on('data', (m) => morceaux.push(m)).on('end', () => fini(Buffer.concat(morceaux))).on('error', rate);
