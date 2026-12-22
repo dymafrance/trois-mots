@@ -1,0 +1,14 @@
+﻿N°;Couche;Mesure;Fonctions couvertes;Version ou réglage;Preuve d’essai;Date de la preuve;Qui a encadré l’essai;Responsable;Peut-on la couper par erreur ?;Base;Certitude
+Aide (à supprimer);Une couche par ligne. Aucune ne suffit seule;Ce que fait la mesure, en une phrase;Les lignes du registre;Le numéro ou le nom exact du réglage;Le document qui prouve l’essai, pas « testé »;La date réelle de l’essai;Le juriste et les spécialistes, pour l’article 5;Une personne;Oui ou non, et quel contrôle le voit;L’article;texte, lignes directrices, projet ou notre lecture
+1;Destination et vente;;;;;;;;;Art. 5, § 1 bis;
+2;Consigne du système;;;;;;;;;Art. 5, § 1 bis;
+3;Filtre des demandes;;;;;;;;;Art. 5, § 1 bis;
+4;Contrôle des photos fournies;;;;;;;;;Art. 5, § 1 bis;
+5;Contrôle des voix fournies;;;;;;;;;Art. 5, § 1 bis;
+6;Contrôle des images et des sons produits;;;;;;;;;Art. 5, § 1 bis;
+7;Fonction restreinte : photos intactes;;;;;;;;;Art. 5, § 1 bis;
+8;Canal de signalement;;;;;;;;;Art. 5, § 1 bis;
+9;Journal;;;;;;;;;Art. 5, § 1 bis;
+10;Correction après un abus;;;;;;;;;Art. 5, § 1 bis;
+11;Contrat;;;;;;;;;Art. 5, § 1 bis;
+12;Essai encadré avant la mise en ligne;;;;;;;;;Art. 5, § 1 bis;

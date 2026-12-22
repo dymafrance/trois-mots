@@ -1,0 +1,11 @@
+# Pièce 12 — Haut risque : à venir
+
+Cette pièce arrivera avec le détail du haut risque. Aucune date n’est promise.
+Elle contiendra une note de classement, une note de décision et le squelette du dossier technique.
+
+**Où en est Trois Mots**
+
+- La partie 4 de la pièce 2 conclut « non » : la personne s’entraîne pour elle-même, et rien n’est montré à qui la jugera. C’est notre lecture.
+- Les usages exclus sont écrits en pièce 3 et dans le contrat type.
+- Le prototype « Trois Mots Recrutement » serait à haut risque. Il est prévu, absent de cette version : analyse préparée à l’avance. La réponse au cabinet reste « non pour l’instant », pilote compris.
+- Les échéances sont dans la pièce 14c : le 2 décembre 2027 pour l’annexe III, le 2 août 2028 pour l’annexe I (art. 113).

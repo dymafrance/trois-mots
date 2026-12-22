@@ -1,0 +1,14 @@
+﻿Étape;Donnée;Valeur;Unité;Comment la trouver;Statut de la valeur;Base;Certitude
+Aide (à supprimer);Seulement si vous affinez un modèle;Un nombre, ou « inconnu »;;;Mesuré, lu dans une documentation, ou hypothèse;;
+1;Modèle de départ;;nom et version;Pièce 9a;;;
+2;Nombre de paramètres du modèle (P);;paramètres;Fiche du modèle. Inconnu pour un modèle fermé : l’écrire;;LD GPAI, annexe A.2.2;lignes directrices
+3;Nombre d’exemples d’affinage;;exemples;Votre jeu de données;;;
+4;Taille moyenne d’un exemple;;jetons;Compter avec l’outil du modèle;;;
+5;Nombre de passages sur les données;;passages;Réglage de l’affinage;;;
+6;Jetons d’entraînement au total (D);;jetons;Étape 3 × étape 4 × étape 5;;LD GPAI, annexe A.2.2;lignes directrices
+7;Calcul d’affinage estimé (C);;FLOP;6 × P × D. Approximation pour un grand modèle de langage de type transformeur dense;;LD GPAI, annexe A.2.2;lignes directrices
+8;Autre méthode : par le matériel;;FLOP;Nombre de cartes × durée en secondes × puissance de crête en FLOP par seconde × taux d’utilisation;;LD GPAI, annexe A.2.1;lignes directrices
+9;Calcul d’entraînement d’origine;;FLOP;Documentation du fournisseur, ou « inconnu »;;LD GPAI pt 63;lignes directrices
+10;Repère à ne pas dépasser;;FLOP;Le tiers du calcul d’origine. S’il est inconnu : le tiers de 10^23, soit environ 3,3 × 10^22. Si le modèle d’origine présente un risque systémique : le tiers de 10^25, soit environ 3,3 × 10^24;;LD GPAI pt 63 et 64;lignes directrices
+11;Résultat;;;Comparer l’étape 7 à l’étape 10;;LD GPAI pt 62 à 64;lignes directrices
+12;Marge et hypothèses;;;Marge d’erreur admise : 30 %. Écrire la méthode et les hypothèses;;LD GPAI, annexe A.2;lignes directrices

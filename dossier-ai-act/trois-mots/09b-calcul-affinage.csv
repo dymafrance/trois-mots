@@ -1,0 +1,13 @@
+﻿Étape;Donnée;Valeur;Unité;Comment la trouver;Statut de la valeur;Base;Certitude
+1;Modèle de départ;à remplir : le grand compte n’a pas choisi;nom et version;Pièce 9a;;;sans objet : donnée ou hypothèse
+2;Nombre de paramètres du modèle (P);10 000 000 000;paramètres;Fiche du modèle. Inconnu pour un modèle fermé : l’écrire;Hypothèse d’exemple, à remplacer;LD GPAI, annexe A.2.2;lignes directrices
+3;Nombre d’exemples d’affinage;2 000;exemples;Votre jeu de données;Donnée du cas : 2 000 discours;;sans objet : donnée ou hypothèse
+4;Taille moyenne d’un exemple;1 500;jetons;Compter avec l’outil du modèle;Hypothèse d’exemple, à remplacer;;sans objet : donnée ou hypothèse
+5;Nombre de passages sur les données;3;passages;Réglage de l’affinage;Hypothèse d’exemple, à remplacer;;sans objet : donnée ou hypothèse
+6;Jetons d’entraînement au total (D);9 000 000;jetons;Étape 3 × étape 4 × étape 5;Calculé;LD GPAI, annexe A.2.2;lignes directrices
+7;Calcul d’affinage estimé (C);5,4 × 10^17;FLOP;6 × P × D. Approximation pour un grand modèle de langage de type transformeur dense;Calculé avec les hypothèses d’exemple;LD GPAI, annexe A.2.2;lignes directrices
+8;Autre méthode : par le matériel;sans objet;FLOP;Nombre de cartes × durée en secondes × puissance de crête en FLOP par seconde × taux d’utilisation;Une seule méthode suffit;LD GPAI, annexe A.2.1;lignes directrices
+9;Calcul d’entraînement d’origine;inconnu;FLOP;Documentation du fournisseur, ou « inconnu »;À demander au fournisseur;LD GPAI pt 63;lignes directrices
+10;Repère à ne pas dépasser;3,3 × 10^22;FLOP;Le tiers du calcul d’origine. S’il est inconnu : le tiers de 10^23, soit environ 3,3 × 10^22. Si le modèle d’origine présente un risque systémique : le tiers de 10^25, soit environ 3,3 × 10^24;Repère du calcul d’origine inconnu, le plus bas des deux;LD GPAI pt 63 et 64;lignes directrices
+11;Résultat;Environ 60 000 fois sous le repère. Affiner ne ferait pas de Trois Mots le fournisseur du modèle;;Comparer l’étape 7 à l’étape 10;À refaire avec les vraies valeurs;LD GPAI pt 62 à 64;lignes directrices
+12;Marge et hypothèses;Hypothèses écrites aux étapes 2, 4 et 5. Même mille fois plus grand, le résultat resterait sous le repère;;Marge d’erreur admise : 30 %. Écrire la méthode et les hypothèses;Calculé;LD GPAI, annexe A.2;lignes directrices

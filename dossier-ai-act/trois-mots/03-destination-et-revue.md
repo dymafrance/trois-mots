@@ -1,0 +1,105 @@
+# Pièce 3 — Destination et revue de Trois Mots
+
+> Droit vérifié le 22 décembre 2026.
+
+## 1. Déclaration de destination
+
+| Ligne | Réponse |
+| --- | --- |
+| Le produit sert à | Écrire, illustrer et dire un discours de fête |
+| Il s’adresse à | Toute personne qui doit prendre la parole à un mariage, un anniversaire, un départ à la retraite ou une cérémonie de vœux |
+| Il est utilisé par | Des particuliers, des professionnels de l’événement pour leurs clients, et des mairies ou des entreprises pour leurs vœux |
+| Pays | France et Belgique |
+| Il produit | Du texte et des images. Le son est prévu : la lecture est une maquette. Aucun score |
+| Il ne sert pas à | Noter, trier ou surveiller des personnes ; déduire une émotion ; convaincre des électeurs |
+| Mauvais usages prévisibles | Faire passer une voix ou une image pour vraie ; montrer un entraînement à un jury ou à un recruteur ; chercher des contenus interdits (article 5) |
+| Ce que l’interface empêche vraiment | Couper la mention « IA » ; exporter sans marquage un PDF, des cartes ou une image générés, par les boutons d’export |
+| Textes de vente relus le | à remplir |
+| Responsable | Idriss |
+
+**Deux phrases retirées du site** : « idéal pour vos entretiens » et « mesurez l’effet de votre discours ».
+Elles élargissaient la destination vers l’emploi et vers la mesure des émotions.
+
+**Vœux en période électorale** : à relire avant. Un texte fait pour gagner des voix est exclu (notre lecture).
+
+## 2. Usages exclus
+
+| Usage exclu | Pourquoi | Où c’est écrit | Ce que l’interface empêche | Article | Certitude |
+| --- | --- | --- | --- | --- | --- |
+| Noter ou classer des candidats | Haut risque, au 2 décembre 2027 | Contrat, conditions, site | Fonction absente de cette version : aucun classement à exporter | Annexe III, 4 a) | texte |
+| Noter des élèves, montrer un bilan au jury | Haut risque, au 2 décembre 2027 | Contrat, conditions | Le bilan reste visible de la personne seule | Annexe III, 3 b) | texte |
+| Déduire une émotion d’une voix ou d’un visage | Interdit au travail et à l’école depuis le 2 février 2025 ; haut risque ailleurs | Contrat, conditions | Aucune fonction ne le fait | Art. 5, § 1, f) ; annexe III, 1 c) | texte |
+| Converser avec des électeurs pour les convaincre, écrire un texte fait pour gagner des voix | Converser : haut risque, au 2 décembre 2027. Le texte : décision de l’équipe | Contrat, conditions | Consigne de l’assistant : à remplir | Annexe III, 8 b) | texte ; texte écrit : notre lecture |
+| Contenus interdits (article 5) | Interdits depuis le 2 décembre 2026 | Contrat, conditions | Garde-fous de la pièce 4b | Art. 5, § 1, b bis), b ter) et § 1 bis | texte |
+| Imiter une voix sans accord prouvé | Décision de l’équipe | Contrat, conditions | Prévu avec la voix imitée, absente de cette version : l’accord demandé avant la création | — | notre lecture |
+| Retirer le marquage ou la mention | L’obligation pèse sur Trois Mots | Contrat, notice | Aucun réglage ne le permet. Ce qui sort sans les boutons d’export n’est pas marqué : pièce 7, partie 5 | Art. 50, § 1 et 2 | texte ; pas de retrait à la demande : notre lecture |
+
+## 3. Les dix questions
+
+| N° | Question | Trois Mots | classe-tickets | Article | Certitude |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Système d’IA ? | Oui, sauf le canevas | Oui | Art. 3, 1) | texte ; canevas : notre lecture |
+| 2 | À quel titre ? | Fournisseur du système | Fournisseur et déployeur | Art. 3, 3) et 4) | texte ; lignes directrices |
+| 3 | Un interdit ? | À garder sous contrôle : pièces 4a et 4b | Non | Art. 5 | texte ; niveau des garde-fous : projet |
+| 4 | Parle à des personnes ? | Oui : pièce 6 | Non | Art. 50, § 1 | texte |
+| 5 | Livre un contenu généré ? | Oui : pièce 7 | Non : un mot d’une liste fermée | Art. 50, § 2 ; LD50 pt 68 | texte ; mot isolé : lignes directrices |
+| 6 | Du réaliste, ou un texte publié ? | Oui : pièce 8b | Non | Art. 50, § 4 | texte ; lignes directrices |
+| 7 | Déduit de la voix ou du visage ? | Non : le Souffleur A mesure sans conclure | Non | Art. 3, 39) et 40) | texte ; lignes directrices |
+| 8 | Annexe III, note, profilage ? | Non, liste lue : pièce 2, partie 4 | Non, liste lue : ni urgences, ni candidatures | Art. 6, § 2 et 3 ; annexe III | notre lecture pour Trois Mots ; texte pour classe-tickets |
+| 9 | Produit réglementé ou sécurité ? | Non, liste lue | Non, liste lue | Art. 6, § 1 ; annexe I | texte |
+| 10 | Changement de modèle ? | Non en ce moment. Modèle utilisé : à remplir | Non en ce moment. Modèle utilisé : à remplir | — | notre lecture |
+
+**Pour classe-tickets**, tout est « non » de la question 3 à la question 9. Le dossier minimal suffit pour cet outil.
+Les données personnelles des tickets relèvent du RGPD : voir la pièce 10.
+
+## 4. Gabarit de ticket « Revue AI Act »
+
+Le même que dans le dossier vide. Un exemple rempli :
+
+```markdown
+## Revue AI Act : classe-tickets trie aussi les candidatures
+
+- Demandé par : le support
+- Fonction ou texte touché : classe-tickets
+- Version : à remplir
+
+### Les dix questions
+1. Système d’IA ? Oui, inchangé.
+2. À quel titre ? Fournisseur et déployeur, inchangé.
+3. Un interdit ? Non.
+4. Parle à des personnes ? Non.
+5. Livre un contenu généré ? Non.
+6. Du réaliste, ou un texte publié ? Non.
+7. Déduit de la voix ou du visage ? Non.
+8. Annexe III, note ou profilage ? OUI : filtrer des candidatures (annexe III, 4 a)).
+9. Annexe I ou sécurité ? Non.
+10. Changement de modèle ? Non.
+
+### Décision
+- On ne peut pas, pour l’instant. L’outil range la demande dans « autre » et une personne lit les candidatures.
+- Depuis quand : obligations au 2 décembre 2027. Le RGPD et le droit du travail s’appliquent déjà.
+- Article et degré de certitude : annexe III, 4 a) — texte.
+- Pièces à rouvrir : 1, 2.
+- Relu par : Maëlle
+- Date : à remplir
+```
+
+## 5. Tickets traités
+
+| Ticket | Question qui change | Décision | Article | Certitude | Pièces rouvertes | Date |
+| --- | --- | --- | --- | --- | --- | --- |
+| classe-tickets trie les candidatures | 8 | Non pour l’instant | Annexe III, 4 a) | texte | 1, 2 | à remplir |
+| L’école veut voir les résultats de ses étudiants | 8 | S’entraîner pour soi : oui. Montrer ou noter : pas sans repasser la question 8. Lecture fragile : le texte vise aussi l’évaluation qui sert à orienter l’apprentissage. Zone grise dès que le bilan guide la progression | Annexe III, 3 b) | texte ; entraînement pour soi : notre lecture | 2, 8a | à remplir |
+| Le DRH veut mesurer l’enthousiasme au séminaire | 3 et 7 | Non. Un questionnaire volontaire : oui | Art. 5, § 1, f) | texte | 4a | à remplir |
+| Le cabinet veut noter l’oral de ses candidats | 8, et 3 si la voix est analysée | Non pour l’instant, pilote compris | Annexe III, 4 a) ; art. 5, § 1, f) | texte ; candidats : lignes directrices ; pilote : notre lecture | 2, 8a | à remplir |
+| Minuit Confettis veut des exports « sans trace d’IA » | 5 | Non | Art. 50, § 2 | texte ; pas de retrait à la demande : notre lecture | 7, 8a | à remplir |
+| Minuit Confettis veut vendre sous sa marque | 2 | Sous conditions, après avis | Art. 3, 3) ; LD50 pt 11 | lignes directrices ; notre lecture (fragile) | 8a, 11c | à remplir |
+| Un grand compte veut un modèle ouvert et affiné | 10 | Oui, après avoir refait les tests | LD GPAI pt 62 à 64 | lignes directrices | 7, 9a, 9b | à remplir |
+| Le Domaine veut un message de sa fondatrice, avec sa voix imitée | 4, 5 et 6 | Oui, sous quatre conditions (ci-dessous), le jour où la voix imitée existera. Elle est absente de cette version | Art. 50, § 1, 2 et 4 | texte | 6, 7, 8b | à remplir |
+
+**Les quatre conditions du message de la fondatrice**
+
+1. Son accord est écrit et gardé.
+2. Le son est marqué (art. 50, § 2 — texte).
+3. Le Domaine, qui diffuse, dit que la voix est générée (art. 50, § 4 — texte).
+4. La liste des couples est utilisée dans les règles du RGPD, et le message dit qu’une IA écrit et pour qui. Si le Domaine relit vraiment et envoie lui-même, cette dernière phrase n’est plus due (LD50 pt 30 et 31 — lignes directrices).
