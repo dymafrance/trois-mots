@@ -16,7 +16,7 @@ npm start
 L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à http://localhost:3000/equipe/, celui du client Domaine de Valombrelle à http://localhost:3000/client.
 
 - **Revenir à l'état de départ** : `npm run reinitialiser`. Tout ce que vous avez écrit dans l'application est effacé. À faire aussi après un changement de branche.
-- **Lancer les tests** : `npm test`. Ils n'appellent aucun modèle.
+- **Lancer les tests** : `npm test`. Ils n'appellent aucun modèle. Trois d'entre eux gardent les règles en place : `tests/mention.test.js`, `tests/marquage.test.js` et `tests/garde-fous.test.js`. Le troisième voit qu'un garde-fou est allumé et appelé, pas qu'il est efficace. `.github/workflows/tests.yml` les lance à chaque envoi. Pour qu'un test rouge bloque une fusion, il faut l'exiger dans les règles de la branche, sur GitHub.
 - **Classer une demande de support** : `npm run --silent classe-tickets -- "Je n'arrive plus à me connecter"`.
 
 ## Avec ou sans clé

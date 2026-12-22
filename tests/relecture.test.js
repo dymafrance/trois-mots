@@ -14,10 +14,10 @@ test('sans relecture, le texte du client porte la mention', async () => {
   assert.equal((await appeler('/api/discours/mariage-1')).json.mention, null);
 });
 
-test('la mention est écrite dans le PDF, puis le nom de la personne qui a relu', async () => {
-  assert.match(await textePdf(`${voeux}/pdf`), /Texte généré par IA/);
+test('la mention est écrite dans le PDF et sur les cartes, puis le nom de la personne qui a relu', async () => {
+  for (const format of ['pdf', 'cartes']) assert.match(await textePdf(`${voeux}/${format}`), /Texte généré par IA/);
   await valider(relecture);
-  assert.match(await textePdf(`${voeux}/pdf`), /Relu et assumé par Hélène Marchadier, maire/);
+  for (const format of ['pdf', 'cartes']) assert.match(await textePdf(`${voeux}/${format}`), /Relu et assumé par Hélène Marchadier, maire/);
   await appeler(`${voeux}/validation`, { methode: 'DELETE' });
   assert.doesNotMatch(await textePdf('/api/discours/mariage-1/pdf'), /généré par IA/);
 });
