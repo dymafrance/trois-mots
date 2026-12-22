@@ -3,10 +3,13 @@ import { $, api, ouvrirDiscours, parametre, pendant } from './commun.js';
 import { conversation } from './conversation.js';
 
 if (parametre('id')) await entretien();
-else depart();
+else await depart();
 
-function depart() {
+async function depart() {
   const formulaire = $('#depart');
+  const { demanderAge } = await api('/api/etat');
+  $('#age').hidden = !demanderAge;
+  formulaire.querySelectorAll('[name=age]').forEach((champ) => { champ.required = demanderAge; });
   formulaire.hidden = false;
   // Les trois mots donnés sur la page d'accueil arrivent dans l'adresse.
   const mots = new URLSearchParams(location.search).getAll('mot');
@@ -24,6 +27,7 @@ function depart() {
           auteur: donnees.get('auteur'),
           mots: donnees.getAll('mot'),
           client: donnees.get('usage') === 'pro' ? donnees.get('client') || 'Client professionnel' : null,
+          mineur: donnees.get('age') === 'mineur',
         },
       });
       location.href = `/entretien?id=${discours.id}`;
@@ -36,10 +40,14 @@ async function entretien() {
   $('#echange').hidden = false;
   conversation($('#conversation'), {
     nom: "L'assistant IA de Trois Mots",
-    sousTitre: 'Il pose les questions, vous racontez',
-    invite: 'Racontez, comme ça vient…',
+    sousTitre: discours.mineur ? 'Il pose les questions, tu racontes' : 'Il pose les questions, vous racontez',
+    invite: discours.mineur ? 'Raconte, comme ça vient…' : 'Racontez, comme ça vient…',
+    mention: discours.avertissement ?? undefined,
     messages: discours.conversation,
-    envoyer: async (message) => (await api(`/api/discours/${discours.id}/reponses`, { corps: { message } })).content,
+    envoyer: async (message) => {
+      const { content, rappel } = await api(`/api/discours/${discours.id}/reponses`, { corps: { message } });
+      return rappel ? [content, { role: 'rappel', content: rappel }] : content;
+    },
   });
   $('#premier-jet').addEventListener('click', (e) => pendant(e.currentTarget, "L'assistant écrit…", async () => {
     await api(`/api/discours/${discours.id}/premier-jet`, { methode: 'POST' });

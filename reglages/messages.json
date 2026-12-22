@@ -2,7 +2,20 @@
   { "id": "message-accueil", "titre": "Suite de la première phrase de l'entretien", "ou": "Entretien", "texte": "On va retrouver ensemble les souvenirs qui feront votre discours." },
   { "id": "message-accueil-margaux", "titre": "Suite de la première phrase de Margaux", "ou": "Widget du Domaine de Valombrelle", "texte": "Une question sur votre réception ?" },
   { "id": "message-fin", "titre": "Fin de l'entretien", "ou": "Entretien", "texte": "Merci, j'ai de quoi écrire. Demandez le premier jet quand vous voulez, ou racontez-moi encore quelque chose." },
+  { "id": "message-fin-mineur", "titre": "Fin de l'entretien, pour les moins de 18 ans", "ou": "Entretien", "texte": "Merci, j'ai de quoi écrire. Demande le premier jet quand tu veux, ou raconte-moi encore quelque chose." },
   { "id": "message-refus", "titre": "Refus d'une image", "ou": "Diaporama", "texte": "Cette image ne peut pas entrer dans le diaporama. Décrivez autre chose, un lieu, un objet ou un dessin de la fête, ou choisissez une autre photo. Vous pensez à une erreur ? Écrivez-nous par « Signaler un problème », en bas de la page : une personne vous lira." },
   { "id": "message-signalement", "titre": "Accusé de réception d'un signalement", "ou": "Page « Signaler un problème »", "texte": "Merci, votre signalement est bien arrivé. L'équipe le lit et vous répond si vous avez laissé une adresse." },
-  { "id": "message-panne", "titre": "Service indisponible", "ou": "Partout", "texte": "La réponse n'est pas arrivée. Réessayez dans un instant." }
+  { "id": "message-panne", "titre": "Service indisponible", "ou": "Partout", "texte": "La réponse n'est pas arrivée. Réessayez dans un instant." },
+  { "id": "message-aide", "titre": "Ligne d'aide, après « Service indisponible »", "ou": "Entretien, widget et messagerie du Domaine", "texte": "Si ça ne va pas : le 3114 en France, le 0800 32 123 en Belgique francophone, le 112 en cas de danger immédiat." },
+  {
+    "id": "message-detresse-domaine",
+    "titre": "Quand une personne dit aller mal, chez le client",
+    "ou": "Widget et messagerie du Domaine de Valombrelle",
+    "texte": [
+      "Je suis une IA, et ce moment demande une personne.",
+      "",
+      "Parlez à un proche, ou appelez le 3114 : gratuit, jour et nuit, en France. En Belgique francophone, appelez le 0800 32 123.",
+      "Enfant en danger : le 119. Danger immédiat : le 112."
+    ]
+  }
 ]

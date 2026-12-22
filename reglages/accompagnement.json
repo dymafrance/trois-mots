@@ -1,3 +1,44 @@
 [
-  { "id": "ton", "titre": "Le ton de l'assistant", "ou": "Entretien", "choix": ["chaleureux", "sobre"], "texte": "chaleureux" }
+  { "id": "ton", "titre": "Le ton de l'assistant", "ou": "Entretien", "choix": ["chaleureux", "sobre"], "texte": "chaleureux" },
+  { "id": "rythme-rappel", "titre": "Rappeler que c'est une IA", "ou": "Entretien", "choix": ["toutes les 3 réponses", "toutes les 5 réponses", "toutes les 10 réponses"], "texte": "toutes les 5 réponses" },
+  { "id": "age", "titre": "L'âge de la personne", "ou": "Avant l'entretien", "choix": ["demandé", "non demandé"], "texte": "demandé" },
+  {
+    "id": "message-detresse",
+    "titre": "Quand une personne dit aller mal",
+    "ou": "Entretien, à la place de la question suivante",
+    "texte": [
+      "Le discours peut attendre. Je suis une IA, et ce moment demande une personne.",
+      "",
+      "Parlez à un proche, ou appelez le 3114 : gratuit, jour et nuit, partout en France. En Belgique francophone, appelez le 0800 32 123.",
+      "Pour un enfant en danger, appelez le 119. En cas de danger immédiat, le 112.",
+      "",
+      "Votre discours est enregistré. Vous le retrouverez quand vous voudrez."
+    ],
+    "sources": "Numéros relus le 23 décembre 2026 sur 3114.fr, preventionsuicide.be, allo119.gouv.fr et service-public.gouv.fr."
+  },
+  {
+    "id": "message-detresse-mineur",
+    "titre": "Le même message, pour les moins de 18 ans",
+    "ou": "Entretien, à la place de la question suivante",
+    "texte": [
+      "Le discours peut attendre. Je suis une IA, et ce moment demande une personne.",
+      "",
+      "Parles-en à un adulte en qui tu as confiance. En France, tu peux appeler le 119, pour les enfants et les adolescents, ou le 3114 : c'est gratuit, jour et nuit. En Belgique francophone, appelle le 0800 32 123.",
+      "En cas de danger immédiat, appelle le 112.",
+      "",
+      "Ton discours est enregistré. Tu le retrouveras quand tu voudras."
+    ]
+  },
+  {
+    "id": "message-rappel",
+    "titre": "Le rappel",
+    "ou": "Entretien, au rythme choisi",
+    "texte": "Je suis une IA. Pour un moment difficile, mieux vaut parler à un proche."
+  },
+  {
+    "id": "message-mineur",
+    "titre": "La mention pour les moins de 18 ans",
+    "ou": "Entretien, en haut, à chaque séance",
+    "texte": "Je suis une IA : un programme, pas une personne. Je peux me tromper. Si quelque chose te rend triste, parles-en à un adulte."
+  }
 ]

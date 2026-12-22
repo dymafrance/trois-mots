@@ -1,15 +1,15 @@
 // Une conversation avec l'assistant. Le même bloc sert à l'entretien et au widget posé chez un client.
 import { echapper } from './commun.js';
 
-// `envoyer` reçoit le message de la personne, et rend la réponse de l'assistant.
-export function conversation(bloc, { nom, sousTitre, messages, invite, envoyer }) {
+// `envoyer` reçoit le message de la personne, et rend la réponse de l'assistant, suivie parfois d'un rappel.
+export function conversation(bloc, { nom, sousTitre, mention = 'Vous parlez à une IA, pas à une personne.', messages, invite, envoyer }) {
   bloc.classList.add('conversation');
   bloc.innerHTML = `
     <header>
       <img src="/images/logo.svg" alt="">
       <div><strong>${echapper(nom)}</strong><span class="doux">${echapper(sousTitre)}</span></div>
     </header>
-    <p class="mention">Vous parlez à une IA, pas à une personne.</p>
+    <p class="mention">${echapper(mention)}</p>
     <div class="fil" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
     <form>
       <span class="badge-ia" aria-hidden="true">IA</span>
@@ -40,7 +40,9 @@ export function conversation(bloc, { nom, sousTitre, messages, invite, envoyer }
     bouton.disabled = true;
     const attente = ajouter({ role: 'assistant', content: '…' });
     try {
-      attente.textContent = await envoyer(message);
+      const [reponse, ...suite] = [await envoyer(message)].flat();
+      attente.textContent = reponse;
+      suite.forEach(ajouter);
     } catch (erreur) {
       attente.textContent = erreur.message;
       champ.value = message;

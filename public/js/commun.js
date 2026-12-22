@@ -103,6 +103,7 @@ async function habillage() {
       <nav class="menu" aria-label="Menu">${equipe ? '<strong>Espace équipe</strong>' : MENU.map(lien).join('')}</nav>
       ${etat.mode === 'simule' ? '<span class="mode">Mode démonstration : réponses enregistrées</span>' : ''}
     </div></header>`);
+  document.querySelectorAll('[data-simule]').forEach((note) => { note.hidden = etat.mode !== 'simule'; });
   document.body.insertAdjacentHTML('beforeend', `
     <footer class="pied"><div>
       <a href="/conditions">Conditions</a>

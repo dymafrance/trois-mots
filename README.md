@@ -21,7 +21,7 @@ L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à ht
 
 ## Avec ou sans clé
 
-**Sans clé**, tout marche : les réponses et les images sont préparées d'avance, et l'application affiche « Mode démonstration : réponses enregistrées ».
+**Sans clé**, tout marche : les réponses et les images sont préparées d'avance, et l'application affiche « Mode démonstration : réponses enregistrées ». Quand une personne dit aller mal, la détection est simulée elle aussi : elle ne reconnaît que quelques phrases.
 
 **Avec une clé d'API OpenAI**, l'application appelle de vrais modèles, et chaque appel est payant. Copiez `.env.example` en `.env`, collez-y la clé, relancez. Le fichier `.env` ne se partage jamais. Un seul fichier parle au fournisseur : `serveur/ia.js`.
 

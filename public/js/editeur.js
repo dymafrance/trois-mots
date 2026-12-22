@@ -7,11 +7,12 @@ export function editer(bloc, texte, apres) {
   bloc.innerHTML = `
     <form class="carte">
       <h2>${echapper(texte.titre)} ${texte.retouche ? '<span class="puce jaune">Modifié</span>' : ''}</h2>
-      <label for="texte-regle">${echapper(texte.ou)}</label>
-      <textarea id="texte-regle" rows="${lignes}">${echapper(texte.texte)}</textarea>
+      <label for="regle-${texte.id}">${echapper(texte.ou)}</label>
+      <textarea id="regle-${texte.id}" rows="${lignes}">${echapper(texte.texte)}</textarea>
+      ${texte.sources ? `<p class="doux petit">${echapper(texte.sources)}</p>` : ''}
       <div class="actions" style="margin-top: 16px">
         <button class="bouton">Enregistrer</button>
-        ${texte.retouche ? `<button class="bouton calme" type="button" id="origine">Revenir au texte d'origine</button>` : ''}
+        ${texte.retouche ? `<button class="bouton calme" type="button" data-origine>Revenir au texte d'origine</button>` : ''}
       </div>
     </form>`;
   const adresse = `/api/equipe/reglages/${texte.id}`;
@@ -19,7 +20,7 @@ export function editer(bloc, texte, apres) {
     e.preventDefault();
     pendant(e.submitter ?? $('.bouton', bloc), 'Enregistrement…', async () => apres(await api(adresse, { methode: 'PUT', corps: { texte: $('textarea', bloc).value } })));
   });
-  $('#origine', bloc)?.addEventListener('click', (e) => {
+  $('[data-origine]', bloc)?.addEventListener('click', (e) => {
     pendant(e.currentTarget, 'Un instant…', async () => apres(await api(adresse, { methode: 'DELETE' })));
   });
 }

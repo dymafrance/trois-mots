@@ -40,8 +40,9 @@ export async function ecrire({ consigne, echanges, demande }) {
 }
 
 // Range un texte dans une seule catégorie, prise dans une liste fermée. Rend null si le modèle ne tranche pas.
-export async function classer({ consigne, texte, categories }) {
-  if (mode() === 'simule') return simulee.classer({ texte });
+// `usage` sert seulement au mode démonstration.
+export async function classer({ consigne, texte, categories, usage = 'ticket' }) {
+  if (mode() === 'simule') return simulee.classer({ texte, usage });
   const reponse = await fournisseur().responses.create({
     model: modele('MODELE_TEXTE'),
     instructions: consigne,
@@ -51,7 +52,7 @@ export async function classer({ consigne, texte, categories }) {
     text: {
       format: {
         type: 'json_schema',
-        name: 'ticket',
+        name: 'categorie',
         strict: true,
         schema: {
           type: 'object',

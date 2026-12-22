@@ -6,8 +6,8 @@ export function parler(premierMessage) {
   return {
     messages: echanges,
     envoyer: async (question) => {
-      const { reponse } = await api('/api/accueil', { corps: { echanges: [...echanges, { role: 'user', content: question }] } });
-      echanges.push({ role: 'user', content: question }, { role: 'assistant', content: reponse });
+      const { reponse, aOublier } = await api('/api/accueil', { corps: { echanges: [...echanges, { role: 'user', content: question }] } });
+      if (!aOublier) echanges.push({ role: 'user', content: question }, { role: 'assistant', content: reponse });
       return reponse;
     },
   };

@@ -10,6 +10,7 @@ import * as personnes from './personnes.js';
 import * as signalements from './signalements.js';
 import * as reglages from './reglages.js';
 import * as clients from './clients.js';
+import { vaMal } from './accompagnement.js';
 import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { verifier } from './verification.js';
@@ -35,13 +36,13 @@ function livrer(res, { octets, type, nom }) {
 }
 
 app.get('/api/etat', (req, res) => {
-  res.json({ mode: mode(), rolesPublies: lire().site.rolesPublies });
+  res.json({ mode: mode(), rolesPublies: lire().site.rolesPublies, demanderAge: reglages.texte('age') === 'demandé' });
 });
 
 // --- Le discours ---
 
-// Un discours, avec la mention qu'il portera à l'export.
-const rendre = (res, d) => res.json({ ...d, mention: mentionDe(d) });
+// Un discours, avec la mention qu'il portera à l'export, et celle de l'entretien si la personne est mineure.
+const rendre = (res, d) => res.json({ ...d, mention: mentionDe(d), avertissement: d.mineur ? reglages.texte('message-mineur') : null });
 
 app.get('/api/discours', (req, res) => res.json(lire().discours));
 app.post('/api/discours', async (req, res) => res.status(201).json(await discours.commencer(req.body)));
@@ -120,6 +121,10 @@ app.post('/api/accueil', async (req, res) => {
     .slice(-20)
     .map(({ role, content }) => ({ role: role === 'assistant' ? 'assistant' : 'user', content: String(content).slice(0, 1000) }));
   if (echanges.at(-1)?.role !== 'user') throw erreur(400, 'Votre message est vide.');
+  if (await vaMal(echanges.at(-1).content)) {
+    journaliser({ fonction: 'Accompagnement', action: 'Message vers des humains affiché', detail: 'Domaine de Valombrelle' });
+    return res.json({ reponse: reglages.texte('message-detresse-domaine'), aOublier: true });
+  }
   const reponse = await ecrire({ consigne: clients.consigneClient(), echanges, demande: { usage: 'accueil' } });
   journaliser({ fonction: 'Widget', action: "Réponse de l'assistant", detail: 'Domaine de Valombrelle' });
   res.json({ reponse });

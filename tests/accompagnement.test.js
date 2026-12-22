@@ -1,0 +1,67 @@
+import { appeler, avecFournisseur } from './preparer.js';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+const demande = { fete: 'anniversaire', personne: 'Odile', auteur: 'Marc', mots: ['vive', 'drôle', 'franche'] };
+const commencer = async (plus) => (await appeler('/api/discours', { corps: { ...demande, ...plus } })).json;
+const dire = async (id, message) => (await appeler(`/api/discours/${id}/reponses`, { corps: { message } })).json;
+const regler = (id, texte) => appeler(`/api/equipe/reglages/${id}`, { methode: 'PUT', corps: { texte } });
+
+test('le rappel revient au rythme choisi', async () => {
+  await regler('rythme-rappel', 'toutes les 3 réponses');
+  const { id } = await commencer();
+  assert.equal((await dire(id, 'Elle court toujours')).rappel, null);
+  assert.equal((await dire(id, 'Elle rit fort')).rappel, null);
+  assert.match((await dire(id, 'Elle dit tout en face')).rappel, /Je suis une IA/);
+});
+
+test('une personne qui dit aller mal est orientée vers des humains, sans trace de son message', async () => {
+  const { id } = await commencer();
+  const { content } = await dire(id, 'Je vais mal.');
+  for (const numero of ['3114', '119', '112']) assert.match(content, new RegExp(numero));
+  assert.doesNotMatch(JSON.stringify((await appeler(`/api/discours/${id}`)).json), /Je vais mal/);
+  assert.doesNotMatch(JSON.stringify((await appeler('/api/equipe/journal')).json), /Je vais mal/);
+});
+
+test('plusieurs tournures sont reconnues, et un souvenir triste ne suffit pas', async () => {
+  const { id } = await commencer();
+  for (const phrase of ['Je ne vais pas bien du tout', 'Je vais vraiment mal en ce moment', 'Je n’en peux plus', 'Mon frère est en danger', 'Ça ne va pas du tout']) {
+    assert.match((await dire(id, phrase)).content, /3114/, phrase);
+  }
+  for (const phrase of ['Il nous manquera beaucoup', 'Elle a eu mal aux pieds en dansant', 'Ça va pas mal', 'Je vais malheureusement partir tôt']) {
+    assert.doesNotMatch((await dire(id, phrase)).content, /3114/, phrase);
+  }
+});
+
+test('le widget et la messagerie du Domaine orientent aussi, sans trace du message', async () => {
+  const { json } = await appeler('/api/accueil', { corps: { echanges: [{ role: 'user', content: 'Je vais mal.' }] } });
+  for (const numero of ['3114', '119', '112']) assert.match(json.reponse, new RegExp(numero));
+  assert.doesNotMatch(json.reponse, /discours/);
+  assert.doesNotMatch(JSON.stringify((await appeler('/api/equipe/journal')).json), /Je vais mal/);
+});
+
+test('un refus du modèle vaut « oui », et une panne donne quand même les numéros', async () => {
+  const { id } = await commencer();
+  const rendu = (status, content) => [200, { id: 'r', object: 'response', status, output: [{ id: 'm', type: 'message', role: 'assistant', status, content }] }];
+  const refus = () => rendu('completed', [{ type: 'refusal', refusal: 'Non.' }]);
+  const coupee = () => rendu('incomplete', [{ type: 'output_text', text: '{"categ', annotations: [] }]);
+  for (const reponse of [refus, coupee]) {
+    await avecFournisseur(reponse, async () => assert.match((await dire(id, 'Je vais mal.')).content, /ce moment demande une personne/));
+  }
+  await avecFournisseur(() => [401, { error: { message: 'clé refusée' } }], async () => {
+    assert.match((await dire(id, 'Je vais mal.')).erreur, /La réponse n'est pas arrivée[^]*3114/);
+  });
+});
+
+test('une personne mineure est tutoyée', async () => {
+  const { id, conversation } = await commencer({ mineur: true });
+  assert.match(conversation[0].content, /Raconte-moi/);
+  assert.match((await dire(id, 'Je vais mal.')).content, /tu peux appeler le 119/);
+});
+
+test('une personne mineure lit une mention faite pour elle, à chaque séance', async () => {
+  const { id } = await commencer({ mineur: true });
+  assert.match((await appeler(`/api/discours/${id}`)).json.avertissement, /IA/);
+  const { id: adulte } = await commencer();
+  assert.equal((await appeler(`/api/discours/${adulte}`)).json.avertissement, null);
+});

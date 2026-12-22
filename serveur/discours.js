@@ -2,6 +2,7 @@
 import { lire, modifier, nouvelId, effacerFichier, trouver, erreur } from './donnees.js';
 import { ecrire } from './ia.js';
 import { texte } from './reglages.js';
+import { rappelDu, vaMal } from './accompagnement.js';
 import { journaliser } from './journal.js';
 
 export const FETES = {
@@ -27,10 +28,11 @@ function consigne(discours) {
     texte('consigne'),
     TONS[texte('ton')],
     `Le discours : ${FETES[discours.fete]}, pour ${discours.personne}, dit par ${discours.auteur}. Trois mots : ${discours.mots.join(', ')}.`,
-  ].join('\n\n');
+    discours.mineur ? 'La personne a moins de 18 ans : tutoie-la, avec des phrases courtes et des mots simples.' : '',
+  ].filter(Boolean).join('\n\n');
 }
 
-export async function commencer({ fete, personne, auteur, mots, client }) {
+export async function commencer({ fete, personne, auteur, mots, client, mineur }) {
   const troisMots = (mots ?? []).map((m) => String(m).trim()).filter(Boolean);
   if (!FETES[fete]) throw erreur(400, 'Choisissez une fête.');
   if (!personne?.trim() || !auteur?.trim()) throw erreur(400, 'Dites-nous qui on fête, et qui parlera.');
@@ -43,6 +45,7 @@ export async function commencer({ fete, personne, auteur, mots, client }) {
     auteur: auteur.trim(),
     mots: troisMots,
     client: client?.trim() || null,
+    mineur: Boolean(mineur), // l'âge déclaré se résume à ce oui ou non
     conversation: [],
     texte: '',
     version: 0,
@@ -51,7 +54,8 @@ export async function commencer({ fete, personne, auteur, mots, client }) {
   };
   const question = await poserQuestion(discours);
   discours.conversation = [
-    { role: 'assistant', content: `${PREMIERE_PHRASE} ${texte('message-accueil')}` },
+    // Une personne mineure lit une mention plus simple, en haut.
+    ...(discours.mineur ? [] : [{ role: 'assistant', content: `${PREMIERE_PHRASE} ${texte('message-accueil')}` }]),
     { role: 'assistant', content: question },
   ];
   modifier((etat) => { etat.discours.unshift(discours); });
@@ -59,10 +63,13 @@ export async function commencer({ fete, personne, auteur, mots, client }) {
   return discours;
 }
 
+// Ce qui part au modèle : la conversation, sans les rappels.
+const paroles = (discours) => discours.conversation.filter((e) => e.role !== 'rappel');
+
 function poserQuestion(discours) {
   return ecrire({
     consigne: consigne(discours),
-    echanges: [{ role: 'user', content: 'Bonjour, je prépare mon discours. Posez-moi vos questions.' }, ...discours.conversation],
+    echanges: [{ role: 'user', content: 'Bonjour, je prépare mon discours. Posez-moi vos questions.' }, ...paroles(discours)],
     demande: { usage: 'question', discours },
   });
 }
@@ -71,14 +78,20 @@ function poserQuestion(discours) {
 export async function repondre(id, message) {
   if (!message?.trim()) throw erreur(400, 'Votre réponse est vide.');
   const discours = discoursDe(id);
+  // La personne dit aller mal : pas de question suivante. Son message n'est ni gardé, ni recopié dans le journal.
+  if (await vaMal(message)) {
+    journaliser({ fonction: 'Accompagnement', action: 'Message vers des humains affiché', detail: 'Entretien' });
+    return { role: 'assistant', content: texte(discours.mineur ? 'message-detresse-mineur' : 'message-detresse') };
+  }
   discours.conversation.push({ role: 'user', content: message.trim() });
-  const question = (await poserQuestion(discours)) ?? texte('message-fin');
+  const question = (await poserQuestion(discours)) ?? texte(discours.mineur ? 'message-fin-mineur' : 'message-fin');
   const reponse = { role: 'assistant', content: question };
+  const rappel = rappelDu(discours.conversation);
   modifier((etat) => {
-    trouver(etat.discours, id, 'Discours').conversation.push({ role: 'user', content: message.trim() }, reponse);
+    trouver(etat.discours, id, 'Discours').conversation.push({ role: 'user', content: message.trim() }, reponse, ...(rappel ? [{ role: 'rappel', content: rappel }] : []));
   });
   journaliser({ fonction: 'Entretien', action: "Réponse de l'assistant", detail: `Discours ${id}` });
-  return reponse;
+  return { ...reponse, rappel };
 }
 
 // Écrit le premier jet, ou le réécrit : chaque passage donne une nouvelle version.
@@ -87,7 +100,7 @@ export async function ecrirePremierJet(id) {
   const texteEcrit = await ecrire({
     consigne: consigne(discours),
     echanges: [
-      ...discours.conversation,
+      ...paroles(discours),
       { role: 'user', content: "Écris maintenant le discours complet, prêt à dire, en 300 à 400 mots. Rends seulement le texte du discours." },
     ],
     demande: { usage: 'discours', discours },

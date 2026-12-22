@@ -142,12 +142,14 @@ tr:last-child td { border-bottom: 0; }
 .badge-ia { align-self: center; font-weight: 700; background: var(--bleu); border-radius: 999px; padding: 4px 14px; }
 .conversation .fil { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .conversation .fil p { margin: 0; max-width: 78%; padding: 12px 20px; border-radius: 20px; white-space: pre-line; }
+.conversation .fil .rappel { align-self: center; background: var(--bleu); }
 .conversation .assistant { background: var(--fond); border: 2px solid var(--trait); border-bottom-left-radius: 4px !important; align-self: flex-start; }
 .conversation .user { background: var(--rose); border-bottom-right-radius: 4px !important; align-self: flex-end; }
 .conversation form { display: flex; gap: 12px; padding: 16px 20px; border-top: 2px solid var(--trait); }
 .conversation form textarea { resize: none; height: 56px; }
 .entretien { display: grid; grid-template-columns: 1fr 380px; gap: 28px; }
 .entretien .conversation { height: 680px; }
+.reglages-accompagnement { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
 .canaux { display: grid; grid-template-columns: 430px 1fr 1fr; gap: 28px; align-items: start; }
 .canaux .conversation { height: 600px; }
 .fenetre { height: 100vh; display: flex; flex-direction: column; }
@@ -240,7 +242,7 @@ mark { background: var(--mimosa); color: inherit; padding: 0 3px; border-radius:
 .formule input { margin-top: 5px; }
 
 @media (max-width: 1100px) {
-  .heros, .deux, .trois, .entretien, .atelier, .studio, .messagerie, .relances, .canaux, .liste-discours, .equipe main { grid-template-columns: minmax(0, 1fr); }
+  .heros, .deux, .trois, .entretien, .atelier, .studio, .messagerie, .relances, .canaux, .reglages-accompagnement, .liste-discours, .equipe main { grid-template-columns: minmax(0, 1fr); }
   .heros h1 { font-size: 46px; }
   .plateau .grosse { width: 300px; height: 150px; }
   .plateau .grosse input { width: 220px; font-size: 28px; }

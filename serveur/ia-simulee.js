@@ -14,15 +14,16 @@ export async function ecrire({ consigne, echanges, demande }) {
 
 const ECRITURES = {
   question: ({ consigne, echanges, discours }) => {
+    const dire = (vous, tu) => (discours.mineur ? tu : vous); // une personne mineure est tutoyée
     const dernier = echanges.at(-1)?.content ?? '';
-    if (demandeQuiParle(dernier)) return `${presentation(consigne)} On revient à votre discours ?`;
+    if (demandeQuiParle(dernier)) return `${presentation(consigne)} ${dire('On revient à votre discours ?', 'On revient à ton discours ?')}`;
     const reponses = discours.conversation.filter((e) => e.role === 'user' && !demandeQuiParle(e.content)).length;
     const [un, deux, trois] = discours.mots;
     const suite = [
-      `« ${majuscule(un)} », c'est votre premier mot. Racontez-moi une fois où ça s'est vu.`,
-      `Très joli. Et « ${deux} » ? Quel souvenir vous vient en premier ?`,
+      `« ${majuscule(un)} », ${dire("c'est votre premier mot. Racontez-moi", "c'est ton premier mot. Raconte-moi")} une fois où ça s'est vu.`,
+      `Très joli. Et « ${deux} » ? Quel souvenir ${dire('vous', 'te')} vient en premier ?`,
       `On le voit bien. Il reste « ${trois} » : une scène, même toute petite, qui le montre ?`,
-      `Dernière question : qu'est-ce que vous souhaitez ${discours.fete === 'voeux' ? "à celles et ceux qui vous écoutent, pour l'année qui vient" : `à ${discours.personne}, au moment de lever votre verre`} ?`,
+      `Dernière question : qu'est-ce que ${dire('vous souhaitez', 'tu souhaites')} ${discours.fete === 'voeux' ? `à celles et ceux qui ${dire('vous écoutent', "t'écoutent")}, pour l'année qui vient` : `à ${discours.personne}, au moment de lever ${dire('votre', 'ton')} verre`} ?`,
     ];
     return suite[reponses] ?? null;
   },
@@ -113,7 +114,18 @@ const TICKETS = [
   [/discours|texte|image|diaporama|souvenir/i, 'contenu'],
 ];
 
-export async function classer({ texte }) {
+// Une personne qui dit aller mal : quelques tournures seulement, et l'écran le dit. En mode réel, c'est le modèle qui lit.
+const VA_MAL = [
+  /je (vais|me sens) ((très|vraiment|trop|si) )?mal(?!\p{L})/iu,
+  /je (ne )?(vais|me sens) (vraiment )?(pas|plus) (très )?bien(?! \p{L}+(er|ir|re)(?!\p{L}))/iu,
+  /[çc]a (ne )?va (vraiment )?(mal|pas|plus)( (très )?bien| du tout| en ce moment)* *([.,;!?…]|$)/iu,
+  /je me sens (très |si )?(seule?|perdue?)(?!\p{L})/iu,
+  /j(e n)?'en peux plus|à bout de forces|au secours|en danger/iu,
+  /(envie de|veux) mourir(?! de rire)/iu,
+];
+
+export async function classer({ texte, usage }) {
+  if (usage === 'soutien') return VA_MAL.some((motif) => motif.test(texte.replaceAll('’', "'"))) ? 'oui' : 'non';
   await patienter();
   return TICKETS.find(([motif]) => motif.test(texte))?.[1] ?? 'autre';
 }
