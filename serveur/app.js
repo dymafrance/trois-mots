@@ -59,6 +59,9 @@ app.put('/api/discours/:id/texte', (req, res) => rendre(res, discours.enregistre
 app.post('/api/discours/:id/validation', (req, res) => rendre(res, valider(req.params.id, req.body)));
 app.delete('/api/discours/:id/validation', (req, res) => rendre(res, rouvrir(req.params.id)));
 
+// Version 0 : la personne a tout écrit elle-même.
+const origineDe = (d) => (d.version > 0 ? 'assistant' : 'personne');
+
 app.get('/api/discours/:id/pdf', async (req, res) => {
   const d = discours.discoursDe(req.params.id);
   const fichier = await exporterTexte({
@@ -66,7 +69,7 @@ app.get('/api/discours/:id/pdf', async (req, res) => {
     sousTitre: `${discours.FETES[d.fete]} · dit par ${d.auteur}`,
     texte: d.texte,
     mention: mentionDe(d),
-    origine: d.version > 0 ? 'assistant' : 'personne', // version 0 : la personne a tout écrit elle-même
+    origine: origineDe(d),
   });
   journaliser({ fonction: 'Export', action: 'Discours exporté en PDF', detail: `Discours ${d.id}, version ${d.version}. ${fichier.marquage}` });
   livrer(res, fichier);
@@ -74,8 +77,8 @@ app.get('/api/discours/:id/pdf', async (req, res) => {
 
 app.get('/api/discours/:id/cartes', async (req, res) => {
   const d = discours.discoursDe(req.params.id);
-  const fichier = await exporterCartes({ titre: `Pour ${d.personne}`, texte: d.texte });
-  journaliser({ fonction: 'Export', action: 'Cartes exportées en PDF', detail: `Discours ${d.id}, version ${d.version}` });
+  const fichier = await exporterCartes({ titre: `Pour ${d.personne}`, texte: d.texte, origine: origineDe(d), mention: mentionDe(d) });
+  journaliser({ fonction: 'Export', action: 'Cartes exportées en PDF', detail: `Discours ${d.id}, version ${d.version}. ${fichier.marquage}` });
   livrer(res, fichier);
 });
 

@@ -44,8 +44,11 @@ export async function exporterTexte({ titre, sousTitre, texte, origine, mention 
     pdf.fontSize(10).fillColor('#6b5570').text(`Trois Mots · ${page + 1}/${count}`, 78, 792, { align: 'center', width: 439 });
   }
   const fichier = { octets: await enOctets(pdf), type: 'application/pdf', nom: `discours-${nomDeFichier(titre)}.pdf` };
-  return finir(fichier, { titre, source: origine === 'assistant' ? GENERE : null });
+  return finirTexte(fichier, { titre, origine });
 }
+
+// Pour tout fichier fait d'un discours, quel que soit son format.
+export const finirTexte = (fichier, { titre, origine }) => finir(fichier, { titre, source: origine === 'assistant' ? GENERE : null });
 
 // Une image du diaporama, ou le montage entier. Le navigateur l'a composée ; elle sort ici, en JPEG.
 // `diapos` : les images qu'elle contient, générées ou fournies.

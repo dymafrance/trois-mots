@@ -3,7 +3,7 @@ import { lire, trouver, erreur } from './donnees.js';
 import { ecrire } from './ia.js';
 import { texte } from './reglages.js';
 import { discoursDe } from './discours.js';
-import { deposer } from './messages.js';
+import { deposer, presentation } from './messages.js';
 
 export async function envoyerSms(idInvite) {
   const invite = trouver(lire().invites, idInvite, 'Invité');
@@ -14,5 +14,5 @@ export async function envoyerSms(idInvite) {
     echanges: [{ role: 'user', content: `Relance ${invite.nom} : il nous manque son souvenir de ${discours.personne}.` }],
     demande: { usage: 'sms', discours, invite },
   });
-  return deposer({ discours: discours.id, de: discours.auteur, a: `${invite.nom}, ${invite.telephone}`, corps, envoi: 'sms' }, "SMS envoyé par l'assistant");
+  return deposer({ discours: discours.id, de: discours.auteur, a: `${invite.nom}, ${invite.telephone}`, corps: presentation(discours) + corps, envoi: 'sms' }, "SMS envoyé par l'assistant");
 }
