@@ -2,7 +2,7 @@
 import { echapper, dateCourte } from './commun.js';
 
 const ENVOIS = {
-  assistant: "Envoyé par l'assistant",
+  assistant: "Envoyé par l'assistant IA",
   relu: 'Relu et envoyé par vous',
   relance: 'Relance de Trois Mots',
 };

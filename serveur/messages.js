@@ -34,7 +34,11 @@ async function preparerReponse(invite) {
   return { objet: `Re : Un souvenir de ${discours.personne} ?`, corps };
 }
 
+// Ce que l'assistant dit de lui quand il écrit seul : qui il est, et pour qui il agit.
+const presentation = (discours) => `Je suis l'assistant IA de Trois Mots. J'écris pour ${discours.auteur}.\n\n`;
+
 // Tout e-mail aux invités passe par ici. `envoi` dit qui l'envoie : « assistant », ou « relu » par la personne.
+// La présentation s'ajoute ici, après le modèle : aucune consigne cachée dans un message reçu ne peut la retirer.
 function composer({ invite, objet, corps, envoi }) {
   const discours = discoursDe(invite.discours);
   return {
@@ -42,7 +46,7 @@ function composer({ invite, objet, corps, envoi }) {
     de: `${discours.auteur} <${discours.adresse ?? 'moi@example.com'}>`,
     a: `${invite.nom} <${invite.email}>`,
     objet,
-    corps,
+    corps: envoi === 'assistant' ? presentation(discours) + corps : corps,
     envoi,
   };
 }
