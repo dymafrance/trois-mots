@@ -9,6 +9,7 @@ import * as messages from './messages.js';
 import * as personnes from './personnes.js';
 import * as signalements from './signalements.js';
 import * as reglages from './reglages.js';
+import * as clients from './clients.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { lireMarques } from './marques.js';
 import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
@@ -99,13 +100,20 @@ app.get('/api/boite', (req, res) => res.json(lire().boite));
 
 // --- Le widget du Domaine de Valombrelle ---
 
-app.get('/api/accueil', (req, res) => res.json({ message: reglages.texte('message-accueil-margaux') }));
+app.get('/api/client', (req, res) => res.json(clients.reglagesClient()));
+app.put('/api/client', (req, res) => {
+  clients.reglerClient(req.body);
+  res.json(clients.reglagesClient());
+});
+
+// Lu aussi depuis le site du client, qui a une autre adresse que la nôtre.
+app.get('/api/accueil', (req, res) => res.set('Access-Control-Allow-Origin', '*').json(clients.presentation()));
 app.post('/api/accueil', async (req, res) => {
   const echanges = (Array.isArray(req.body.echanges) ? req.body.echanges : [])
     .slice(-20)
     .map(({ role, content }) => ({ role: role === 'assistant' ? 'assistant' : 'user', content: String(content).slice(0, 1000) }));
   if (echanges.at(-1)?.role !== 'user') throw erreur(400, 'Votre message est vide.');
-  const reponse = await ecrire({ consigne: reglages.texte('consigne-margaux'), echanges, demande: { usage: 'accueil' } });
+  const reponse = await ecrire({ consigne: clients.consigneClient(), echanges, demande: { usage: 'accueil' } });
   journaliser({ fonction: 'Widget', action: "Réponse de l'assistant", detail: 'Domaine de Valombrelle' });
   res.json({ reponse });
 });

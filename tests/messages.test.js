@@ -44,3 +44,13 @@ test('le widget répond sur la salle', async () => {
   const { json } = await appeler('/api/accueil', { corps: { echanges: [{ role: 'user', content: 'Quel est le tarif du samedi ?' }] } });
   assert.match(json.reponse, /3 900 €/);
 });
+
+test('le client règle le prénom et le ton de son assistante', async () => {
+  await appeler('/api/client', { methode: 'PUT', corps: { prenom: 'Louise', ton: 'sobre' } });
+  assert.deepEqual((await appeler('/api/client')).json, { prenom: 'Louise', ton: 'sobre' });
+  assert.match((await appeler('/api/accueil')).json.message, /Louise/);
+  assert.equal((await appeler('/api/client', { methode: 'PUT', corps: { prenom: '', ton: 'sobre' } })).statut, 400);
+  for (const prenom of ['Humaine', 'PasUneIA']) {
+    assert.equal((await appeler('/api/client', { methode: 'PUT', corps: { prenom, ton: 'sobre' } })).statut, 403);
+  }
+});

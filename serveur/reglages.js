@@ -35,10 +35,11 @@ export function texte(id) {
 }
 
 export function retoucher(id, nouveau) {
-  texte(id);
+  const actuel = texte(id);
   if (!nouveau?.trim()) throw erreur(400, 'Le texte est vide.');
   const choix = Object.values(origine()).flat().find((t) => t.id === id).choix;
   if (choix && !choix.includes(nouveau)) throw erreur(400, `Choisissez parmi : ${choix.join(', ')}.`);
+  if (/\bIA\b/.test(actuel) && !/\bIA\b/.test(nouveau)) throw erreur(403, 'Le mot « IA » doit rester dans ce texte : la personne doit savoir à qui elle parle.');
   modifier((etat) => { etat.retouches[id] = nouveau.trim(); });
 }
 

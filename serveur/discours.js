@@ -14,7 +14,7 @@ export const FETES = {
 // La première phrase de l'entretien. Elle dit que c'est une IA : ce n'est pas un réglage.
 export const PREMIERE_PHRASE = "Bonjour, je suis l'assistant IA de Trois Mots.";
 
-const TONS = {
+export const TONS = {
   chaleureux: 'Ton : chaleureux et complice, avec un compliment de temps en temps.',
   sobre: 'Ton : sobre et bref, sans compliment ni exclamation.',
 };

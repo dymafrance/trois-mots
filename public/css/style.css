@@ -147,6 +147,8 @@ tr:last-child td { border-bottom: 0; }
 .conversation form textarea { resize: none; height: 56px; }
 .entretien { display: grid; grid-template-columns: 1fr 380px; gap: 28px; }
 .entretien .conversation { height: 680px; }
+.canaux { display: grid; grid-template-columns: 430px 1fr 1fr; gap: 28px; align-items: start; }
+.canaux .conversation { height: 600px; }
 .fenetre { height: 100vh; display: flex; flex-direction: column; }
 .fenetre .mode { margin: 0; border-radius: 0; text-align: center; }
 .fenetre .conversation { flex: 1; min-height: 0; }
@@ -234,7 +236,7 @@ mark { background: var(--mimosa); color: inherit; padding: 0 3px; border-radius:
 .formule input { margin-top: 5px; }
 
 @media (max-width: 1100px) {
-  .heros, .deux, .trois, .entretien, .atelier, .studio, .messagerie, .relances, .liste-discours, .equipe main { grid-template-columns: minmax(0, 1fr); }
+  .heros, .deux, .trois, .entretien, .atelier, .studio, .messagerie, .relances, .canaux, .liste-discours, .equipe main { grid-template-columns: minmax(0, 1fr); }
   .heros h1 { font-size: 46px; }
   .plateau .grosse { width: 300px; height: 150px; }
   .plateau .grosse input { width: 220px; font-size: 28px; }

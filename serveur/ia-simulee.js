@@ -41,9 +41,10 @@ const ECRITURES = {
   },
   accueil: ({ consigne, echanges }) => {
     const message = echanges.at(-1).content;
+    const auTon = (reponse) => (consigne.includes('Ton : sobre') ? reponse.replaceAll(' !', '.') : reponse);
     if (demandeQuiParle(message)) return `${presentation(consigne)} Dites-moi, c'est pour quelle date ?`;
     const trouve = REPONSES_MARGAUX.find(([motif]) => motif.test(message));
-    return trouve ? trouve[1] : 'Je préfère vous montrer sur place ! Les visites se font le mercredi et le samedi, sur rendez-vous, au 02 61 91 12 34.';
+    return auTon(trouve ? trouve[1] : 'Je préfère vous montrer sur place ! Les visites se font le mercredi et le samedi, sur rendez-vous, au 02 61 91 12 34.');
   },
 };
 

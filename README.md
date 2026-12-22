@@ -13,7 +13,7 @@ npm install
 npm start
 ```
 
-L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à http://localhost:3000/equipe/.
+L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à http://localhost:3000/equipe/, celui du client Domaine de Valombrelle à http://localhost:3000/client.
 
 - **Revenir à l'état de départ** : `npm run reinitialiser`. Tout ce que vous avez écrit dans l'application est effacé. À faire aussi après un changement de branche.
 - **Lancer les tests** : `npm test`. Ils n'appellent aucun modèle.
@@ -41,7 +41,7 @@ L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à ht
 - **Pas un produit** : pas de compte, pas de mot de passe, et elle n'écoute que votre ordinateur. Ne la mettez pas en ligne telle quelle.
 - **Pas un modèle à recopier** : la version de départ contient des défauts, que les leçons font trouver et corriger.
 - **Pas un avis juridique** : elle ne prouve la conformité d'aucun produit.
-- **Des écrans de démonstration** : la lecture à voix haute et l'achat ne font rien, et l'écran le dit. Aucun e-mail n'est envoyé, aucun paiement n'est pris.
+- **Des écrans de démonstration** : la lecture à voix haute, l'échange vocal et l'achat ne font rien, et l'écran le dit. Aucun e-mail n'est envoyé, aucun paiement n'est pris.
 
 ## Crédits
 

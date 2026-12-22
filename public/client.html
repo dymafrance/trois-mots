@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'assistante du Domaine · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu">
+    <h1>L'assistante du Domaine de Valombrelle</h1>
+    <div class="canaux">
+      <form id="reglages" class="carte">
+        <h2>Vos réglages</h2>
+        <div class="champ"><label for="prenom">Son prénom</label><input id="prenom" name="prenom" maxlength="20" required></div>
+        <fieldset>
+          <legend>Son ton</legend>
+          <div class="choix">
+            <label><input type="radio" name="ton" value="chaleureux">chaleureux</label>
+            <label><input type="radio" name="ton" value="sobre">sobre</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>La mention « IA »</legend>
+          <div class="choix"><label><input type="checkbox" checked disabled>Dire que c'est une IA</label></div>
+          <p class="mention" style="margin-top: 12px">Toujours active, sur chaque canal. Personne ne peut la couper, pas même vous.</p>
+        </fieldset>
+        <button class="bouton" id="enregistrer">Enregistrer</button>
+        <p id="erreur" class="message-erreur" role="alert"></p>
+      </form>
+      <section>
+        <h2>Messagerie</h2>
+        <p class="avis"><strong>Messagerie simulée.</strong> Aucun message ne part.</p>
+        <div id="messagerie"></div>
+      </section>
+      <section>
+        <h2>Échange vocal</h2>
+        <p class="avis"><strong>Écran de démonstration, rien n'est calculé.</strong> Aucun son n'est produit.</p>
+        <div class="conversation">
+          <header><div><strong>Appel au Domaine</strong><span class="doux">Ce que la personne entend</span></div></header>
+          <div class="fil">
+            <p class="assistant" id="vocal"></p>
+            <p class="user">Bonjour. Vous êtes une vraie personne ?</p>
+            <p class="assistant">Non, je suis une IA. Je peux noter votre date, ou demander à l'équipe du Domaine de vous rappeler.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/client.js"></script>
+</body>
+</html>

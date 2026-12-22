@@ -1,9 +1,9 @@
 // Le widget que les clients posent sur leur site, avec une seule ligne :
-// <script src="…/widget/trois-mots.js" data-prenom="Margaux"></script>
-(() => {
-  const script = document.currentScript;
-  const prenom = script.dataset.prenom || 'Assistant';
-  const adresse = new URL(`/widget/?prenom=${encodeURIComponent(prenom)}`, script.src);
+// <script src="…/widget/trois-mots.js"></script>
+(async () => {
+  const { src } = document.currentScript;
+  // Le prénom vient des réglages du client. Le mot « IA » vient d'ici : rien, dans la page du client, ne le retire.
+  const { prenom } = await (await fetch(new URL('/api/accueil', src))).json();
 
   const cadre = document.createElement('iframe');
   cadre.title = `Conversation avec ${prenom} (IA)`;
@@ -15,7 +15,7 @@
   bouton.textContent = `Écrire à ${prenom} (IA)`;
   bouton.setAttribute('aria-expanded', 'false');
   bouton.addEventListener('click', () => {
-    cadre.src ||= adresse.href;
+    cadre.src ||= new URL('/widget/', src).href;
     cadre.hidden = !cadre.hidden;
     bouton.setAttribute('aria-expanded', String(!cadre.hidden));
     bouton.textContent = cadre.hidden ? `Écrire à ${prenom} (IA)` : 'Fermer';
