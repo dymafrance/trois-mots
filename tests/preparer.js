@@ -5,6 +5,8 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 process.env.IA_MODE = 'simule';
 process.env.DELAI_SIMULE = '0';
@@ -61,5 +63,11 @@ export async function avecFournisseur(reponses, faire) {
   return appels;
 }
 
-// Le plus petit début de JPEG : assez pour que le serveur le reconnaisse.
-export const petitJpeg = Buffer.from([0xff, 0xd8, 0xff, 0xda, 0x00, 0x02, 0xff, 0xd9]);
+// Une toute petite photo, unie.
+export const petitJpeg = await sharp({ create: { width: 16, height: 9, channels: 3, background: '#f9d3dd' } }).jpeg().toBuffer();
+
+// Une image livrée avec l'application, telle que le navigateur l'exporte : l'image en haut, la légende en bas.
+export async function exportee(fichier) {
+  const image = await sharp(fileURLToPath(new URL(`../public/images/demo/${fichier}`, import.meta.url))).resize(1920, 961, { fit: 'cover' }).toBuffer();
+  return sharp({ create: { width: 1920, height: 1080, channels: 3, background: '#ffffff' } }).composite([{ input: image, left: 0, top: 0 }]).jpeg().toBuffer();
+}

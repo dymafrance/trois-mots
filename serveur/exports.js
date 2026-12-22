@@ -1,7 +1,9 @@
 // Tout ce qui sort de l'application en fichier passe par ici : le discours en PDF, les images du diaporama.
 import path from 'node:path';
 import PDFDocument from 'pdfkit';
-import { racine, erreur } from './donnees.js';
+import { racine, relireImage, erreur } from './donnees.js';
+import { COMPOSE, GENERE, METHODE, marquer } from './marquage.js';
+import { estLaPhoto } from './photo.js';
 
 const police = (nom) => path.join(racine, 'public', 'polices', nom);
 
@@ -9,8 +11,16 @@ const police = (nom) => path.join(racine, 'public', 'polices', nom);
 export const nomDeFichier = (texte) =>
   texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('œ', 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'discours';
 
-// Le discours, en grands caractères, pour être lu debout. `origine` : « assistant » ou « canevas ».
-export function exporterTexte({ titre, sousTitre, texte, origine }) {
+// La dernière étape de tout export : marquer ce qui vient d'une IA. Plus rien ne s'écrit dans le fichier après.
+// Sans `source`, le fichier ne contient rien de généré : il sort tel quel.
+async function finir(fichier, { titre, source, composants }) {
+  if (!source) return { ...fichier, marquage: 'Rien de généré, pas de marquage' };
+  const octets = await marquer({ ...fichier, titre, source, composants });
+  return { ...fichier, octets, marquage: `Marquage actif, ${METHODE}` };
+}
+
+// Le discours, en grands caractères, pour être lu debout. `origine` : « assistant », « personne » ou « canevas ».
+export async function exporterTexte({ titre, sousTitre, texte, origine }) {
   if (!texte?.trim()) throw erreur(400, "Il n'y a pas encore de texte à exporter.");
   const pdf = new PDFDocument({
     size: 'A4',
@@ -32,7 +42,8 @@ export function exporterTexte({ titre, sousTitre, texte, origine }) {
     pdf.page.margins.bottom = 0;
     pdf.fontSize(10).fillColor('#6b5570').text(`Trois Mots · ${page + 1}/${count}`, 78, 792, { align: 'center', width: 439 });
   }
-  return enOctets(pdf).then((octets) => ({ octets, type: 'application/pdf', nom: `discours-${nomDeFichier(titre)}.pdf` }));
+  const fichier = { octets: await enOctets(pdf), type: 'application/pdf', nom: `discours-${nomDeFichier(titre)}.pdf` };
+  return finir(fichier, { titre, source: origine === 'assistant' ? GENERE : null });
 }
 
 // Une image du diaporama, ou le montage entier. Le navigateur l'a composée ; elle sort ici, en JPEG.
@@ -40,8 +51,23 @@ export function exporterTexte({ titre, sousTitre, texte, origine }) {
 export async function exporterImage({ octets, titre, diapos }) {
   if (octets?.[0] !== 0xff || octets[1] !== 0xd8) throw erreur(400, "L'image n'a pas pu être préparée.");
   if (!diapos.length) throw erreur(400, 'Le diaporama est vide.');
-  return { octets, type: 'image/jpeg', nom: `${diapos.length > 1 ? 'montage' : 'image'}-${nomDeFichier(titre)}.jpg` };
+  const fichier = { octets, type: 'image/jpeg', nom: `${diapos.length > 1 ? 'montage' : 'image'}-${nomDeFichier(titre)}.jpg` };
+  return finir(fichier, { titre: `Pour ${titre}`, source: await sourceDe(diapos, octets), composants: diapos.map(composant) });
 }
+
+// Que des images générées : « généré ». Avec des photos : « mélange ». Une photo seule : rien, si c'est bien elle.
+async function sourceDe(diapos, octets) {
+  const generees = diapos.filter((d) => d.source === 'generee').length;
+  if (generees) return generees === diapos.length ? GENERE : COMPOSE;
+  return diapos.length > 1 || (await estLaPhoto(octets, diapos[0])) ? null : COMPOSE;
+}
+
+const TYPES = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
+const composant = (diapo) => ({
+  titre: diapo.source === 'generee' ? 'Image générée' : 'Photo fournie',
+  type: TYPES[path.extname(diapo.image)],
+  octets: relireImage(diapo.image),
+});
 
 function enOctets(pdf) {
   return new Promise((fini, rate) => {

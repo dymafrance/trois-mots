@@ -4,4 +4,6 @@ node_modules/
 donnees/etat.json
 # Les images générées et les photos fournies
 donnees/fichiers/
+# La clé qui signe les exports : créée au premier lancement, elle ne se partage jamais
+donnees/certificat/
 .DS_Store

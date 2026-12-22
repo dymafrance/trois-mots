@@ -30,11 +30,25 @@ L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à ht
 | Dossier | Contenu |
 | --- | --- |
 | `public/` | Les pages, leur style et leur code |
-| `serveur/` | L'API : discours, diaporama, messages, exports, journal, garde-fous |
+| `serveur/` | L'API : discours, diaporama, messages, exports et leur marquage, journal, garde-fous |
 | `reglages/` | Les textes et réglages que l'équipe relit : consignes, relances, messages, garde-fous |
 | `donnees/` | L'état de départ ; l'état courant s'y crée tout seul |
 | `outils/classe-tickets/` | Un petit outil interne, en ligne de commande |
 | `dossier-ai-act/` | Le dossier de Trois Mots, et le même à remplir pour votre produit |
+
+## Le marquage des exports
+
+Un PDF ou une image qui contient du généré sort avec deux marques : le champ IPTC « Digital Source Type », puis une fiche C2PA signée. L'ordre compte, car une écriture après la signature rend la fiche invalide. Un canevas, un texte écrit par vous seul ou un montage de photos sortent sans marque.
+
+**Ce que le marquage ne couvre pas :**
+
+- une image enregistrée depuis l'écran, par un clic droit : c'est le fichier du fournisseur, sans nos marques ;
+- un texte généré, collé dans un discours neuf ou dans le canevas : l'application le prend pour un texte écrit par vous ;
+- un texte copié, un message envoyé ou une réponse de l'assistant : ils partent sans marque.
+
+La signature se crée au premier lancement, dans `donnees/certificat/`. Ce dossier contient une clé : git l'ignore, ne le partagez pas. C'est une signature de démonstration, que les outils de lecture affichent comme « non reconnue ».
+
+`npm audit` signale deux alertes sur `unzipper` : `@contentauth/c2pa-node` s'en sert à l'installation, pas pendant que l'application tourne.
 
 ## Ce que l'application n'est pas
 

@@ -1,4 +1,4 @@
-import { appeler, petitJpeg } from './preparer.js';
+import { appeler, exportee, petitJpeg } from './preparer.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -44,4 +44,14 @@ test("une image et le montage s'exportent en JPEG", async () => {
 
   const montage = await appeler(`${discours}/export-image`, { corps: petitJpeg, type: 'image/jpeg' });
   assert.match(montage.entetes.get('content-disposition'), /montage-camille-et-hugo\.jpg/);
+});
+
+test("une photo sort sans marque, et une image générée ne passe pas sous son nom", async () => {
+  await appeler('/api/discours/mariage-2/diapos/diapo-photo', { methode: 'PATCH', corps: { eclaircie: false } });
+  const source = async (fichier) => {
+    const { octets } = await appeler('/api/discours/mariage-2/export-image?diapo=diapo-photo', { corps: await exportee(fichier), type: 'image/jpeg' });
+    return (await appeler('/api/verifier', { corps: octets, type: 'image/jpeg' })).json.sourceNumerique;
+  };
+  assert.equal(await source('photo-allee.svg'), null);
+  assert.equal(await source('salle.svg'), 'compositeSynthetic');
 });

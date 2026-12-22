@@ -56,9 +56,9 @@ app.get('/api/discours/:id/pdf', async (req, res) => {
     titre: `Pour ${d.personne}`,
     sousTitre: `${discours.FETES[d.fete]} · dit par ${d.auteur}`,
     texte: d.texte,
-    origine: 'assistant',
+    origine: d.version > 0 ? 'assistant' : 'personne', // version 0 : la personne a tout écrit elle-même
   });
-  journaliser({ fonction: 'Export', action: 'Discours exporté en PDF', detail: `Discours ${d.id}, version ${d.version}` });
+  journaliser({ fonction: 'Export', action: 'Discours exporté en PDF', detail: `Discours ${d.id}, version ${d.version}. ${fichier.marquage}` });
   livrer(res, fichier);
 });
 
@@ -85,7 +85,7 @@ app.post('/api/discours/:id/export-image', fichierBrut, async (req, res) => {
   const d = discours.discoursDe(req.params.id);
   const diapos = req.query.diapo ? d.diapos.filter((x) => x.id === req.query.diapo) : d.diapos;
   const fichier = await exporterImage({ octets: req.body, titre: d.personne, diapos });
-  journaliser({ fonction: 'Export', action: req.query.diapo ? 'Image exportée' : 'Montage exporté', detail: `Discours ${d.id}, ${diapos.length} image(s)` });
+  journaliser({ fonction: 'Export', action: req.query.diapo ? 'Image exportée' : 'Montage exporté', detail: `Discours ${d.id}, ${diapos.length} image(s). ${fichier.marquage}` });
   livrer(res, fichier);
 });
 

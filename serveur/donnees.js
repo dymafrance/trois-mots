@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dossier = process.env.DOSSIER_DONNEES || path.join(racine, 'donnees');
+export const dossier = process.env.DOSSIER_DONNEES || path.join(racine, 'donnees');
 export const dossierFichiers = path.join(dossier, 'fichiers');
 const fichierEtat = path.join(dossier, 'etat.json');
 const fichierDepart = path.join(racine, 'donnees', 'depart.json');
@@ -77,4 +77,10 @@ export function rangerFichier(octets, extension) {
 
 export function effacerFichier(adresse) {
   if (adresse.startsWith('/fichiers/')) fs.rmSync(path.join(dossierFichiers, path.basename(adresse)), { force: true });
+}
+
+// Relit une image du diaporama, reçue, générée, ou livrée avec l'application.
+export function relireImage(adresse) {
+  const ou = adresse.startsWith('/fichiers/') ? path.join(dossierFichiers, path.basename(adresse)) : path.join(racine, 'public', adresse);
+  return fs.readFileSync(ou);
 }
