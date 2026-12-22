@@ -11,7 +11,7 @@ import * as signalements from './signalements.js';
 import * as reglages from './reglages.js';
 import * as clients from './clients.js';
 import { exporterTexte, exporterImage } from './exports.js';
-import { lireMarques } from './marques.js';
+import { verifier } from './verification.js';
 import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
 
 export const app = express();
@@ -120,11 +120,11 @@ app.post('/api/accueil', async (req, res) => {
 
 // --- Vérifier un contenu, signaler un problème ---
 
-app.post('/api/verifier', fichierBrut, (req, res) => {
+app.post('/api/verifier', fichierBrut, async (req, res) => {
   if (!req.body?.length) throw erreur(400, 'Choisissez un fichier.');
-  const marques = lireMarques(req.body);
-  if (!marques.format) throw erreur(400, 'Formats lus ici : JPG, PNG, WebP et PDF.');
-  res.json(marques);
+  const resultat = await verifier(req.body);
+  if (!resultat.format) throw erreur(400, 'Formats lus ici : JPG, PNG, WebP et PDF.');
+  res.json(resultat);
 });
 app.post('/api/signalements', (req, res) => {
   const { numero } = signalements.signaler(req.body);

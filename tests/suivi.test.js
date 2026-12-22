@@ -67,20 +67,20 @@ test('une personne citée se retrouve, se corrige et s\'efface', async () => {
   assert.ok(reste.citations.every((c) => c.titre));
 });
 
-test('la vérification lit la fiche C2PA et le champ IPTC d\'un fichier', async () => {
-  const segment = (code, contenu) => {
-    const taille = Buffer.alloc(2);
-    taille.writeUInt16BE(contenu.length + 2);
-    return Buffer.concat([Buffer.from([0xff, code]), taille, Buffer.from(contenu)]);
-  };
-  const marque = Buffer.concat([
-    petitJpeg.subarray(0, 2),
-    segment(0xe1, 'http://ns.adobe.com/xap/1.0/\0<x>http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia</x>'),
-    segment(0xeb, 'JP....jumb....c2pa'),
-    petitJpeg.subarray(2),
-  ]);
-  const { json } = await appeler('/api/verifier', { corps: marque, type: 'image/jpeg' });
-  assert.deepEqual(json, { format: 'JPEG', ficheC2pa: true, sourceNumerique: 'trainedAlgorithmicMedia' });
+test('la vérification distingue une fiche intacte, invalide ou absente', async () => {
+  const verifier = async (octets, type) => (await appeler('/api/verifier', { corps: octets, type })).json;
+  const { octets: pdf } = await appeler('/api/discours/mariage-1/pdf');
+  const intacte = await verifier(pdf, 'application/pdf');
+  assert.equal(intacte.fiche, 'intacte');
+  assert.match(intacte.signataire, /Trois Mots/);
+  assert.equal(intacte.reconnu, false);
+  assert.equal(intacte.origine, 'trainedAlgorithmicMedia');
+  assert.equal(intacte.sourceNumerique, 'trainedAlgorithmicMedia');
+
+  const retouche = Buffer.from(pdf);
+  retouche[pdf.indexOf('Trois Mots')] += 1;
+  assert.equal((await verifier(retouche, 'application/pdf')).fiche, 'invalide');
+  assert.equal((await verifier(petitJpeg, 'image/jpeg')).fiche, 'absente');
   assert.equal((await appeler('/api/verifier', { corps: Buffer.from('texte'), type: 'text/plain' })).statut, 400);
 });
 

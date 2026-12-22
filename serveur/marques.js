@@ -1,5 +1,5 @@
 // Lit les marques d'origine qu'un fichier transporte : la fiche signée C2PA, et le champ IPTC « Digital Source Type ».
-// Présence seulement : la signature de la fiche n'est pas vérifiée ici.
+// Présence seulement : la signature se contrôle dans verification.js.
 
 export function lireMarques(octets) {
   const format = formatDe(octets);

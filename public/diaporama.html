@@ -39,12 +39,13 @@
           <button class="bouton second" id="exporter-montage">Exporter le montage</button>
           <button class="bouton calme" id="retirer">Retirer</button>
           <label class="actions" id="lumiere" style="font-weight: 400; margin: 0"><input type="checkbox" id="eclaircir">Corriger la lumière</label>
+          <label class="actions" id="etiquette" style="font-weight: 400; margin: 0"><input type="checkbox" id="etiqueter">Écrire « Image générée par IA » dans l'image</label>
         </div>
       </section>
       <div id="pellicule" class="pellicule"></div>
     </div>
     <dialog id="scene" class="scene" aria-label="Diaporama">
-      <figure><img alt=""><figcaption></figcaption></figure>
+      <figure><div class="cadre"><img alt=""><span class="etiquette">Image générée par IA</span></div><figcaption></figcaption></figure>
       <button class="bouton calme">Fermer</button>
     </dialog>
   </main>

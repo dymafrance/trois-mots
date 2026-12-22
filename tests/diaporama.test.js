@@ -37,6 +37,14 @@ test('seule une photo fournie peut être éclaircie', async () => {
   }
 });
 
+test("l'étiquette visible se propose sur une image générée, pas sur une photo", async () => {
+  const { json: { diapos } } = await appeler('/api/discours/mariage-2');
+  for (const diapo of diapos) {
+    const { json } = await appeler(`/api/discours/mariage-2/diapos/${diapo.id}`, { methode: 'PATCH', corps: { etiquette: true } });
+    assert.equal(Boolean(json.etiquette), diapo.source === 'generee');
+  }
+});
+
 test("une image et le montage s'exportent en JPEG", async () => {
   const image = await appeler(`${discours}/export-image?diapo=diapo-tandem`, { corps: petitJpeg, type: 'image/jpeg' });
   assert.match(image.entetes.get('content-disposition'), /image-camille-et-hugo\.jpg/);

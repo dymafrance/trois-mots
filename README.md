@@ -32,6 +32,7 @@ L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à ht
 | `public/` | Les pages, leur style et leur code |
 | `serveur/` | L'API : discours, diaporama, messages, exports et leur marquage, journal, garde-fous |
 | `reglages/` | Les textes et réglages que l'équipe relit : consignes, relances, messages, garde-fous |
+| `confiance/` | Les signataires reconnus, d'après le projet C2PA |
 | `donnees/` | L'état de départ ; l'état courant s'y crée tout seul |
 | `outils/classe-tickets/` | Un petit outil interne, en ligne de commande |
 | `dossier-ai-act/` | Le dossier de Trois Mots, et le même à remplir pour votre produit |
@@ -39,6 +40,8 @@ L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à ht
 ## Le marquage des exports
 
 Un PDF ou une image qui contient du généré sort avec deux marques : le champ IPTC « Digital Source Type », puis une fiche C2PA signée. L'ordre compte, car une écriture après la signature rend la fiche invalide. Un canevas, un texte écrit par vous seul ou un montage de photos sortent sans marque.
+
+« Vérifier un contenu » contrôle la signature avec les listes officielles du projet C2PA, copiées dans `confiance/` : [conformance-public](https://github.com/c2pa-org/conformance-public/tree/main/trust-list), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), fichiers du 22 décembre 2026, non modifiés. Elles changent : reprenez-les de temps en temps.
 
 **Ce que le marquage ne couvre pas :**
 

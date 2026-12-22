@@ -1,5 +1,22 @@
-// Vérifier un contenu : quelles marques d'origine ce fichier transporte-t-il ?
+// Vérifier un contenu : ce fichier porte-t-il une fiche signée, et a-t-il changé depuis ?
 import { $, api, echapper } from './commun.js';
+
+const ISSUES = {
+  intacte: { titre: 'Fiche intacte', couleur: 'vert', sens: "Le fichier n'a pas changé depuis sa signature." },
+  invalide: { titre: 'Fiche invalide', couleur: 'rose', sens: 'Une fiche est présente, mais le fichier a changé depuis : ne vous y fiez pas.' },
+  absente: { titre: 'Aucune fiche', couleur: '', sens: "Cela ne prouve pas l'absence d'IA : une fiche se perd avec une capture d'écran, ou un simple réenregistrement." },
+};
+const SOURCES = {
+  trainedAlgorithmicMedia: 'Généré par une IA',
+  compositeSynthetic: 'Mélange, avec au moins un élément généré par une IA',
+};
+
+function signataire({ signataire, reconnu }) {
+  if (!signataire) return 'Aucun';
+  return `${echapper(signataire)}, ${reconnu ? 'signataire reconnu' : 'signataire non reconnu'}`;
+}
+
+const origine = (source) => (source ? echapper(SOURCES[source] ?? source) : 'Non renseignée');
 
 $('#fichier').addEventListener('change', async (e) => {
   const [fichier] = e.target.files;
@@ -7,18 +24,17 @@ $('#fichier').addEventListener('change', async (e) => {
   $('#resultat').hidden = true;
   if (!fichier) return;
   try {
-    const marques = await api('/api/verifier', { corps: fichier });
-    const trouvee = marques.ficheC2pa || marques.sourceNumerique;
+    const lu = await api('/api/verifier', { corps: fichier });
+    const issue = ISSUES[lu.fiche];
     $('#resultat').innerHTML = `
-      <h2>${trouvee ? "Ce fichier porte une marque d'origine" : "Aucune marque d'origine dans ce fichier"}</h2>
+      <h2><span class="puce ${issue.couleur}">${issue.titre}</span></h2>
+      <p>${issue.sens}</p>
       <table><tbody>
-        <tr><th>Fichier</th><td>${echapper(fichier.name)} (${marques.format})</td></tr>
-        <tr><th>Fiche signée (C2PA)</th><td>${marques.ficheC2pa ? 'Présente' : 'Absente'}</td></tr>
-        <tr><th>Source numérique (IPTC)</th><td>${marques.sourceNumerique ? echapper(marques.sourceNumerique) : 'Non renseignée'}</td></tr>
-      </tbody></table>
-      <p style="margin-top: 18px">${trouvee
-        ? "Nous lisons la présence de la marque, sans vérifier la signature."
-        : "L'absence de marque ne dit pas comment le contenu a été fait : une marque se perd facilement en route."}</p>`;
+        <tr><th>Fichier</th><td>${echapper(fichier.name)} (${lu.format})</td></tr>
+        <tr><th>Fiche C2PA, signée par</th><td>${signataire(lu)}</td></tr>
+        <tr><th>Fiche C2PA, origine</th><td>${origine(lu.origine)}</td></tr>
+        <tr><th>Champ IPTC, origine</th><td>${origine(lu.sourceNumerique)}</td></tr>
+      </tbody></table>`;
     $('#resultat').hidden = false;
   } catch (erreur) {
     $('#erreur').textContent = erreur.message;

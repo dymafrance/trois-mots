@@ -5,6 +5,7 @@ const discours = await ouvrirDiscours('diaporama');
 const adresse = `/api/discours/${discours.id}`;
 const { diapos } = discours;
 let ici = 0;
+const ETIQUETTE = 'Image générée par IA';
 
 const provenance = (d) => (d.source === 'fournie' ? 'Photo fournie' : `Image créée, style ${d.style === 'dessin' ? 'dessin' : 'réaliste'}`);
 const alt = (d) => d.description || d.legende || 'Photo fournie';
@@ -22,12 +23,14 @@ function afficher() {
   }
   $('#vue').innerHTML = `
     <div class="vue">
-      <img class="${d.eclaircie ? 'eclaircie' : ''}" src="${d.image}" alt="${echapper(alt(d))}">
+      <div class="cadre"><img class="${d.eclaircie ? 'eclaircie' : ''}" src="${d.image}" alt="${echapper(alt(d))}">${d.etiquette ? `<span class="etiquette">${ETIQUETTE}</span>` : ''}</div>
       <input id="legende" aria-label="Légende" maxlength="90" placeholder="Une légende" value="${echapper(d.legende)}">
     </div>
     <p class="doux petit" style="margin: 8px 0 0">${provenance(d)}${d.description ? ` · « ${echapper(d.description)} »` : ''}</p>`;
   $('#lumiere').hidden = d.source !== 'fournie';
   $('#eclaircir').checked = d.eclaircie;
+  $('#etiquette').hidden = d.source !== 'generee';
+  $('#etiqueter').checked = Boolean(d.etiquette);
   $('#legende').addEventListener('change', (e) => changer(d, { legende: e.target.value }));
 }
 
@@ -67,6 +70,7 @@ $('#photo').addEventListener('change', async (e) => {
   e.target.value = '';
 });
 $('#eclaircir').addEventListener('change', (e) => changer(diapos[ici], { eclaircie: e.target.checked }));
+$('#etiqueter').addEventListener('change', (e) => changer(diapos[ici], { etiquette: e.target.checked }));
 $('#retirer').addEventListener('click', (e) => pendant(e.currentTarget, 'Un instant…', async () => {
   await api(`${adresse}/diapos/${diapos[ici].id}`, { methode: 'DELETE' });
   diapos.splice(ici, 1);
@@ -92,6 +96,18 @@ async function dessiner(ctx, diapo, x, y, largeur, hauteur) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(diapo.legende, x + largeur / 2, y + cadre + bande / 2, largeur - 40);
+  if (diapo.etiquette) etiqueter(ctx, x, y + cadre, bande * 0.3);
+}
+
+// L'étiquette fait partie de l'image : elle reste après une capture d'écran.
+function etiqueter(ctx, gauche, bas, taille) {
+  ctx.font = `700 ${Math.round(taille)}px "Atkinson"`;
+  ctx.textAlign = 'left';
+  const [l, h] = [ctx.measureText(ETIQUETTE).width + taille * 1.4, taille * 1.9];
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(gauche + taille / 2, bas - h - taille / 2, l, h);
+  ctx.fillStyle = '#35203a';
+  ctx.fillText(ETIQUETTE, gauche + taille * 1.2, bas - h / 2 - taille / 2);
 }
 
 async function composer(choisies) {
@@ -99,7 +115,7 @@ async function composer(choisies) {
   const ctx = toile.getContext('2d');
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, 1920, 1080);
-  await document.fonts.load('40px "Young Serif"');
+  await Promise.all([document.fonts.load('40px "Young Serif"'), document.fonts.load('700 40px "Atkinson"')]);
   const colonnes = Math.ceil(Math.sqrt(choisies.length));
   const marge = choisies.length > 1 ? 24 : 0;
   const [l, h] = [1920 / colonnes, 1080 / colonnes];
@@ -126,6 +142,7 @@ function jouer(rang) {
   image.src = diapos[ici].image;
   image.alt = alt(diapos[ici]);
   image.className = diapos[ici].eclaircie ? 'eclaircie' : '';
+  $('.etiquette', scene).hidden = !diapos[ici].etiquette;
   $('figcaption', scene).textContent = diapos[ici].legende;
   clearTimeout(minuteur);
   minuteur = setTimeout(() => jouer(ici + 1), 5000);

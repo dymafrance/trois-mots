@@ -11,7 +11,7 @@ const TYPES = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpe
 const enAdresse = (octets, extension) => `data:${TYPES[extension]};base64,${octets.toString('base64')}`;
 
 function ajouter(idDiscours, diapo) {
-  const complete = { id: nouvelId('diapo'), legende: '', eclaircie: false, ...diapo };
+  const complete = { id: nouvelId('diapo'), legende: '', eclaircie: false, etiquette: false, ...diapo };
   modifier((etat) => { trouver(etat.discours, idDiscours, 'Discours').diapos.push(complete); });
   return complete;
 }
@@ -41,11 +41,12 @@ export async function ajouterPhoto(idDiscours, octets) {
   return ajouter(idDiscours, { source: 'fournie', image: rangerFichier(octets, extension) });
 }
 
-export function modifierDiapo(idDiscours, idDiapo, { legende, eclaircie }) {
+export function modifierDiapo(idDiscours, idDiapo, { legende, eclaircie, etiquette }) {
   return modifier((etat) => {
     const diapo = trouver(trouver(etat.discours, idDiscours, 'Discours').diapos, idDiapo, 'Image');
     if (legende !== undefined) diapo.legende = String(legende).slice(0, 90);
     if (eclaircie !== undefined && diapo.source === 'fournie') diapo.eclaircie = Boolean(eclaircie);
+    if (etiquette !== undefined && diapo.source === 'generee') diapo.etiquette = Boolean(etiquette);
     return diapo;
   });
 }
