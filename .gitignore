@@ -1,0 +1,7 @@
+node_modules/
+.env
+# L'état de l'application change quand on l'utilise : il se recrée depuis donnees/depart.json
+donnees/etat.json
+# Les images générées et les photos fournies
+donnees/fichiers/
+.DS_Store

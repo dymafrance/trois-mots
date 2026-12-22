@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garde-fous · Espace équipe</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe">
+  <main id="contenu">
+    <nav class="cote" aria-label="Espace équipe"></nav>
+    <section>
+      <h1>Garde-fous du diaporama</h1>
+      <p>Plusieurs couches : aucune ne suffit seule. Elles se règlent dans <code>reglages/garde-fous.json</code>, pour que chaque changement laisse une trace dans l'historique du dépôt.</p>
+      <p class="avis" id="mode" hidden>Mode démonstration : le modèle de contrôle du fournisseur n'est pas appelé.</p>
+      <table class="garde-fous"><thead><tr><th>Mesure</th><th>État</th><th>Version</th><th>Preuve</th><th>Date</th><th>Responsable</th></tr></thead><tbody id="couches"></tbody></table>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe-garde-fous.js"></script>
+</body>
+</html>

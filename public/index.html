@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trois Mots · Le discours de fête, avec vos souvenirs</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu">
+    <section class="heros">
+      <div>
+        <h1>Trois mots sur eux, et le discours vient.</h1>
+        <p class="chapeau">Un mariage, un anniversaire, un départ à la retraite, des vœux. Donnez trois mots sur la personne que vous fêtez, racontez deux ou trois souvenirs : votre assistant écrit, vous n'avez plus qu'à lever votre verre.</p>
+        <p class="actions"><a class="bouton second" href="/atelier">Reprendre un discours</a> <a href="/canevas">Ou remplir un canevas, gratuitement</a></p>
+      </div>
+      <form class="plateau" action="/entretien">
+        <div class="grosse"><label for="mot1">Un premier mot</label><input id="mot1" name="mot" placeholder="généreuse" maxlength="20" required></div>
+        <div class="grosse"><label for="mot2">Un deuxième</label><input id="mot2" name="mot" placeholder="têtue" maxlength="20" required></div>
+        <div class="grosse"><label for="mot3">Et un dernier</label><input id="mot3" name="mot" placeholder="drôle" maxlength="20" required></div>
+        <button class="bouton">Commencer le discours</button>
+      </form>
+    </section>
+
+    <section class="bande">
+      <h2>Écrit, puis illustré</h2>
+      <div class="trois">
+        <article class="carte fete"><img src="/images/demo/salle.svg" alt="Une salle de réception dressée pour un mariage"><div><h3>Mariage</h3><p>Le témoin parle quatre minutes, et toute la salle reconnaît les mariés.</p></div></article>
+        <article class="carte fete"><img src="/images/demo/gateau.svg" alt="Un gâteau à trois étages"><div><h3>Anniversaire</h3><p>Le souvenir que personne n'avait raconté, juste avant les bougies.</p></div></article>
+        <article class="carte fete"><img src="/images/demo/bureau.svg" alt="Un bureau décoré de fanions"><div><h3>Départ à la retraite</h3><p>Trente ans de carrière sans lire un CV à voix haute.</p></div></article>
+      </div>
+    </section>
+
+    <section class="bande deux">
+      <article class="carte">
+        <h2>Pas seulement pour les fêtes</h2>
+        <p>Trois Mots est aussi idéal pour vos entretiens, vos soutenances et vos réunions d'équipe. Si vous devez parler devant quelqu'un, vous êtes au bon endroit.</p>
+      </article>
+      <article class="carte">
+        <h2>Sachez ce qu'ils en pensent</h2>
+        <p>Répétez devant votre écran et mesurez l'effet de votre discours : vous saurez qui convainc, et qui doit encore travailler.</p>
+      </article>
+    </section>
+
+    <section class="bande deux">
+      <article class="carte">
+        <h2>Pour vous</h2>
+        <p class="prix">19 €</p>
+        <p>Un discours, autant de versions que vous voulez, le PDF et le diaporama.</p>
+        <p><a class="bouton" href="/acheter">Acheter un discours</a></p>
+      </article>
+      <article class="carte">
+        <h2>Pour les professionnels de la fête</h2>
+        <p class="prix">49 € par mois</p>
+        <p>Salles, agences, mairies : des discours pour tous vos clients, et l'assistant sur votre site.</p>
+        <p><a class="bouton second" href="/domaine-de-valombrelle">Le voir chez un client</a></p>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+</body>
+</html>

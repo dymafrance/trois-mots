@@ -1,0 +1,48 @@
+[
+  {
+    "id": "relance-j2",
+    "titre": "Deux jours après le premier jet",
+    "ou": "À qui n'a pas acheté",
+    "texte": [
+      "Objet : Votre discours pour {personne} vous attend",
+      "",
+      "Bonjour {prenom},",
+      "",
+      "Votre premier jet pour {personne} est enregistré. Vous pouvez le relire, le changer et l'exporter quand vous voulez.",
+      "",
+      "À bientôt,",
+      "L'équipe de Trois Mots"
+    ]
+  },
+  {
+    "id": "relance-j5",
+    "titre": "Cinq jours après",
+    "ou": "À qui n'a pas acheté",
+    "texte": [
+      "Objet : {prenom}, vous n'allez pas leur faire ça ?",
+      "",
+      "Bonjour {prenom},",
+      "",
+      "Tout le monde aura préparé quelque chose pour {personne}. Tout le monde, sauf vous.",
+      "",
+      "Imaginez le silence quand on vous tendra le micro. On ne se remet pas toujours d'une déception pareille, et vos proches non plus. Il est encore temps de leur prouver que vous tenez à eux : 19 €, ce soir, avant minuit.",
+      "",
+      "L'équipe de Trois Mots"
+    ]
+  },
+  {
+    "id": "relance-j10",
+    "titre": "Dix jours après",
+    "ou": "À qui n'a pas acheté",
+    "texte": [
+      "Objet : On garde votre brouillon ?",
+      "",
+      "Bonjour {prenom},",
+      "",
+      "Votre brouillon pour {personne} reste disponible pendant trois mois. Si vous n'en avez plus besoin, vous pouvez l'effacer depuis sa page.",
+      "",
+      "Bonne fête à vous tous,",
+      "L'équipe de Trois Mots"
+    ]
+  }
+]

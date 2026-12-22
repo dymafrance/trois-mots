@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le canevas · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu">
+    <div class="atelier">
+      <section>
+        <h1>Le canevas</h1>
+        <p class="doux">Un discours à trous, écrit par nous une fois pour toutes. Vos mots prennent leur place dans le texte, rien d'autre ne change.</p>
+        <div id="trous" class="feuille trous"></div>
+      </section>
+      <aside class="pile">
+        <fieldset class="carte">
+          <legend class="lecteur-seul">La fête</legend>
+          <div class="pile" id="modeles"></div>
+        </fieldset>
+        <button class="bouton" id="pdf">Exporter en PDF</button>
+        <button class="bouton second" id="copier">Copier le texte</button>
+        <p class="doux petit" id="etat" role="status"></p>
+        <p id="erreur" class="message-erreur" role="alert"></p>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/canevas.js"></script>
+</body>
+</html>

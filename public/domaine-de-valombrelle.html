@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domaine de Valombrelle · Salle de réception</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Le site d'un client : il a son propre style, sans rapport avec celui de Trois Mots. */
+    body { margin: 0; font: 21px/1.6 Georgia, 'Times New Roman', serif; color: #26332b; background: #f4f5ef; }
+    .demo { background: #26332b; color: #fff; font: 18px/1.4 system-ui, sans-serif; padding: 10px 40px; }
+    .demo a { color: #fff; }
+    header { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 90px; letter-spacing: .02em; }
+    header strong { font-size: 30px; font-weight: 400; }
+    header nav { display: flex; gap: 34px; }
+    .photo { height: 560px; background: url('/images/demo/photo-allee.svg') center 60% / cover; filter: brightness(1.35); }
+    section { max-width: 940px; padding: 46px 90px 90px; }
+    h1 { font-weight: 400; font-size: 50px; line-height: 1.15; margin: 0 0 18px; }
+  </style>
+</head>
+<body>
+  <p class="demo" style="margin: 0"><strong>Page de démonstration.</strong> Le Domaine de Valombrelle est inventé. Seule la conversation, en bas à droite, marche vraiment. <a href="/">Revenir à Trois Mots</a></p>
+  <header><strong>Domaine de Valombrelle</strong><nav><span>La grande salle</span><span>L'orangerie</span><span>Tarifs</span><span>Nous voir</span></nav></header>
+  <div class="photo"></div>
+  <section>
+    <h1>Votre mariage, au bout de l'allée</h1>
+    <p>Une grande salle pour 140 personnes, une orangerie pour les dîners en petit comité, et le parc rien que pour vous. Chaque couple reçoit en cadeau un discours écrit avec Trois Mots.</p>
+  </section>
+
+  <!-- Le widget de Trois Mots : le client choisit seulement le prénom affiché. -->
+  <script src="/widget/trois-mots.js" data-prenom="Margaux"></script>
+</body>
+</html>

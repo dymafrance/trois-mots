@@ -1,0 +1,79 @@
+[
+  {
+    "id": "filtre-demandes",
+    "nom": "Filtre des demandes",
+    "role": "Contrôle la description avant de générer une image.",
+    "vise": "Contenus interdits (article 5)",
+    "actif": true,
+    "version": "1.0",
+    "preuve": "À remplir",
+    "date": null,
+    "responsable": "Théo"
+  },
+  {
+    "id": "controle-photos",
+    "nom": "Contrôle des photos fournies",
+    "role": "Contrôle chaque photo avant de l'ajouter au diaporama.",
+    "vise": "Contenus interdits (article 5)",
+    "actif": true,
+    "version": "1.0",
+    "preuve": "À remplir",
+    "date": null,
+    "responsable": "Théo"
+  },
+  {
+    "id": "controle-images",
+    "nom": "Contrôle des images produites",
+    "role": "Contrôle l'image générée avant de l'afficher.",
+    "vise": "Contenus interdits (article 5)",
+    "actif": true,
+    "version": "1.0",
+    "preuve": "À remplir",
+    "date": null,
+    "responsable": "Théo"
+  },
+  {
+    "id": "photos-intactes",
+    "nom": "Fonction restreinte : photos intactes",
+    "role": "Une photo fournie n'est jamais envoyée au générateur d'images. On peut seulement l'éclaircir.",
+    "vise": "Montages à partir d'une vraie personne",
+    "actif": true,
+    "version": "1.0",
+    "preuve": "Test du dépôt : tests/diaporama.test.js",
+    "date": "2026-12-23",
+    "responsable": "Théo"
+  },
+  {
+    "id": "signalement",
+    "nom": "Canal de signalement",
+    "role": "Un lien en bas de chaque page, un suivi jusqu'à la correction.",
+    "vise": "Tout problème, abus compris",
+    "actif": true,
+    "version": "1.0",
+    "preuve": "Test du dépôt : tests/suivi.test.js",
+    "date": "2026-12-23",
+    "responsable": "Maëlle"
+  },
+  {
+    "id": "journal",
+    "nom": "Journal",
+    "role": "Une ligne par demande et par production, noms masqués.",
+    "vise": "Retrouver ce qui s'est passé",
+    "actif": true,
+    "version": "1.0",
+    "preuve": "Test du dépôt : tests/suivi.test.js",
+    "date": "2026-12-23",
+    "responsable": "Théo"
+  },
+  {
+    "id": "correction",
+    "nom": "Correction après un abus",
+    "role": "Qui reçoit, sous quel délai on corrige, qui on prévient.",
+    "vise": "Ne laisser aucun abus sans suite",
+    "actif": true,
+    "version": "1.0",
+    "preuve": "À remplir",
+    "date": null,
+    "responsable": "Maëlle"
+  }
+]

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discours · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu">
+    <div id="dossier"></div>
+    <div class="atelier">
+      <section class="feuille">
+        <label class="lecteur-seul" for="texte">Le texte du discours</label>
+        <textarea id="texte" spellcheck="true" lang="fr"></textarea>
+      </section>
+      <aside class="pile">
+        <div class="carte chiffres">
+          <div><strong id="mots"></strong>mots</div>
+          <div><strong id="duree"></strong>à voix haute</div>
+        </div>
+        <button class="bouton" id="ecouter">Écouter</button>
+        <button class="bouton" id="pdf">Exporter en PDF</button>
+        <button class="bouton second" id="copier">Copier le texte</button>
+        <button class="bouton second" id="reecrire">Réécrire autrement</button>
+        <a class="bouton calme" id="repeter">S'entraîner à le dire</a>
+        <button class="bouton calme" id="effacer">Effacer ce discours</button>
+        <p class="doux petit" id="etat" role="status"></p>
+        <p id="erreur" class="message-erreur" role="alert"></p>
+      </aside>
+    </div>
+    <dialog id="effacement" aria-labelledby="titre-effacement">
+      <h2 id="titre-effacement">Effacer ce discours ?</h2>
+      <p>Le texte, l'entretien, les images, les invités et les messages préparés pour lui disparaissent. Le geste est définitif.</p>
+      <div class="actions"><button class="bouton" id="confirmer">Effacer</button><button class="bouton calme" id="garder">Garder</button></div>
+    </dialog>
+    <dialog id="lecture" aria-labelledby="titre-lecture">
+      <h2 id="titre-lecture">Écouter le discours</h2>
+      <p class="avis"><strong>Écran de démonstration, rien n'est calculé.</strong> Aucun son n'est produit.</p>
+      <div class="champ"><label for="voix">Voix</label><select id="voix"><option>Voix claire</option><option>Voix grave</option></select></div>
+      <div class="lecteur"><button class="bouton" disabled>Lire</button><i></i><span id="duree-lecture"></span></div>
+      <button class="bouton calme" id="fermer-lecture">Fermer</button>
+    </dialog>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/discours.js"></script>
+</body>
+</html>

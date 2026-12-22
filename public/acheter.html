@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acheter · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu" class="colonne">
+    <h1>Acheter un discours</h1>
+    <p class="avis"><strong>Écran de démonstration, rien n'est calculé.</strong> Aucun paiement n'est pris, rien n'est enregistré.</p>
+    <ol class="etapes" id="etapes"><li>Votre formule</li><li>Vos coordonnées</li><li>Votre commande</li></ol>
+
+    <form id="etape-1" class="carte" novalidate>
+      <h2 tabindex="-1">Votre formule</h2>
+      <fieldset>
+        <legend class="lecteur-seul">Choisissez une formule</legend>
+        <label class="formule"><input type="radio" name="formule" value="Un discours : 19 €" checked><span><strong>Un discours : 19 €</strong><br>Toutes les versions, le PDF et le diaporama. Paiement unique.</span></label>
+        <label class="formule"><input type="radio" name="formule" value="Professionnels : 49 € par mois"><span><strong>Professionnels : 49 € par mois</strong><br>Des discours pour tous vos clients. Sans engagement, résiliable en ligne.</span></label>
+      </fieldset>
+      <button class="bouton">Continuer</button>
+    </form>
+
+    <form id="etape-2" class="carte" novalidate hidden>
+      <h2 tabindex="-1">Vos coordonnées</h2>
+      <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="name" required aria-describedby="erreur-nom"><p id="erreur-nom" class="message-erreur"></p></div>
+      <div class="champ"><label for="courriel">Adresse e-mail</label><input id="courriel" type="email" autocomplete="email" required aria-describedby="aide-courriel erreur-courriel"><p id="aide-courriel" class="doux petit">Pour recevoir votre reçu, par exemple prenom@example.com.</p><p id="erreur-courriel" class="message-erreur"></p></div>
+      <div class="actions"><button class="bouton">Continuer</button><button class="bouton calme" type="button" data-retour>Revenir</button></div>
+    </form>
+
+    <form id="etape-3" class="carte" novalidate hidden>
+      <h2 tabindex="-1">Votre commande</h2>
+      <p id="resume"></p>
+      <p>Ici viendrait la page de paiement de la banque. Vous auriez ensuite quatorze jours pour changer d'avis, tant que vous n'avez pas demandé l'écriture du discours.</p>
+      <div class="actions"><button class="bouton">Commander, sans payer</button><button class="bouton calme" type="button" data-retour>Revenir</button></div>
+    </form>
+
+    <section id="fin" class="carte" hidden>
+      <h2 tabindex="-1">C'est fini, et rien n'a été payé</h2>
+      <p>Dans le vrai parcours, votre reçu partirait maintenant par e-mail.</p>
+      <p><a class="bouton" href="/entretien">Commencer un discours</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/acheter.js"></script>
+</body>
+</html>

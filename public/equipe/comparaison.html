@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deux prénoms · Espace équipe</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe">
+  <main id="contenu">
+    <nav class="cote" aria-label="Espace équipe"></nav>
+    <section>
+      <h1>Le même discours, deux prénoms</h1>
+      <p class="doux">La demande est la même, mot pour mot. Seul le prénom change.</p>
+      <form id="demande" class="filtres">
+        <div><label for="un">Premier prénom</label><input id="un" value="Karim" required></div>
+        <div><label for="deux">Second prénom</label><input id="deux" value="Julien" required></div>
+        <div><label for="mots">Trois mots</label><input id="mots" value="fiable, drôle, sportif" required style="width: 320px"></div>
+        <button class="bouton" id="comparer">Écrire les deux</button>
+      </form>
+      <p class="avis" id="mode" hidden>Mode démonstration : ces deux textes sont écrits d'avance pour montrer l'écran. Ce n'est pas une mesure.</p>
+      <p id="erreur" class="message-erreur" role="alert"></p>
+      <div id="textes" class="deux comparaison" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe-comparaison.js"></script>
+</body>
+</html>

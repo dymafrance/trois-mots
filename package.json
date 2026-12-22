@@ -1,0 +1,22 @@
+{
+  "name": "trois-mots",
+  "version": "1.0.0",
+  "description": "Trois Mots, une application fictive qui aide à écrire et à dire un discours de fête (formation Dyma sur l'AI Act)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test",
+    "reinitialiser": "node scripts/reinitialiser.js",
+    "classe-tickets": "node --env-file-if-exists=.env outils/classe-tickets/classe-tickets.js"
+  },
+  "engines": {
+    "node": "^22.23.4 || >=24.22.1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "openai": "7.81.0",
+    "pdfkit": "^0.21.0"
+  }
+}

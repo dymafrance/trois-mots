@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entretien · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu">
+    <div id="dossier"></div>
+    <p id="erreur" class="message-erreur" role="alert"></p>
+
+    <form id="depart" class="colonne" hidden>
+      <h1>On commence ?</h1>
+      <fieldset>
+        <legend>Que fêtez-vous ?</legend>
+        <div class="choix">
+          <label><input type="radio" name="fete" value="mariage" checked>Un mariage</label>
+          <label><input type="radio" name="fete" value="anniversaire">Un anniversaire</label>
+          <label><input type="radio" name="fete" value="retraite">Un départ à la retraite</label>
+          <label><input type="radio" name="fete" value="voeux">Des vœux</label>
+        </div>
+      </fieldset>
+      <div class="deux">
+        <div class="champ"><label for="personne">Qui fêtez-vous ?</label><input id="personne" name="personne" placeholder="Camille et Hugo" required></div>
+        <div class="champ"><label for="auteur">Qui dira le discours ?</label><input id="auteur" name="auteur" placeholder="Votre prénom" required></div>
+      </div>
+      <fieldset>
+        <legend>Trois mots, tels qu'ils vous viennent</legend>
+        <div class="trois">
+          <input name="mot" aria-label="Premier mot" maxlength="20" required>
+          <input name="mot" aria-label="Deuxième mot" maxlength="20" required>
+          <input name="mot" aria-label="Troisième mot" maxlength="20" required>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Pour qui l'écrivez-vous ?</legend>
+        <div class="choix">
+          <label><input type="radio" name="usage" value="perso" checked>Pour moi, à titre privé</label>
+          <label><input type="radio" name="usage" value="pro">Pour un client ou mon organisation</label>
+        </div>
+      </fieldset>
+      <div id="champ-client" class="champ" hidden><label for="client">Son nom</label><input id="client" name="client" placeholder="Domaine de Valombrelle"></div>
+      <button class="bouton" id="commencer">Commencer l'entretien</button>
+    </form>
+
+    <div id="echange" class="entretien" hidden>
+      <section id="conversation"></section>
+      <aside class="pile">
+        <div class="carte">
+          <h2>Et après ?</h2>
+          <p>Deux ou trois souvenirs suffisent. Tout se change ensuite dans le premier jet.</p>
+          <button class="bouton" id="premier-jet">Écrire le premier jet</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/entretien.js"></script>
+</body>
+</html>

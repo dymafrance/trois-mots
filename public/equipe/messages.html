@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages système · Espace équipe</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe">
+  <main id="contenu">
+    <nav class="cote" aria-label="Espace équipe"></nav>
+    <section>
+      <h1>Messages système</h1>
+      <p class="doux">Les phrases que l'application dit toute seule. Capucine les relit.</p>
+      <div class="deux" style="grid-template-columns: 420px 1fr">
+        <div id="messages" class="liste-boutons"></div>
+        <div><div id="editeur"></div><p id="erreur" class="message-erreur" role="alert"></p></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe-messages.js"></script>
+</body>
+</html>

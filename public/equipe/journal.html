@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal · Espace équipe</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe">
+  <main id="contenu">
+    <nav class="cote" aria-label="Espace équipe"></nav>
+    <section>
+      <h1>Journal</h1>
+      <p class="doux">Une ligne par moment où l'assistant parle ou produit. Les noms sont masqués avant l'écriture.</p>
+      <form id="filtres" class="filtres">
+        <div><label for="du">Du</label><input type="date" id="du" name="du"></div>
+        <div><label for="au">Au</label><input type="date" id="au" name="au"></div>
+        <div><label for="fonction">Fonction</label><select id="fonction" name="fonction"><option value="">Toutes</option></select></div>
+        <a class="bouton second" id="csv" download>Exporter en CSV</a>
+      </form>
+      <p id="total" role="status"></p>
+      <table><thead><tr><th>Date</th><th>Fonction</th><th>Action</th><th>Détail</th></tr></thead><tbody id="lignes"></tbody></table>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe-journal.js"></script>
+</body>
+</html>

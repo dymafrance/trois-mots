@@ -1,0 +1,3 @@
+[
+  { "id": "ton", "titre": "Le ton de l'assistant", "ou": "Entretien", "choix": ["chaleureux", "sobre"], "texte": "chaleureux" }
+]

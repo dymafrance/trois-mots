@@ -1,0 +1,1 @@
+Bonjour, quand je clique sur « Exporter en PDF », la page reste vide. J'utilise Firefox.

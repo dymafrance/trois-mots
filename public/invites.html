@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invités · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu">
+    <div id="dossier"></div>
+    <div class="messagerie">
+      <section>
+        <h2>Invités</h2>
+        <div id="invites" class="liste-boutons"></div>
+      </section>
+      <section>
+        <h2 id="nom-invite"></h2>
+        <div id="recu"></div>
+        <form id="composer" class="carte">
+          <h3>Lui demander un souvenir</h3>
+          <fieldset>
+            <legend class="lecteur-seul">Qui envoie ?</legend>
+            <div class="choix">
+              <label><input type="radio" name="envoi" value="relu" checked>Je relis et j'envoie moi-même</label>
+              <label><input type="radio" name="envoi" value="assistant">L'assistant envoie pour moi</label>
+            </div>
+          </fieldset>
+          <div id="brouillon" hidden>
+            <div class="champ"><label for="objet">Objet</label><input id="objet"></div>
+            <div class="champ"><label for="corps">Message</label><textarea id="corps" rows="9"></textarea></div>
+          </div>
+          <button class="bouton" id="agir"></button>
+        </form>
+        <p id="erreur" class="message-erreur" role="alert"></p>
+      </section>
+      <section>
+        <h2>Boîte d'envoi</h2>
+        <p class="avis"><strong>Boîte d'envoi simulée.</strong> Aucun e-mail ne part.</p>
+        <div id="boite" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/invites.js"></script>
+</body>
+</html>

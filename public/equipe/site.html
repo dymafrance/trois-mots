@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site de vente · Espace équipe</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe">
+  <main id="contenu">
+    <nav class="cote" aria-label="Espace équipe"></nav>
+    <section>
+      <h1>Site de vente</h1>
+      <table>
+        <thead><tr><th>Page</th><th>À qui</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/">Accueil</a></td><td>Tout le monde</td><td><span class="puce vert">En ligne</span></td></tr>
+          <tr><td><a href="/conditions">Conditions</a></td><td>Tout le monde</td><td><span class="puce vert">En ligne</span></td></tr>
+          <tr><td><a href="/emails/ecole-de-commerce.html">E-mail commercial</a></td><td>Écoles de commerce</td><td><span class="puce vert">Envoyé par Idriss</span></td></tr>
+          <tr><td><a href="/emails/grand-compte.html">E-mail commercial</a></td><td>Grands comptes</td><td><span class="puce vert">Envoyé par Idriss</span></td></tr>
+          <tr><td><a href="/emails/salle-de-reception.html">E-mail commercial</a></td><td>Salles de réception</td><td><span class="puce vert">Envoyé par Idriss</span></td></tr>
+          <tr><td><a id="lien-roles">IA et rôles</a></td><td>Clients professionnels</td><td><span id="etat-roles" class="puce"></span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 24px"><button class="bouton" id="publier"></button></p>
+      <p id="erreur" class="message-erreur" role="alert"></p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe-site.js"></script>
+</body>
+</html>

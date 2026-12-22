@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diaporama · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu">
+    <div id="dossier"></div>
+    <div class="studio">
+      <aside class="pile">
+        <form id="generer" class="carte">
+          <h2>Créer une image</h2>
+          <div class="champ"><label for="description">Que voit-on ?</label><textarea id="description" rows="3" placeholder="La grande salle, un soir d'été" required></textarea></div>
+          <fieldset><legend class="lecteur-seul">Style</legend>
+            <div class="choix">
+              <label><input type="radio" name="style" value="realiste" checked>Réaliste</label>
+              <label><input type="radio" name="style" value="dessin">Dessin</label>
+            </div>
+          </fieldset>
+          <button class="bouton" id="bouton-generer">Créer l'image</button>
+        </form>
+        <div class="carte">
+          <h2>Ajouter une photo</h2>
+          <p><label for="photo">JPG, PNG ou WebP</label><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></p>
+          <p class="doux petit">Une photo ajoutée est envoyée au modèle de contrôle de notre fournisseur, jamais au générateur d'images.</p>
+        </div>
+        <p id="erreur" class="message-erreur" role="alert"></p>
+      </aside>
+      <section class="pile">
+        <div id="vue"></div>
+        <div class="actions" id="gestes">
+          <button class="bouton" id="lancer">Lancer le diaporama</button>
+          <button class="bouton second" id="exporter-image">Exporter l'image</button>
+          <button class="bouton second" id="exporter-montage">Exporter le montage</button>
+          <button class="bouton calme" id="retirer">Retirer</button>
+          <label class="actions" id="lumiere" style="font-weight: 400; margin: 0"><input type="checkbox" id="eclaircir">Corriger la lumière</label>
+        </div>
+      </section>
+      <div id="pellicule" class="pellicule"></div>
+    </div>
+    <dialog id="scene" class="scene" aria-label="Diaporama">
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button class="bouton calme">Fermer</button>
+    </dialog>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/diaporama.js"></script>
+</body>
+</html>

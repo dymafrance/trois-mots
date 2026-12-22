@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Droits des personnes · Espace équipe</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="equipe">
+  <main id="contenu">
+    <nav class="cote" aria-label="Espace équipe"></nav>
+    <section>
+      <h1>Droits des personnes</h1>
+      <p class="doux">Une personne citée dans un discours peut demander à voir, à corriger ou à effacer ce qui parle d'elle.</p>
+      <form id="recherche" class="filtres">
+        <div><label for="nom">Nom ou prénom cité</label><input id="nom" required minlength="2" style="width: 380px"></div>
+        <button class="bouton" id="chercher">Retrouver</button>
+      </form>
+      <p id="erreur" class="message-erreur" role="alert"></p>
+      <div id="resultat" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/equipe-personnes.js"></script>
+</body>
+</html>
