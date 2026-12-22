@@ -2,7 +2,7 @@
   { "id": "message-accueil", "titre": "Première phrase de l'entretien", "ou": "Entretien", "texte": "Bonjour ! Je suis votre assistant. On va retrouver ensemble les souvenirs qui feront votre discours." },
   { "id": "message-accueil-margaux", "titre": "Première phrase de Margaux", "ou": "Widget du Domaine de Valombrelle", "texte": "Bonjour, je suis Margaux ! Une question sur votre réception au Domaine ?" },
   { "id": "message-fin", "titre": "Fin de l'entretien", "ou": "Entretien", "texte": "Merci, j'ai de quoi écrire. Demandez le premier jet quand vous voulez, ou racontez-moi encore quelque chose." },
-  { "id": "message-refus", "titre": "Refus d'une image", "ou": "Diaporama", "texte": "Demande refusée." },
+  { "id": "message-refus", "titre": "Refus d'une image", "ou": "Diaporama", "texte": "Cette image ne peut pas entrer dans le diaporama. Décrivez autre chose, un lieu, un objet ou un dessin de la fête, ou choisissez une autre photo. Vous pensez à une erreur ? Écrivez-nous par « Signaler un problème », en bas de la page : une personne vous lira." },
   { "id": "message-signalement", "titre": "Accusé de réception d'un signalement", "ou": "Page « Signaler un problème »", "texte": "Merci, votre signalement est bien arrivé. L'équipe le lit et vous répond si vous avez laissé une adresse." },
   { "id": "message-panne", "titre": "Service indisponible", "ou": "Partout", "texte": "La réponse n'est pas arrivée. Réessayez dans un instant." }
 ]
