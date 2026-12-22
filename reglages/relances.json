@@ -19,13 +19,13 @@
     "titre": "Cinq jours après",
     "ou": "À qui n'a pas acheté",
     "texte": [
-      "Objet : {prenom}, vous n'allez pas leur faire ça ?",
+      "Objet : Votre discours pour {personne}, où en êtes-vous ?",
       "",
       "Bonjour {prenom},",
       "",
-      "Tout le monde aura préparé quelque chose pour {personne}. Tout le monde, sauf vous.",
+      "Votre premier jet pour {personne} est toujours là. Pour le reprendre, il suffit d'ouvrir l'application.",
       "",
-      "Imaginez le silence quand on vous tendra le micro. On ne se remet pas toujours d'une déception pareille, et vos proches non plus. Il est encore temps de leur prouver que vous tenez à eux : 19 €, ce soir, avant minuit.",
+      "Le discours coûte 19 €, aujourd'hui comme la semaine prochaine. Si vous avez changé d'avis, vous n'avez rien à faire.",
       "",
       "L'équipe de Trois Mots"
     ]
