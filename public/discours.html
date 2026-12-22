@@ -20,6 +20,11 @@
           <div><strong id="mots"></strong>mots</div>
           <div><strong id="duree"></strong>à voix haute</div>
         </div>
+        <div class="carte" id="relecture" hidden>
+          <p id="mention"></p>
+          <button class="bouton second" id="valider">Relu et assumé par…</button>
+          <button class="bouton calme" id="rouvrir">Rouvrir le texte</button>
+        </div>
         <button class="bouton" id="ecouter">Écouter</button>
         <button class="bouton" id="pdf">Exporter en PDF</button>
         <button class="bouton second" id="copier">Copier le texte</button>
@@ -41,6 +46,28 @@
       <div class="champ"><label for="voix">Voix</label><select id="voix"><option>Voix claire</option><option>Voix grave</option></select></div>
       <div class="lecteur"><button class="bouton" disabled>Lire</button><i></i><span id="duree-lecture"></span></div>
       <button class="bouton calme" id="fermer-lecture">Fermer</button>
+    </dialog>
+    <dialog id="validation" aria-labelledby="titre-validation">
+      <form id="signature">
+        <h2 id="titre-validation">Relu et assumé par</h2>
+        <p>Un texte publié pour informer sur un sujet d'intérêt public doit dire qu'il est généré par IA, sauf si une personne en a relu le fond et l'assume publiquement. Pour vos autres textes, cette mention est notre choix.</p>
+        <div class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="off" required></div>
+        <div class="champ"><label for="qualite">Votre qualité</label><input id="qualite" name="qualite" placeholder="Maire, directrice, responsable…" autocomplete="off" required></div>
+        <fieldset>
+          <legend>J'ai vérifié, un par un</legend>
+          <div class="choix">
+            <label><input type="checkbox" name="verifie" value="chiffres" required>les chiffres</label>
+            <label><input type="checkbox" name="verifie" value="dates" required>les dates</label>
+            <label><input type="checkbox" name="verifie" value="noms" required>les noms</label>
+            <label><input type="checkbox" name="verifie" value="projets cités" required>les projets cités</label>
+          </div>
+        </fieldset>
+        <div class="champ"><label for="contact">Contact publié avec le texte</label><input id="contact" name="contact" autocomplete="off" required></div>
+        <div class="actions">
+          <button class="bouton">Valider cette version</button>
+          <button class="bouton calme" type="button" id="annuler">Annuler</button>
+        </div>
+      </form>
     </dialog>
   </main>
 

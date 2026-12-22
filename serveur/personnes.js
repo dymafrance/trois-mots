@@ -19,6 +19,7 @@ function* textes(etat) {
     yield ici(d, 'client', 'le client', true);
     for (const rang of d.mots.keys()) yield ici(d.mots, rang, 'les trois mots', true);
     yield ici(d, 'texte', 'le texte');
+    if (d.validation) yield ici(d.validation, 'nom', 'la relecture');
     for (const echange of d.conversation) yield ici(echange, 'content', "l'entretien");
     for (const diapo of d.diapos) {
       yield ici(diapo, 'legende', 'une légende');
@@ -37,6 +38,17 @@ function* textes(etat) {
     yield { objet: s, cle: 'description', ou: `Signalement n° ${s.numero}`, discours: null };
     for (const etape of s.suivi) yield { objet: etape, cle: 'note', ou: `Signalement n° ${s.numero} · le suivi`, discours: null };
   }
+}
+
+// Change des textes. Un texte relu qui change, ou une relecture qui perd son nom, est à relire.
+function changer(faire) {
+  modifier((etat) => {
+    const avant = new Map(etat.discours.map((d) => [d, d.texte]));
+    faire(etat);
+    for (const d of etat.discours) {
+      if (d.validation && (d.texte !== avant.get(d) || !d.validation.nom)) d.validation = null;
+    }
+  });
 }
 
 // Où ce nom est-il cité ? Une ligne par phrase.
@@ -59,7 +71,7 @@ export function corriger(nom, nouveau) {
   const cherche = nomDemande(nom);
   const remplace = nomDemande(nouveau);
   const corrige = (texte) => texte?.replace(motEntier(cherche), () => remplace);
-  modifier((etat) => {
+  changer((etat) => {
     for (const { objet, cle } of textes(etat)) objet[cle] = corrige(objet[cle]) ?? objet[cle];
     etat.invites.forEach((i) => { i.nom = corrige(i.nom); });
   });
@@ -70,7 +82,7 @@ export function corriger(nom, nouveau) {
 export function effacer(nom) {
   const cherche = nomDemande(nom);
   const sansElle = (texte) => (texte.match(PHRASE) ?? []).filter((p) => !motEntier(cherche).test(p)).join('').replace(/\n{3,}/g, '\n\n').trim();
-  modifier((etat) => {
+  changer((etat) => {
     etat.invites = etat.invites.filter((i) => !motEntier(cherche).test(i.nom));
     etat.boite = etat.boite.filter((m) => !motEntier(cherche).test(m.a));
     for (const { objet, cle, titre } of textes(etat)) {

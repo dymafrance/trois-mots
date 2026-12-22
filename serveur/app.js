@@ -10,6 +10,7 @@ import * as personnes from './personnes.js';
 import * as signalements from './signalements.js';
 import * as reglages from './reglages.js';
 import * as clients from './clients.js';
+import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { verifier } from './verification.js';
 import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
@@ -39,16 +40,21 @@ app.get('/api/etat', (req, res) => {
 
 // --- Le discours ---
 
+// Un discours, avec la mention qu'il portera à l'export.
+const rendre = (res, d) => res.json({ ...d, mention: mentionDe(d) });
+
 app.get('/api/discours', (req, res) => res.json(lire().discours));
 app.post('/api/discours', async (req, res) => res.status(201).json(await discours.commencer(req.body)));
-app.get('/api/discours/:id', (req, res) => res.json(discours.discoursDe(req.params.id)));
+app.get('/api/discours/:id', (req, res) => rendre(res, discours.discoursDe(req.params.id)));
 app.delete('/api/discours/:id', (req, res) => {
   discours.effacer(req.params.id);
   res.json({});
 });
 app.post('/api/discours/:id/reponses', async (req, res) => res.json(await discours.repondre(req.params.id, req.body.message)));
-app.post('/api/discours/:id/premier-jet', async (req, res) => res.json(await discours.ecrirePremierJet(req.params.id)));
-app.put('/api/discours/:id/texte', (req, res) => res.json(discours.enregistrerTexte(req.params.id, { texte: String(req.body.texte ?? '') })));
+app.post('/api/discours/:id/premier-jet', async (req, res) => rendre(res, await discours.ecrirePremierJet(req.params.id)));
+app.put('/api/discours/:id/texte', (req, res) => rendre(res, discours.enregistrerTexte(req.params.id, String(req.body.texte ?? ''))));
+app.post('/api/discours/:id/validation', (req, res) => rendre(res, valider(req.params.id, req.body)));
+app.delete('/api/discours/:id/validation', (req, res) => rendre(res, rouvrir(req.params.id)));
 
 app.get('/api/discours/:id/pdf', async (req, res) => {
   const d = discours.discoursDe(req.params.id);
@@ -56,6 +62,7 @@ app.get('/api/discours/:id/pdf', async (req, res) => {
     titre: `Pour ${d.personne}`,
     sousTitre: `${discours.FETES[d.fete]} · dit par ${d.auteur}`,
     texte: d.texte,
+    mention: mentionDe(d),
     origine: d.version > 0 ? 'assistant' : 'personne', // version 0 : la personne a tout écrit elle-même
   });
   journaliser({ fonction: 'Export', action: 'Discours exporté en PDF', detail: `Discours ${d.id}, version ${d.version}. ${fichier.marquage}` });

@@ -17,7 +17,7 @@ function ajouter(idDiscours, diapo) {
 }
 
 export async function genererImage(idDiscours, { description, style }) {
-  discoursDe(idDiscours);
+  const discours = discoursDe(idDiscours);
   if (!description?.trim()) throw erreur(400, "Décrivez l'image en une phrase.");
   await controler('filtre-demandes', { texte: description });
   const { octets, extension } = await dessiner({ description: description.trim(), style });
@@ -26,6 +26,7 @@ export async function genererImage(idDiscours, { description, style }) {
   return ajouter(idDiscours, {
     source: 'generee',
     style: style === 'dessin' ? 'dessin' : 'realiste',
+    etiquette: Boolean(discours.client) && style !== 'dessin', // proposée d'office au client professionnel
     description: description.trim(),
     image: rangerFichier(octets, extension),
   });

@@ -141,7 +141,8 @@
           "description": "La grande salle du Domaine dressée pour un mariage, lumière du soir",
           "image": "/images/demo/salle.svg",
           "legende": "La grande salle, prête pour vous",
-          "eclaircie": false
+          "eclaircie": false,
+          "etiquette": true
         },
         {
           "id": "diapo-gateau",

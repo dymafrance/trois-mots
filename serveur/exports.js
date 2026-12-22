@@ -19,8 +19,8 @@ async function finir(fichier, { titre, source, composants }) {
   return { ...fichier, octets, marquage: `Marquage actif, ${METHODE}` };
 }
 
-// Le discours, en grands caractères, pour être lu debout. `origine` : « assistant », « personne » ou « canevas ».
-export async function exporterTexte({ titre, sousTitre, texte, origine }) {
+// Le discours, en grands caractères, pour être lu debout. `origine` : « assistant », « personne » ou « canevas ». `mention` : la ligne à lire sous le titre.
+export async function exporterTexte({ titre, sousTitre, texte, origine, mention }) {
   if (!texte?.trim()) throw erreur(400, "Il n'y a pas encore de texte à exporter.");
   const pdf = new PDFDocument({
     size: 'A4',
@@ -33,7 +33,8 @@ export async function exporterTexte({ titre, sousTitre, texte, origine }) {
   pdf.registerFont('texte', police('AtkinsonHyperlegible-Regular.ttf'));
 
   pdf.font('titre').fontSize(27).fillColor('#35203a').text(titre);
-  pdf.font('texte').fontSize(13).fillColor('#6b5570').text(sousTitre, { paragraphGap: 24 });
+  pdf.font('texte').fontSize(13).fillColor('#6b5570').text(sousTitre, { paragraphGap: mention ? 4 : 24 });
+  if (mention) pdf.fillColor('#35203a').text(mention, { paragraphGap: 24 });
   pdf.fontSize(15).fillColor('#35203a').text(texte.trim(), { lineGap: 6, paragraphGap: 4 });
 
   const { count } = pdf.bufferedPageRange();

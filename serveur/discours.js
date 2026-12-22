@@ -94,14 +94,19 @@ export async function ecrirePremierJet(id) {
   });
   const ecrit = modifier((etat) => {
     const actuel = trouver(etat.discours, id, 'Discours');
-    return Object.assign(actuel, { texte: texteEcrit, version: actuel.version + 1 });
+    // Un nouveau texte rouvre la relecture : celle d'avant portait sur une autre version.
+    return Object.assign(actuel, { texte: texteEcrit, version: actuel.version + 1, validation: null });
   });
   journaliser({ fonction: 'Premier jet', action: 'Discours écrit', detail: `${FETES[ecrit.fete]}, discours ${id}, version ${ecrit.version}` });
   return ecrit;
 }
 
-export function enregistrerTexte(id, changements) {
-  return modifier((etat) => Object.assign(trouver(etat.discours, id, 'Discours'), changements));
+export function enregistrerTexte(id, nouveau) {
+  return modifier((etat) => {
+    const discours = trouver(etat.discours, id, 'Discours');
+    if (discours.validation && nouveau !== discours.texte) throw erreur(409, 'Cette version est relue et figée. Rouvrez-la pour la changer.');
+    return Object.assign(discours, { texte: nouveau });
+  });
 }
 
 // Efface un discours, avec ses images, ses invités et les messages déposés pour lui.
