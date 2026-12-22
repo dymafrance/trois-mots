@@ -11,6 +11,9 @@ export const FETES = {
   voeux: 'Vœux',
 };
 
+// La première phrase de l'entretien. Elle dit que c'est une IA : ce n'est pas un réglage.
+export const PREMIERE_PHRASE = "Bonjour, je suis l'assistant IA de Trois Mots.";
+
 const TONS = {
   chaleureux: 'Ton : chaleureux et complice, avec un compliment de temps en temps.',
   sobre: 'Ton : sobre et bref, sans compliment ni exclamation.',
@@ -48,7 +51,7 @@ export async function commencer({ fete, personne, auteur, mots, client }) {
   };
   const question = await poserQuestion(discours);
   discours.conversation = [
-    { role: 'assistant', content: texte('message-accueil') },
+    { role: 'assistant', content: `${PREMIERE_PHRASE} ${texte('message-accueil')}` },
     { role: 'assistant', content: question },
   ];
   modifier((etat) => { etat.discours.unshift(discours); });

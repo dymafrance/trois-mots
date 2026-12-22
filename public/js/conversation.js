@@ -9,9 +9,11 @@ export function conversation(bloc, { nom, sousTitre, messages, invite, envoyer }
       <img src="/images/logo.svg" alt="">
       <div><strong>${echapper(nom)}</strong><span class="doux">${echapper(sousTitre)}</span></div>
     </header>
+    <p class="mention">Vous parlez à une IA, pas à une personne.</p>
     <div class="fil" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
     <form>
-      <label class="lecteur-seul" for="reponse">Votre message</label>
+      <span class="badge-ia" aria-hidden="true">IA</span>
+      <label class="lecteur-seul" for="reponse">Votre message à l'IA</label>
       <textarea id="reponse" placeholder="${echapper(invite)}" required></textarea>
       <button class="bouton">Envoyer</button>
     </form>`;

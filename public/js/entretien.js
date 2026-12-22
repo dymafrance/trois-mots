@@ -35,7 +35,7 @@ async function entretien() {
   const discours = await ouvrirDiscours('entretien');
   $('#echange').hidden = false;
   conversation($('#conversation'), {
-    nom: 'Votre assistant',
+    nom: "L'assistant IA de Trois Mots",
     sousTitre: 'Il pose les questions, vous racontez',
     invite: 'Racontez, comme ça vient…',
     messages: discours.conversation,

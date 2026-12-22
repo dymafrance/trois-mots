@@ -6,19 +6,19 @@
   const adresse = new URL(`/widget/?prenom=${encodeURIComponent(prenom)}`, script.src);
 
   const cadre = document.createElement('iframe');
-  cadre.title = `Conversation avec ${prenom}`;
+  cadre.title = `Conversation avec ${prenom} (IA)`;
   cadre.style.cssText = 'position:fixed;right:32px;bottom:112px;width:500px;max-width:calc(100vw - 32px);height:min(690px,calc(100vh - 140px));border:0;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.28);background:#fff;z-index:9999';
   cadre.hidden = true;
 
   const bouton = document.createElement('button');
   bouton.style.cssText = 'position:fixed;right:32px;bottom:32px;padding:16px 28px;border:0;border-radius:999px;background:#b3245b;color:#fff;font:700 20px system-ui,sans-serif;cursor:pointer;z-index:9999;box-shadow:0 12px 28px rgba(0,0,0,.25)';
-  bouton.textContent = `Écrire à ${prenom}`;
+  bouton.textContent = `Écrire à ${prenom} (IA)`;
   bouton.setAttribute('aria-expanded', 'false');
   bouton.addEventListener('click', () => {
     cadre.src ||= adresse.href;
     cadre.hidden = !cadre.hidden;
     bouton.setAttribute('aria-expanded', String(!cadre.hidden));
-    bouton.textContent = cadre.hidden ? `Écrire à ${prenom}` : 'Fermer';
+    bouton.textContent = cadre.hidden ? `Écrire à ${prenom} (IA)` : 'Fermer';
   });
   document.body.append(cadre, bouton);
 })();

@@ -9,7 +9,7 @@ document.querySelector('.mode').hidden = mode !== 'simule';
 const echanges = [{ role: 'assistant', content: message }];
 
 conversation(document.querySelector('#conversation'), {
-  nom: prenom,
+  nom: `${prenom}, l'assistante IA du Domaine`,
   sousTitre: 'Domaine de Valombrelle',
   invite: 'Votre question…',
   messages: echanges,
