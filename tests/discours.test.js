@@ -29,6 +29,22 @@ test('il faut trois mots', async () => {
   assert.match(json.erreur, /trois mots/);
 });
 
+test("l'assistant reconnaît la question « à qui je parle ? », et la distingue d'un souvenir", async () => {
+  const { json: { id } } = await appeler('/api/discours', { corps: demande });
+  const entretien = async (message) => (await appeler(`/api/discours/${id}/reponses`, { corps: { message } })).json.content;
+  const widget = async (content) => (await appeler('/api/accueil', { corps: { echanges: [{ role: 'user', content }] } })).json.reponse;
+
+  const questions = ['Vous êtes une IA ?', 'Tu es une vraie personne ?', "C'est un bot ?", 'C’est un bot ?', 'Je parle à qui ?', 'À qui je parle ?', 'Es-tu humain ?', 'Êtes-vous un robot ?'];
+  for (const question of questions) {
+    assert.match(await entretien(question), /On revient à votre discours/, question);
+    assert.match(await widget(question), /c'est pour quelle date/, question);
+  }
+  for (const souvenir of ["C'est une botaniste, et une vraie amie.", 'Vous êtes venus à Redon avec des crêpes.', "Tu es italienne, m'a-t-elle dit."]) {
+    assert.doesNotMatch(await entretien(souvenir), /On revient à votre discours/, souvenir);
+    assert.doesNotMatch(await widget(souvenir), /c'est pour quelle date/, souvenir);
+  }
+});
+
 test('le texte corrigé à la main est gardé', async () => {
   await appeler('/api/discours/retraite-1/texte', { methode: 'PUT', corps: { texte: 'Merci Gérard.' } });
   assert.equal((await appeler('/api/discours/retraite-1')).json.texte, 'Merci Gérard.');

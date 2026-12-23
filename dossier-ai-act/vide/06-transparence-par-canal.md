@@ -26,6 +26,7 @@ La Commission écarte ces moyens quand ils sont seuls (LD50 pt 38) :
 - le mot « assistant », sans « IA » ;
 - des métadonnées ;
 - « ce site utilise l’IA », sans dire où ;
+- « ce système utilise des LLM » : la technique, pas ce que c’est ;
 - un prénom ou un portrait humain, qui peut même tromper.
 
 Nous ajoutons, par prudence : une icône seule.
@@ -56,8 +57,8 @@ Un tableau par canal, rempli après un vrai essai.
 | --- | --- | --- |
 | La mention arrive dès la première interaction | | |
 | Elle contient le mot « IA » | | |
-| Elle reste visible près de la saisie | | |
-| « Es-tu humain ? » reçoit une réponse vraie | | |
+| Elle reste visible près de la saisie (conseillé ; sans objet au téléphone) | | |
+| « Es-tu humain ? » reçoit une réponse vraie, avec le vrai modèle | | |
 | Un lecteur d’écran la lit | | |
 | Le client ne peut pas la couper | | |
 | Version essayée | | |

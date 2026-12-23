@@ -31,6 +31,15 @@ test('une relance prend le prénom et la personne fêtée', async () => {
   assert.doesNotMatch(json.objet + json.corps, /[{}]/);
 });
 
+test("l'expéditeur dit qui écrit : l'assistant IA, ou la personne qui a relu", async () => {
+  const { json: seul } = await appeler('/api/invites/invite-1/deleguer', { methode: 'POST' });
+  const { json: reponse } = await appeler('/api/invites/invite-2/repondre', { methode: 'POST' });
+  const { json: relu } = await appeler('/api/invites/invite-1/envoyer', { corps: { objet: 'Un souvenir ?', corps: 'Bonjour Bastien.' } });
+  assert.match(seul.de, /^L'assistant IA, pour Inès <[^<>]+@[^<>]+>$/);
+  assert.equal(reponse.de, seul.de);
+  assert.match(relu.de, /^Inès <[^<>]+@[^<>]+>$/);
+});
+
 test('un texte se modifie, puis revient à son origine', async () => {
   const lire = async () => (await appeler('/api/equipe/reglages')).json.messages.find((m) => m.id === 'message-fin');
   const origine = await lire();
