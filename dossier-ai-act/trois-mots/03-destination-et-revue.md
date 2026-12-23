@@ -12,8 +12,8 @@
 | Pays | France et Belgique |
 | Il produit | Du texte et des images. Le son est prévu : la lecture est une maquette. Aucun score |
 | Il ne sert pas à | Noter, trier ou surveiller des personnes ; déduire une émotion ; convaincre des électeurs |
-| Mauvais usages prévisibles | Faire passer une voix ou une image pour vraie ; montrer un entraînement à un jury ou à un recruteur ; envoyer les résultats d’un entraînement à un tiers, comme une école ; chercher des contenus interdits (article 5) |
-| Ce que l’interface empêche vraiment | Couper la mention « IA » ; exporter sans marquage un PDF, des cartes ou une image générés, par les boutons d’export |
+| Mauvais usages prévisibles | Préparer un entretien ou une soutenance ; montrer un bilan à un jury ou à un recruteur ; envoyer des résultats à un tiers, comme une école ; faire passer une voix ou une image pour vraie ; chercher des contenus interdits (article 5) |
+| Ce que l’interface empêche vraiment | Aucune note affichée. Aucun résultat envoyé à un tiers. Empêché aussi : couper la mention « IA » ; exporter sans marquage un PDF, des cartes ou une image générés, par les boutons d’export |
 | Textes de vente relus le | à remplir |
 | Responsable | Idriss |
 
