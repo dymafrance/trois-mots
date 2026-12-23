@@ -56,7 +56,13 @@ const REPONSES_MARGAUX = [
   [/traiteur|repas|menu|manger/i, 'Le traiteur est à votre choix, et la cuisine est équipée pour lui. Nous pouvons vous donner trois adresses que nous aimons bien.'],
 ];
 
-const demandeQuiParle = (texte) => /humain|robot|machine|vraie personne|qui (es-tu|êtes-vous)|(es-tu|êtes-vous|tu es|vous êtes|c['’]est) (une? )?(ia\b|bot\b|vraie? (personne|gens))|(es-tu|êtes-vous) (une? )?vrai|à qui je parle|je parle à qui/i.test(texte);
+// « Vous êtes une IA ? », « Je parle à qui ? » : la tournure doit se trouver dans la phrase qui finit par le « ? ».
+const TOURNURES = [
+  /(es-tu|êtes-vous|tu (n')?es|t'es|vous (n')?êtes|c'est|y a(-t-il)?|je parle (à|avec)|parler (à|avec)) (\p{L}+ )?(une? )?(ia|bot|robot|machine(?! à)|humaine?|vraie? (personne|gens))(?!\p{L})/iu,
+  /qui (es-tu|êtes-vous)|(tu es|vous êtes) qui|(es-tu|êtes-vous) (une? )?vrai|à qui je parle|je parle à qui/iu,
+];
+const demandeQuiParle = (texte) => (texte.replaceAll('’', "'").match(/[^.!?…]+!*\?/g) ?? [])
+  .some((question) => TOURNURES.some((tournure) => tournure.test(question)));
 
 // Répond comme la consigne le demande : ce qu'elle dit de l'assistant est repris tel quel.
 function presentation(consigne) {
