@@ -44,7 +44,6 @@ Base : art. 50, § 4, al. 2 — texte ; LD50 pt 134 à 136 et 138 — lignes dir
 > **Ce que nous faisons**
 > - Nous disons aux personnes qu’elles parlent à une IA, sur chaque canal.
 > - Nous marquons les PDF et les images générés que vous exportez. Ce marquage est lisible par une machine. Un texte copié, un message, un e-mail, un SMS ou une image enregistrée sans le bouton d’export ne porte pas notre fiche : cet écart est suivi dans notre dossier.
-> - Nous vous proposons une étiquette à l’export.
 >
 > **Ce que vous devez faire**
 > - Étiqueter une image réaliste qu’on peut prendre pour vraie, ou une voix imitée, même si la personne est d’accord.
