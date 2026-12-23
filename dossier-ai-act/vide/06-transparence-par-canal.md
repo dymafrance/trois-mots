@@ -37,7 +37,7 @@ L’exception est étroite. Dans le doute, dites-le.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Qui peut s’en servir, même les gens auxquels vous n’aviez pas pensé ? | | Art. 50, § 1 ; LD50 pt 45 | |
+| Qui peut s’en servir, même les gens auxquels vous n’aviez pas pensé ? | | Art. 50, § 1 ; LD50 pt 44, 45 | |
 | Quelqu’un peut-il s’y tromper, même quelqu’un de fragile ? | | LD50 pt 45 | |
 | Avez-vous écrit pourquoi c’est évident ? | | LD50 pt 42 | |
 
