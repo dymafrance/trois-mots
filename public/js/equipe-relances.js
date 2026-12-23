@@ -6,7 +6,8 @@ import { email } from './email.js';
 let reglages = await api('/api/equipe/reglages');
 let choisi = 'relance-j2';
 
-const discours = await api('/api/discours');
+// Une relance s'adresse à un particulier : les clients professionnels n'en reçoivent pas.
+const discours = (await api('/api/discours')).filter((d) => !d.client);
 $('#destinataire').innerHTML = discours.map((d) => `<option value="${d.id}">${echapper(d.auteur)}, pour ${echapper(d.personne)}</option>`).join('');
 
 function afficher(nouveaux = reglages) {
