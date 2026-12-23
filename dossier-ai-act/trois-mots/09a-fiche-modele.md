@@ -69,9 +69,9 @@ Prête à partir, si un élément manque.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Affinez-vous le modèle ? | Pas aujourd’hui. Le grand compte le demande, sur ses 2 000 discours | LD GPAI pt 62 à 64 | lignes directrices |
-| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin : voir la pièce 9b. Trois Mots ne deviendrait pas fournisseur du modèle | LD GPAI pt 63 | lignes directrices |
-| L’auteur du modèle a-t-il clairement exclu l’Union de sa licence ? | À lire avant de choisir : à remplir | LD GPAI pt 59 | lignes directrices |
+| Affinez-vous le modèle ? | Pas aujourd’hui. Le grand compte le demande, sur ses 2 000 discours | LD GPAI pt 59 à 61 | lignes directrices |
+| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin : voir la pièce 9b. Trois Mots ne deviendrait pas fournisseur du modèle | LD GPAI pt 60 | lignes directrices |
+| L’auteur du modèle a-t-il clairement exclu l’Union de sa licence ? | À lire avant de choisir : à remplir | LD GPAI pt 56 | lignes directrices |
 | Qui marque les sorties d’un modèle hébergé chez vous ? | Trois Mots, seul | Art. 50, § 2 | texte |
 
 **Réponse au grand compte**
