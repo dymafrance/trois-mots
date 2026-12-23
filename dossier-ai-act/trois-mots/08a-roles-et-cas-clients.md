@@ -6,7 +6,7 @@
 
 | Qui | Rôle | Ce qu’il doit faire | Article | Certitude |
 | --- | --- | --- | --- | --- |
-| Trois Mots | Fournisseur du système, pas du modèle | Informer, marquer, refuser les interdits | Art. 3, 3) ; art. 5 ; art. 50, § 1 et 2 ; LD GPAI pt 57 | texte ; lignes directrices |
+| Trois Mots | Fournisseur du système, pas du modèle | Informer, marquer, refuser les interdits | Art. 3, 3) ; art. 5 ; art. 50, § 1 et 2 ; LD GPAI pt 55 | texte ; lignes directrices |
 | Domaine de Valombrelle, mairie | Déployeur | Étiqueter ce qu’il diffuse quand c’est dû | Art. 3, 4) ; art. 50, § 4 | texte ; rôle du Domaine : notre lecture |
 | Minuit Confettis | À trancher : voir la partie 3 et la pièce 11c | — | Art. 3, 3) ; LD50 pt 11 | notre lecture (fragile) |
 | Le témoin, la mariée | Pas déployeur : usage personnel | Rien au titre de l’AI Act. Le code pénal protège la voix et l’image des autres | Art. 2, § 10 ; art. 3, 4) | texte ; code pénal : texte (non relu) |
@@ -28,9 +28,9 @@ La page ne contient aucune promesse de conformité et aucun label.
 | Minuit Confettis | Vendre l’application sous sa marque, sans rien changer | Non | À trancher : la définition vise aussi qui met sur le marché à son nom. Contre l’idée qu’il resterait déployeur : les lignes directrices citent comme fournisseur l’entreprise qui fournit une application sous son propre nom (LD50 pt 11, premier exemple) | Fournisseur : nous restons tenus | Sous conditions écrites, après avis | Art. 3, 3) ; LD50 pt 11 | notre lecture (fragile) |
 | Minuit Confettis | Vendre sous sa marque et modifier le produit | Oui | Fournisseur du nouveau système | Fournisseur du système d’origine : nous restons tenus d’informer et de marquer | Sous conditions écrites, après avis | LD50 pt 11 | lignes directrices ; notre lecture (fragile) |
 | Mairie | Publier les vœux du maire | Non | Déployeur | Fournisseur | Oui, avec « Relu et assumé par », sinon la mention s’affiche | Art. 50, § 4, al. 2 ; LD50 pt 131 | texte ; vœux comme texte d’intérêt public : notre lecture |
-| École de commerce | Entraîner ses étudiants aux soutenances | Non | Déployeur | Fournisseur | S’entraîner pour soi : oui. Montrer un bilan ou noter : pas sans repasser la question 8. Lecture fragile : le texte vise aussi l’évaluation qui sert à orienter l’apprentissage. Zone grise dès que le bilan guide la progression | Annexe III, 3 b) | texte ; entraînement pour soi : notre lecture |
+| École de commerce | Entraîner ses étudiants aux soutenances | Non | Déployeur | Fournisseur | Écrire et répéter pour soi un discours de fête : oui. Montrer le bilan à un jury, ou noter : non, le contrat et les conditions l’excluent. Préparer une soutenance, même pour soi : non. C’est notre choix : Trois Mots est destiné aux fêtes. La loi le permettrait sans doute, mais les lignes qui le disent sont un projet | Art. 3, 12) ; annexe III, 3 b) | bilan montré au jury : texte ; soutenance pour soi : décision de l’équipe, et projet pour ce que la loi permettrait |
 | Cabinet de recrutement | Noter l’oral de ses candidats | Il change l’usage | Il deviendrait fournisseur à haut risque au 2 décembre 2027 | Voir l’article 25 | Non pour l’instant, pilote compris | Annexe III, 4 a) ; art. 25, § 1, c) | texte ; pilote : notre lecture |
-| Grand compte | Un modèle ouvert, affiné, hébergé en France | Oui, le modèle | Déployeur | Fournisseur du système. Pas du modèle tant que l’affinage reste loin du repère | Oui, après avoir refait les tests | LD GPAI pt 62 à 64 | lignes directrices |
+| Grand compte | Un modèle ouvert, affiné, hébergé en France | Oui, le modèle | Déployeur | Fournisseur du système. Pas du modèle tant que l’affinage reste loin du repère | Oui, après avoir refait les tests | LD GPAI pt 59 à 61 | lignes directrices |
 | DRH d’un client | Mesurer l’enthousiasme au séminaire | — | Déployeur | Fournisseur | Non. Un questionnaire volontaire : oui | Art. 5, § 1, f) | texte |
 
 Le « pilote » du cabinet ne change rien : de vrais candidats seraient notés. Le régime des essais encadrés demande un plan approuvé par une autorité (art. 60, § 4). La France ne l’a pas encore désignée.

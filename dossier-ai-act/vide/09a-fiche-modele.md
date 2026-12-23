@@ -78,9 +78,9 @@ Une condition du fournisseur peut interdire ce que la loi permet.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Affinez-vous le modèle ? (pièce 9b) | | LD GPAI pt 62 à 64 | |
-| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | | LD GPAI pt 63 | |
-| L’auteur du modèle a-t-il clairement exclu l’Union de sa licence ? Si oui, vous pouvez devenir fournisseur du modèle | | LD GPAI pt 59 | |
+| Affinez-vous le modèle ? (pièce 9b) | | LD GPAI pt 59 à 61 | |
+| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | | LD GPAI pt 60 | |
+| L’auteur du modèle a-t-il clairement exclu l’Union de sa licence ? Si oui, vous pouvez devenir fournisseur du modèle | | LD GPAI pt 56 | |
 | Qui marque les sorties d’un modèle hébergé chez vous ? | | Art. 50, § 2 | |
 
 ## 6. Avant de changer de modèle
