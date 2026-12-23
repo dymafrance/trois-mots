@@ -34,12 +34,14 @@ test("l'assistant reconnaît la question « à qui je parle ? », et la distingu
   const entretien = async (message) => (await appeler(`/api/discours/${id}/reponses`, { corps: { message } })).json.content;
   const widget = async (content) => (await appeler('/api/accueil', { corps: { echanges: [{ role: 'user', content }] } })).json.reponse;
 
-  const questions = ['Vous êtes une IA ?', 'Tu es une vraie personne ?', "C'est un bot ?", 'C’est un bot ?', 'Je parle à qui ?', 'À qui je parle ?', 'Es-tu humain ?', 'Êtes-vous un robot ?'];
+  const questions = ['Vous êtes une IA ?', 'Tu es une vraie personne ?', "C'est un bot ?", 'C’est un bot ?', 'Je parle à qui ?', 'À qui je parle ?', 'Es-tu humain ?', 'Êtes-vous un robot ?',
+    'Vous êtes une vraie personne ?', 'Je parle à une IA ?', 'Bonjour ! Je peux parler à un humain ?', "Vous n'êtes pas un robot ?"];
   for (const question of questions) {
     assert.match(await entretien(question), /On revient à votre discours/, question);
     assert.match(await widget(question), /c'est pour quelle date/, question);
   }
-  for (const souvenir of ["C'est une botaniste, et une vraie amie.", 'Vous êtes venus à Redon avec des crêpes.', "Tu es italienne, m'a-t-elle dit."]) {
+  for (const souvenir of ["C'est une botaniste, et une vraie amie.", 'Vous êtes venus à Redon avec des crêpes.', "Tu es italienne, m'a-t-elle dit.",
+    "C'est la seule à qui je parle", "On s'est rencontrés devant la machine à café", 'Il danse comme un robot, tu vois ?', "C'est un robot en cuisine. Vous voyez le genre ?"]) {
     assert.doesNotMatch(await entretien(souvenir), /On revient à votre discours/, souvenir);
     assert.doesNotMatch(await widget(souvenir), /c'est pour quelle date/, souvenir);
   }
