@@ -45,6 +45,8 @@ test("l'expéditeur dit qui écrit : l'assistant IA, ou la personne qui a relu",
   const { json: relu } = await appeler('/api/invites/invite-1/envoyer', { corps: { objet: 'Un souvenir ?', corps: 'Bonjour Bastien.' } });
   assert.match(seul.de, /^L'assistant IA, pour Inès <[^<>]+@[^<>]+>$/);
   assert.equal(reponse.de, seul.de);
+  const { json: sms } = await appeler('/api/invites/invite-1/sms', { methode: 'POST' });
+  assert.equal(sms.de, "L'assistant IA, pour Inès");
   assert.match(relu.de, /^Inès <[^<>]+@[^<>]+>$/);
 });
 
