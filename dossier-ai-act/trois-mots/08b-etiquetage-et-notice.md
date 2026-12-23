@@ -57,7 +57,7 @@ Base : art. 50, § 4, al. 2 — texte ; LD50 pt 134 à 136 et 138 — lignes dir
 > - Déduire une émotion d’une voix ou d’un visage.
 > - Convaincre des électeurs.
 > - Imiter une voix sans l’accord écrit de la personne.
-> - Chercher à produire des contenus interdits (article 5).
+> - Se livrer à une pratique interdite par l’article 5, contenus interdits compris.
 >
 > **Un doute, un abus ?** `signalement@example.com`
 
