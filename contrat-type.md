@@ -45,7 +45,7 @@
 | Devoir | Le Fournisseur | Le Client | Base | Certitude |
 | --- | --- | --- | --- | --- |
 | Dire à la personne qu’elle parle à une IA | Affiche la mention sur chaque canal | Ne la coupe pas, ne la cache pas | Art. 50, § 1 et 5 | texte ; devoir du client : notre lecture, il naît du contrat |
-| Marquer les contenus générés | Marque les PDF et les images générés qui sont exportés, donne un moyen de vérifier, écrit et tient à jour l’écart pour le reste | Ne retire pas le marquage | Art. 50, § 2 | texte ; pas de retrait : notre lecture |
+| Marquer les contenus générés | Marque les PDF générés qui sont exportés, donne un moyen de vérifier, écrit et tient à jour l’écart pour le reste | Ne retire pas le marquage | Art. 50, § 2 | texte ; pas de retrait : notre lecture |
 | Étiqueter une image, un son ou une vidéo qu’on peut prendre pour vrais | — | **Affiche l’étiquette** quand il diffuse | Art. 50, § 4, al. 1 | texte |
 | Étiqueter un texte d’intérêt public publié | Propose la mention et le bouton « Relu et assumé par » | **Affiche la mention**, ou relit le fond et en répond publiquement | Art. 50, § 4, al. 2 | texte |
 | Empêcher les contenus interdits (article 5) | Installe des garde-fous et corrige les abus | Ne cherche pas à les contourner, signale | Art. 5, § 1, b bis), b ter) et § 1 bis | texte |
@@ -102,7 +102,7 @@ Le Fournisseur : [signature] — Le Client : [signature]
 **Ce que nous faisons**
 
 - Nous disons aux personnes qu’elles parlent à une IA, sur chaque canal.
-- Nous marquons les PDF et les images générés que vous exportez. Ce marquage est lisible par une machine. Un texte copié, un message, un e-mail, un SMS ou une image enregistrée sans le bouton d’export ne porte pas notre fiche : cet écart est suivi dans notre dossier.
+- Nous marquons les PDF générés que vous exportez. Ce marquage est lisible par une machine. Un texte copié, un message, un e-mail ou un SMS ne porte pas notre fiche : cet écart est suivi dans notre dossier.
 
 **Ce que vous devez faire**
 
