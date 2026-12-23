@@ -14,6 +14,8 @@
 
 ## 2. La phrase à publier
 
+À publier seulement quand la mention et le marquage sont en place, donc après les chapitres 4 et 5.
+
 > « [Produit] est un système d’IA. Nous en sommes le fournisseur. Nous disons aux personnes qu’elles parlent à une IA et nous marquons les contenus générés. Le client professionnel qui diffuse ces contenus les étiquette quand la loi le demande. »
 
 N’écrivez aucune promesse de conformité et n’affichez aucun label : il n’en existe pas pour un produit ordinaire.
