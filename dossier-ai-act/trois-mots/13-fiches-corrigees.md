@@ -177,7 +177,7 @@ Vu avec le diaporama (chapitres 3, 5 et 6).
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Notre rôle, si nous le vendons | Fournisseur du système. Le modèle vient d’un autre | Art. 3, 3) ; LD GPAI pt 57 | texte ; lignes directrices |
+| Notre rôle, si nous le vendons | Fournisseur du système. Le modèle vient d’un autre | Art. 3, 3) ; LD GPAI pt 55 | texte ; lignes directrices |
 | Interdit ? | Il ne doit pas être fait pour les contenus interdits (article 5), et il doit les empêcher de manière fiable. Essai encadré par un juriste et des spécialistes | Art. 5, § 1, b bis), b ter) et § 1 bis | texte ; niveau des garde-fous : projet |
 | Dire que c’est une IA ? | Oui : une seule demande suivie d’une réponse peut compter comme un échange | Art. 50, § 1 ; LD50 pt 30 | lignes directrices ; application au générateur d’images : notre lecture |
 | Marquer ? | Oui, avec un moyen de détection | Art. 50, § 2 ; LD50 pt 69 et 70 | texte ; lignes directrices |
