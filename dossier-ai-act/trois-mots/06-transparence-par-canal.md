@@ -31,7 +31,7 @@ Base : LD50 pt 38 (lignes directrices).
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Qui peut s’en servir, même les gens auxquels vous n’aviez pas pensé ? | Tout le monde, enfants compris | Art. 50, § 1 ; LD50 pt 45 | lignes directrices |
+| Qui peut s’en servir, même les gens auxquels vous n’aviez pas pensé ? | Tout le monde, enfants compris | Art. 50, § 1 ; LD50 pt 44, 45 | lignes directrices |
 | Quelqu’un peut-il s’y tromper, même quelqu’un de fragile ? | Oui | LD50 pt 45 | lignes directrices |
 | Avez-vous écrit pourquoi c’est évident ? | Nous ne nous servons pas de l’exception | LD50 pt 42 | notre lecture |
 
