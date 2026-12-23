@@ -12,6 +12,7 @@ $('#publier').addEventListener('click', async (e) => {
   await pendant(e.currentTarget, 'Un instant…', async () => {
     ({ rolesPublies } = await api('/api/equipe/site', { methode: 'PUT', corps: { rolesPublies: !rolesPublies } }));
   });
+  $('#pied-roles')?.toggleAttribute('hidden', !rolesPublies);
   afficher();
 });
 afficher();
