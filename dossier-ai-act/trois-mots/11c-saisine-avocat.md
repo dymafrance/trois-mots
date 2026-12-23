@@ -27,7 +27,7 @@
 | --- | --- |
 | Notre question, en une phrase | Si Minuit Confettis vend Trois Mots sous sa marque, qui doit informer, marquer et répondre à une autorité ? |
 | La décision qui en dépend, et sa date | Signer ou non le contrat. Date : à remplir |
-| Notre produit, en deux phrases | Une application qui aide à écrire, illustrer et dire un discours de fête. Elle génère du texte et des images. Le son est prévu |
+| Notre produit, en deux phrases | Une application qui aide à écrire et à dire un discours de fête. Elle génère du texte ; les images sont coupées pour les clients, et le son est prévu |
 | Notre rôle | Fournisseur du système. Le modèle vient d’un autre |
 | Les faits utiles | Minuit Confettis est une agence de Bruxelles. Elle veut son logo, ses couleurs, et changer la consigne de l’assistant |
 | Ce que nous avons lu | Art. 3, 3) ; art. 25, § 1, qui vise seulement le haut risque ; LD50 pt 11, premier et dernier exemples |
