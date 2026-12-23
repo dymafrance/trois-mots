@@ -24,7 +24,7 @@ Copiez ce bloc pour chaque ligne de la pièce 1.
 
 | Question | Comment répondre | Réponse | Depuis | Article | Certitude |
 | --- | --- | --- | --- | --- | --- |
-| 1. Suis-je dans le champ, et à quel titre ? | Un système d’IA déduit ses sorties de ses entrées. Des règles fixes n’en sont pas un. Vous le proposez à votre nom, même gratuitement, ou vous le construisez pour votre usage : fournisseur. Vous l’utilisez au travail : déployeur | | | Art. 3, 1), 3) et 4) | |
+| 1. Suis-je dans le champ, et à quel titre ? | Un système d’IA trouve lui-même comment répondre à partir de ce qu’on lui donne. Un programme qui ne fait qu’appliquer les règles écrites par une personne n’en est pas un. Vous le proposez à votre nom, même gratuitement, ou vous le construisez pour votre usage : fournisseur. Vous l’utilisez au travail : déployeur | | | Art. 3, 1), 3) et 4) ; considérant 12 | |
 | 2. Est-ce interdit ? | Lire les dix points de la pièce 4a | | | Art. 5 | |
 | 3a. Dois-je dire que c’est une IA ? | Oui si la fonction échange directement avec une personne. Voir la pièce 6 | | | Art. 50, § 1 et 5 | |
 | 3b. Dois-je marquer la sortie ? | Oui si elle livre un texte, une image, un son ou une vidéo générés. Voir la pièce 7 | | | Art. 50, § 2 | |
