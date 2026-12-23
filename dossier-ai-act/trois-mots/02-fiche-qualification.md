@@ -8,7 +8,7 @@
 | À remplir | Réponse |
 | --- | --- |
 | Nom du produit | Trois Mots |
-| Ce qu’il fait, en une phrase | Aide à écrire, illustrer et dire un discours de fête : mariage, anniversaire, départ à la retraite, vœux |
+| Ce qu’il fait, en une phrase | Aide à écrire et à dire un discours de fête : mariage, anniversaire, départ à la retraite, vœux |
 | Pays où il est vendu | France et Belgique |
 | Taille de l’équipe | Quatre personnes, à Nantes |
 | Responsable de cette fiche | Maëlle |
