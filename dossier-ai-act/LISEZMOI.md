@@ -6,7 +6,7 @@ Il contient deux copies des mêmes pièces.
 - [`vide/`](vide/) : les pièces à remplir pour **votre** produit.
 - [`trois-mots/`](trois-mots/) : les mêmes pièces, remplies pour Trois Mots, une application fictive qui aide à écrire et à dire un discours de fête.
 
-Le droit a été vérifié le **22 décembre 2026**. Après cette date, relisez les articles avant de vous en servir.
+Le droit a été vérifié le **23 décembre 2026**. Après cette date, relisez les articles avant de vous en servir.
 
 ## Par où commencer
 
@@ -84,7 +84,7 @@ Deux mentions complètent ces degrés.
 
 - **Art.** : un article du règlement (UE) 2024/1689, dit « AI Act », dans sa version consolidée du 27 juillet 2026. « § » veut dire « paragraphe », « al. » veut dire « alinéa ».
 - **LD50** : les lignes directrices de la Commission sur l’article 50, document C/2026/6005. « pt » veut dire « point ».
-- **LD GPAI** : les lignes directrices de juillet 2025 sur les modèles d’IA à usage général.
+- **LD GPAI** : les lignes directrices de la Commission sur les modèles d’IA à usage général, document C(2025) 7719 du 19 novembre 2025. Le projet de juillet 2025 portait d’autres numéros de points.
 - **LD interdits** : les lignes directrices sur les pratiques interdites, document C(2025) 5052.
 - **Projet haut risque** : le projet de lignes directrices du 19 mai 2026.
 - **Code de marquage** : le code de bonnes pratiques sur la transparence des contenus générés, du 10 juin 2026. Il est volontaire.
@@ -115,6 +115,7 @@ Une capture, un résultat de test, un réglage ou une date s’écrit quand on l
 ## Les tableaux
 
 Les fichiers `.csv` s’ouvrent dans Excel ou LibreOffice. Le séparateur est le point-virgule, l’encodage est UTF-8.
+Enregistrez ensuite au format de votre tableur : le `.csv` ne garde ni la mise en forme ni les colonnes masquées.
 Les lignes « Aide » s’effacent une fois le tableau compris.
 
 ## Ce que ce dossier n’est pas
