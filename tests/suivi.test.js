@@ -1,4 +1,5 @@
 import { appeler, petitJpeg } from './preparer.js';
+import { masquer } from '../serveur/journal.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -24,6 +25,23 @@ test('les noms sont masqués dans le journal', async () => {
   await appeler('/api/invites/invite-1/deleguer', { methode: 'POST' });
   const [ligne] = await journal('?fonction=Messages');
   assert.equal(ligne.detail, 'Discours mariage-1, à B••• M••• <•••@•••>');
+});
+
+test("un nom complet dont un seul mot est connu sort entièrement masqué", async () => {
+  // Moreau est le nom d'un invité, Odile n'est connue nulle part.
+  for (const nom of ['Odile Moreau', 'odile moreau']) {
+    await appeler('/api/equipe/personnes/retrouver', { corps: { nom } });
+    const [ligne] = await journal('?fonction=Droits des personnes');
+    assert.match(ligne.detail, /^o••• m••• : \d+ citation\(s\)$/i);
+  }
+  assert.equal(masquer('Odile, remplacé par Odile Moreau', ['Odile', 'Odile Moreau'], ['Moreau']), 'O•••, remplacé par O••• M•••');
+  assert.equal(masquer('Odile odile@example.com', ['Odile odile@example.com']), 'O••• •••@•••');
+});
+
+test("un nom court contenu dans un mot plus long ne casse rien", () => {
+  assert.equal(masquer('Mariage, discours mariage-1, à Mari Léandre', ['Mari Léandre', 'Mari'], ['Léa']), 'Mariage, discours mariage-1, à M••• L•••');
+  assert.equal(masquer('Mariage, à Léandre', ['Mari'], ['Léa']), 'Mariage, à Léandre');
+  assert.equal(masquer('Discours exporté', []), 'Discours exporté');
 });
 
 test("le journal cite le discours par son identifiant, et le sujet d'un signalement vient d'une liste", async () => {

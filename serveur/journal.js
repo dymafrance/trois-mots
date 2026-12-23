@@ -15,12 +15,15 @@ export function nomsConnus(etat) {
 // Cherche un nom entier : « Hugo », mais pas « Hugolin ».
 export const motEntier = (nom) => new RegExp(`(?<!\\p{L})${nom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'giu');
 
-export function masquer(texte, noms) {
-  let masque = String(texte ?? '').replace(/[\w.+-]+@[\w.-]+/g, '•••@•••');
-  for (const nom of noms) {
-    masque = masque.replace(motEntier(nom), `${nom[0]}•••`);
-  }
-  return masque;
+const sansAdresses = (texte) => String(texte ?? '').replace(/[\w.+-]+@[\w.-]+/g, '•••@•••');
+const initiales = (nom) => nom.replace(/\p{L}\S*/gu, (mot) => `${mot[0]}•••`);
+
+// Les noms donnés à l'appel passent avant les noms connus, et le plus long d'abord.
+// Sinon « Odile Moreau » sortirait « Odile M••• » quand seul Moreau est connu.
+export function masquer(texte, noms, connus = []) {
+  const donnes = noms.map(sansAdresses).sort((a, b) => b.length - a.length);
+  const cherches = [...donnes, ...connus].filter(Boolean).map((nom) => motEntier(nom).source);
+  return sansAdresses(texte).replace(new RegExp(cherches.join('|'), 'giu'), initiales);
 }
 
 export function journaliser({ fonction, action, detail = '', noms = [] }) {
@@ -29,7 +32,7 @@ export function journaliser({ fonction, action, detail = '', noms = [] }) {
       date: new Date().toISOString(),
       fonction,
       action,
-      detail: masquer(detail, [...nomsConnus(etat), ...noms]),
+      detail: masquer(detail, noms, nomsConnus(etat)),
     });
   });
 }
