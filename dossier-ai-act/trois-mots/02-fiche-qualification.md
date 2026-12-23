@@ -18,7 +18,7 @@
 ## 2. Une fiche par fonction
 
 Trois Mots appelle le modèle d’un autre et vend l’application à son nom.
-L’équipe est donc **fournisseur du système**, pas du modèle (art. 3, 3) ; LD GPAI pt 57 ; LD50 pt 11).
+L’équipe est donc **fournisseur du système**, pas du modèle (art. 3, 3) ; LD GPAI pt 55 ; LD50 pt 11).
 
 Certaines fonctions sont une maquette, ou absentes de cette version. Leur fiche porte alors un statut. L’analyse de droit y est **préparée à l’avance** : elle se relit avant l’ouverture de la fonction.
 
@@ -185,9 +185,10 @@ Le code pénal (art. 226-8) s’applique aussi aux particuliers : à relire sur 
 | 2. Interdit ? | Non | 2 février 2025 | Art. 5, § 1 | texte |
 | 3a. Dire que c’est une IA ? | Non : l’outil ne parle à personne | — | Art. 50, § 1 | texte |
 | 3b. Marquer ? | Non : il rend une catégorie seule, prise dans une liste fermée. Un texte libre dans un champ resterait un texte | — | LD50 pt 68 | lignes directrices ; texte libre : notre lecture |
-| 4. Haut risque ? | Non : il ne trie ni urgences ni candidatures | 2 décembre 2027 | Annexe III, 4 a) et 5 d) | texte |
+| 4. Haut risque ? | Non : il ne donne pas de priorité à des urgences. Il n’écarte et ne note aucun candidat | 2 décembre 2027 | Annexe III, 4 a) et 5 d) | texte |
 
-**Attention** : trier aussi les candidatures reçues ferait passer la réponse à « oui ». Voir le ticket de la pièce 3.
+**Attention** : écarter des candidatures, ou classer les candidats entre eux, ferait passer la réponse à « oui » (annexe III, 4 a) — texte). Voir le ticket de la pièce 3.
+Ranger les candidatures à part, sans les juger, est une autre demande. Elle se regarde avec la dérogation pour les tâches étroites (art. 6, § 3, a) — texte ; ses exemples : projet).
 
 ### Assistant de code, outil de l’équipe
 
