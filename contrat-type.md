@@ -12,7 +12,7 @@
 
 ## Article 1 — L’objet et les rôles
 
-1.1. Le Fournisseur donne accès à l’application Trois Mots. Elle aide à écrire, illustrer et dire un discours de fête : mariage, anniversaire, départ à la retraite, vœux. Elle écrit aussi les messages qui préparent la fête : demandes aux invités, réponses aux visiteurs du site du Client.
+1.1. Le Fournisseur donne accès à l’application Trois Mots. Elle aide à écrire et à dire un discours de fête : mariage, anniversaire, départ à la retraite, vœux. Elle écrit aussi les messages qui préparent la fête : demandes aux invités, réponses aux visiteurs du site du Client.
 
 1.2. Le Fournisseur est « fournisseur » du système d’IA. Le Client qui l’utilise à titre professionnel, sans le modifier, est « déployeur ».
 *Note : art. 3, 3) et 4) — texte. Le rôle d’un client précis se vérifie au cas par cas.*
