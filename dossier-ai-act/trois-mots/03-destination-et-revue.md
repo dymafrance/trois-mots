@@ -12,7 +12,7 @@
 | Pays | France et Belgique |
 | Il produit | Du texte et des images. Le son est prévu : la lecture est une maquette. Aucun score |
 | Il ne sert pas à | Noter, trier ou surveiller des personnes ; déduire une émotion ; convaincre des électeurs |
-| Mauvais usages prévisibles | Faire passer une voix ou une image pour vraie ; montrer un entraînement à un jury ou à un recruteur ; chercher des contenus interdits (article 5) |
+| Mauvais usages prévisibles | Faire passer une voix ou une image pour vraie ; montrer un entraînement à un jury ou à un recruteur ; envoyer les résultats d’un entraînement à un tiers, comme une école ; chercher des contenus interdits (article 5) |
 | Ce que l’interface empêche vraiment | Couper la mention « IA » ; exporter sans marquage un PDF, des cartes ou une image générés, par les boutons d’export |
 | Textes de vente relus le | à remplir |
 | Responsable | Idriss |
@@ -90,7 +90,7 @@ Le même que dans le dossier vide. Un exemple rempli :
 | Ticket | Question qui change | Décision | Article | Certitude | Pièces rouvertes | Date |
 | --- | --- | --- | --- | --- | --- | --- |
 | classe-tickets écarte les candidatures les plus faibles | 8 | Non pour l’instant. Les ranger à part, sans les juger : autre demande, à regarder avec la dérogation | Annexe III, 4 a) ; art. 6, § 3, a) | texte ; exemples de la dérogation : projet | 1, 2 | à remplir |
-| L’école veut préparer ses étudiants aux soutenances et voir leurs résultats | 8 | Écrire et répéter pour soi un discours de fête : oui. Montrer le bilan à un jury, ou noter : non, le contrat et les conditions l’excluent. Préparer une soutenance, même pour soi : non. C’est notre choix : Trois Mots est destiné aux fêtes. La loi le permettrait sans doute, mais les lignes qui le disent sont un projet | Art. 3, 12) ; annexe III, 3 b) | bilan montré au jury : texte ; soutenance pour soi : décision de l’équipe, et projet pour ce que la loi permettrait | 2, 8a | à remplir |
+| L’école veut préparer ses étudiants aux soutenances et voir leurs résultats | 8 | Écrire et répéter pour soi un discours de fête : oui. Envoyer à l’école les résultats de ses étudiants : non, même pour les faire progresser. L’annexe III, 3 b) vise aussi l’évaluation qui sert à orienter l’apprentissage. Montrer le bilan à un jury, ou noter : non, le contrat et les conditions l’excluent. Préparer une soutenance, même pour soi : non. C’est notre choix : Trois Mots est destiné aux fêtes. La loi le permettrait sans doute, mais les lignes qui le disent sont un projet | Art. 3, 12) ; annexe III, 3 b) | bilan montré au jury : texte ; résultats envoyés à l’école : texte, lecture prudente (le projet est plus souple) ; soutenance pour soi : décision de l’équipe, et projet pour ce que la loi permettrait | 2, 8a | à remplir |
 | Le DRH veut mesurer l’enthousiasme au séminaire | 3 et 7 | Non. Un questionnaire volontaire : oui | Art. 5, § 1, f) | texte | 4a | à remplir |
 | Le cabinet veut noter l’oral de ses candidats | 8, et 3 si la voix est analysée | Non pour l’instant, pilote compris | Annexe III, 4 a) ; art. 5, § 1, f) | texte ; candidats : lignes directrices ; pilote : notre lecture | 2, 8a | à remplir |
 | Minuit Confettis veut des exports « sans trace d’IA » | 5 | Non | Art. 50, § 2 | texte ; pas de retrait à la demande : notre lecture | 7, 8a | à remplir |
