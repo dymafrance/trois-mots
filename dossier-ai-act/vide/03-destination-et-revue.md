@@ -40,11 +40,14 @@ Une clause seule ne suffit pas. L’interface et la vente doivent dire la même 
 | 5 | Livre-t-il un contenu généré ? Une réponse de chatbot est un texte généré : oui | | Pièce 7 | Art. 50, § 2 | |
 | 6 | Produit-il du réaliste, ou un texte publié ? | | Pièce 8b | Art. 50, § 4 | |
 | 7 | Déduit-il quelque chose de la voix ou du visage ? | | Pièce 2, partie 3 | Art. 3, 39) et 40) ; art. 50, § 3 | |
-| 8 | Sert-il dans un domaine de l’annexe III, ou note-t-il, profile-t-il des personnes ? | | Pièce 2, partie 4 | Art. 6, § 2 et 3 ; annexe III | |
+| 8 | Sert-il dans un domaine de l’annexe III ? | | Pièce 2, partie 4 | Art. 6, § 2 et 3 ; annexe III | |
 | 9 | Est-il dans un produit réglementé, ou y assure-t-il la sécurité ? | | Pièce 2, partie 4 | Art. 6, § 1 ; annexe I | |
 | 10 | Change-t-on de modèle ? | | Pièce 9a, puis refaire les tests | — | |
 
+Un « oui » n’est pas un verdict : il ouvre une autre pièce.
+
 **Les domaines de la question 8** : biométrie, infrastructures critiques, école et formation, emploi, services essentiels (aides publiques, crédit, assurance vie et santé, urgences), police, frontières, justice et élections.
+Noter ou profiler des personnes ne suffit pas : c’est l’usage qui compte. Mais si un usage de l’annexe III profile des personnes, aucune exception ne joue (art. 6, § 3).
 
 **Les produits de la question 9** : par exemple un jouet, un dispositif médical, un ascenseur, un équipement de protection.
 Il faut deux conditions à la fois : l’IA est ce produit ou en assure la sécurité, **et** le produit doit être évalué par un tiers avant sa vente (art. 6, § 1).
@@ -70,7 +73,7 @@ Un « non » aux questions 8 et 9 ne s’écrit qu’après avoir lu les annexes
 5. Livre un contenu généré ?
 6. Du réaliste, ou un texte publié ?
 7. Déduit de la voix ou du visage ?
-8. Annexe III, note ou profilage ? (liste lue : oui / non)
+8. Un domaine de l’annexe III ? (liste lue : oui / non)
 9. Annexe I ou sécurité ? (liste lue : oui / non)
 10. Changement de modèle ?
 
