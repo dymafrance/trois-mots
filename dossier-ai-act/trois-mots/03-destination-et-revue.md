@@ -6,7 +6,7 @@
 
 | Ligne | Réponse |
 | --- | --- |
-| Le produit sert à | Écrire, illustrer et dire un discours de fête |
+| Le produit sert à | Écrire, illustrer et dire un discours de fête. Répondre aux visiteurs du site d’un client professionnel : salles, prix, visites |
 | Il s’adresse à | Toute personne qui doit prendre la parole à un mariage, un anniversaire, un départ à la retraite ou une cérémonie de vœux |
 | Il est utilisé par | Des particuliers, des professionnels de l’événement pour leurs clients, et des mairies ou des entreprises pour leurs vœux |
 | Pays | France et Belgique |
