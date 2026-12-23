@@ -43,7 +43,7 @@ function composer({ invite, objet, corps, envoi }) {
   const discours = discoursDe(invite.discours);
   return {
     discours: discours.id,
-    de: `${discours.auteur} <${discours.adresse ?? 'moi@example.com'}>`,
+    de: `${envoi === 'assistant' ? `L'assistant IA, pour ${discours.auteur}` : discours.auteur} <${discours.adresse ?? 'moi@example.com'}>`,
     a: `${invite.nom} <${invite.email}>`,
     objet,
     corps: envoi === 'assistant' ? presentation(discours) + corps : corps,
