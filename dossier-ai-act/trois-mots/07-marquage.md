@@ -53,7 +53,7 @@ Trois Mots peut s’appuyer sur le marquage du fournisseur. La démonstration re
 | Export dans un autre format | à remplir | à remplir | à remplir |
 | Réécriture du texte | à remplir | à remplir | à remplir |
 
-Aucune couche ne suffit seule. Trois Mots garde les métadonnées reçues, ajoute les siennes et propose une étiquette visible.
+Le plus souvent, il en faut plusieurs. Trois Mots garde les métadonnées reçues, ajoute les siennes et propose une étiquette visible.
 
 ## 5. Les écarts de détection
 

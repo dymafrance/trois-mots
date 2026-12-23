@@ -16,7 +16,7 @@
 
 La page « IA et rôles » du site dit déjà qui est fournisseur et qui est déployeur. Cette phrase est à y ajouter :
 
-> « Trois Mots est un système d’IA. Nous en sommes le fournisseur. Nous disons aux personnes qu’elles parlent à une IA et nous marquons les PDF et les images générés que vous exportez. Le client professionnel qui diffuse ces contenus les étiquette quand la loi le demande : nous lui donnons une notice d’une page. »
+> « Trois Mots est un système d’IA. Nous en sommes le fournisseur. Nous disons aux personnes qu’elles parlent à une IA et nous marquons les PDF générés que vous exportez. Le client professionnel qui diffuse ces contenus les étiquette quand la loi le demande : nous lui donnons une notice d’une page. »
 
 La page ne contient aucune promesse de conformité et aucun label.
 
