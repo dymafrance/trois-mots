@@ -36,7 +36,7 @@
     "id": "photos-intactes",
     "nom": "Fonction restreinte : photos intactes",
     "role": "Une photo fournie n'est jamais envoyée au générateur d'images. On peut seulement l'éclaircir.",
-    "vise": "Montages à partir d'une vraie personne",
+    "vise": "Photos fournies par les clients",
     "actif": true,
     "version": "1.0",
     "preuve": "Test du dépôt : tests/diaporama.test.js",
