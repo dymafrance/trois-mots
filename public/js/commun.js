@@ -106,7 +106,7 @@ async function habillage() {
   document.body.insertAdjacentHTML('beforeend', `
     <footer class="pied"><div>
       <a href="/conditions">Conditions</a>
-      ${etat.rolesPublies ? '<a href="/ia-et-roles">IA et rôles</a>' : ''}
+      <a href="/ia-et-roles" id="pied-roles" ${etat.rolesPublies ? '' : 'hidden'}>IA et rôles</a>
       <a href="/verifier">Vérifier un contenu</a>
       <a href="/signaler">Signaler un problème</a>
       <a href="/domaine-de-valombrelle">Le widget chez un client</a>
