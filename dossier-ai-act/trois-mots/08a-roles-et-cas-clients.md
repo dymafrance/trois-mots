@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | Trois Mots | Fournisseur du système, pas du modèle | Informer, marquer, refuser les interdits | Art. 3, 3) ; art. 5 ; art. 50, § 1 et 2 ; LD GPAI pt 55 | texte ; lignes directrices |
 | Domaine de Valombrelle, mairie | Déployeur | Étiqueter ce qu’il diffuse quand c’est dû | Art. 3, 4) ; art. 50, § 4 | texte ; rôle du Domaine : notre lecture |
-| Minuit Confettis | À trancher : voir la partie 3 et la pièce 11c | — | Art. 3, 3) ; LD50 pt 11 | notre lecture (fragile) |
+| Minuit Confettis | Déployeur quand elle s’en sert pour travailler, sous notre nom. Si elle revend sous sa marque : à trancher, voir la partie 3 et la pièce 11c | Étiqueter ce qu’elle diffuse quand c’est dû | Art. 3, 3) et 4) ; art. 50, § 4 ; LD50 pt 11 | texte ; revente sous sa marque : notre lecture (fragile) |
 | Le témoin, la mariée | Pas déployeur : usage personnel | Rien au titre de l’AI Act. Le code pénal protège la voix et l’image des autres | Art. 2, § 10 ; art. 3, 4) | texte ; code pénal : texte (non relu) |
 | Le fournisseur du modèle : à remplir | Fournisseur du modèle | Donner sa documentation | Art. 53, § 1, b) | texte |
 
@@ -25,6 +25,7 @@ La page ne contient aucune promesse de conformité et aucun label.
 | Client | Ce qu’il veut | Il modifie ? | Son rôle | Le nôtre | Réponse | Article | Certitude |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Domaine de Valombrelle | Le widget « Margaux » sur son site | Non : il choisit le nom et le ton | Déployeur | Fournisseur | Oui, avec la mention, qu’il ne peut ni couper ni contredire par le nom choisi | Art. 3, 4) ; LD50 pt 11 | notre lecture |
+| Minuit Confettis | Se servir de l’application pour ses clients | Non | Déployeur | Fournisseur du système | Oui. Chacun répond de sa part | Art. 3, 3) et 4) | texte |
 | Minuit Confettis | Vendre l’application sous sa marque, sans rien changer | Non | À trancher : la définition vise aussi qui met sur le marché à son nom. Contre l’idée qu’il resterait déployeur : les lignes directrices citent comme fournisseur l’entreprise qui fournit une application sous son propre nom (LD50 pt 11, premier exemple) | Fournisseur : nous restons tenus | Sous conditions écrites, après avis | Art. 3, 3) ; LD50 pt 11 | notre lecture (fragile) |
 | Minuit Confettis | Vendre sous sa marque et modifier le produit | Oui | Fournisseur du nouveau système | Fournisseur du système d’origine : nous restons tenus d’informer et de marquer | Sous conditions écrites, après avis | LD50 pt 11 | lignes directrices ; notre lecture (fragile) |
 | Mairie | Publier les vœux du maire | Non | Déployeur | Fournisseur | Oui, avec « Relu et assumé par », sinon la mention s’affiche | Art. 50, § 4, al. 2 ; LD50 pt 131 | texte ; vœux comme texte d’intérêt public : notre lecture |
