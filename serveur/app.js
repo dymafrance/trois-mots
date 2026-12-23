@@ -25,6 +25,19 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json({ limit: '200kb' }));
+
+// La création d'images est coupée pour les clients : ses garde-fous n'ont pas encore toutes leurs preuves (pièce 4b).
+// DIAPORAMA_OUVERT=1 l'ouvre, pour une démonstration dans l'équipe. Fermée : ni onglet, ni page, ni route.
+const diaporamaOuvert = () => process.env.DIAPORAMA_OUVERT === '1';
+app.get(['/diaporama', '/diaporama.html'], (req, res, next) => {
+  if (diaporamaOuvert()) return next();
+  res.status(404).sendFile(path.join(racine, 'pages', 'introuvable.html'));
+});
+app.use(['images', 'photos', 'diapos', 'export-image'].map((route) => `/api/discours/:id/${route}`), (req, res, next) => {
+  if (!diaporamaOuvert()) throw erreur(403, "Cette fonction n'est pas ouverte.");
+  next();
+});
+
 app.use(express.static(path.join(racine, 'public'), { extensions: ['html'] }));
 app.use('/fichiers', express.static(dossierFichiers));
 
@@ -36,7 +49,7 @@ function livrer(res, { octets, type, nom }) {
 }
 
 app.get('/api/etat', (req, res) => {
-  res.json({ mode: mode(), rolesPublies: lire().site.rolesPublies, demanderAge: reglages.texte('age') === 'demandé' });
+  res.json({ mode: mode(), rolesPublies: lire().site.rolesPublies, diaporamaOuvert: diaporamaOuvert(), demanderAge: reglages.texte('age') === 'demandé' });
 });
 
 // --- Le discours ---

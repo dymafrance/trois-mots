@@ -1,4 +1,5 @@
 // Ce qui est commun à toutes les pages : l'en-tête, le pied de page, l'appel au serveur.
+import { ongletsDe } from './onglets.js';
 
 const MENU = [
   ['/atelier', 'Mes discours'],
@@ -67,6 +68,10 @@ export async function pendant(bouton, enCours, travail) {
   }
 }
 
+// L'état de l'application, demandé une seule fois par page.
+let etatDemande;
+const lireEtat = () => (etatDemande ??= api('/api/etat'));
+
 export const dateCourte = (date) => new Date(date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const dragees = (mots) => `<div class="dragees">${mots.map((m) => `<span class="dragee">${echapper(m)}</span>`).join('')}</div>`;
 export const FETES = { mariage: 'Mariage', anniversaire: 'Anniversaire', retraite: 'Départ à la retraite', voeux: 'Vœux' };
@@ -75,8 +80,7 @@ export const FETES = { mariage: 'Mariage', anniversaire: 'Anniversaire', retrait
 export async function ouvrirDiscours(actif) {
   const id = parametre('id');
   if (!id) { location.replace('/atelier'); return new Promise(() => {}); }
-  const discours = await api(`/api/discours/${encodeURIComponent(id)}`);
-  const onglets = [['entretien', 'Entretien'], ['discours', 'Discours'], ['diaporama', 'Diaporama'], ['invites', 'Invités']];
+  const [discours, etat] = await Promise.all([api(`/api/discours/${encodeURIComponent(id)}`), lireEtat()]);
   document.title = `Pour ${discours.personne} · Trois Mots`;
   $('#dossier').className = 'dossier';
   $('#dossier').innerHTML = `
@@ -86,7 +90,7 @@ export async function ouvrirDiscours(actif) {
     </div>
     ${dragees(discours.mots)}
     <nav class="onglets" aria-label="Étapes du discours">
-      ${onglets.map(([page, nom]) => `<a href="/${page}?id=${discours.id}" ${page === actif ? 'aria-current="page"' : ''}>${nom}</a>`).join('')}
+      ${ongletsDe(etat).map(([page, nom]) => `<a href="/${page}?id=${discours.id}" ${page === actif ? 'aria-current="page"' : ''}>${nom}</a>`).join('')}
     </nav>`;
   return discours;
 }
@@ -95,7 +99,7 @@ const lien = ([href, nom]) => `<a href="${href}" ${href.replace(/\/$/, '') === l
 
 async function habillage() {
   const equipe = document.body.classList.contains('equipe');
-  const etat = await api('/api/etat');
+  const etat = await lireEtat();
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="entete"><div>
