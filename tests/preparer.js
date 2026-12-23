@@ -9,6 +9,7 @@ import { after, before } from 'node:test';
 process.env.IA_MODE = 'simule';
 process.env.DELAI_SIMULE = '0';
 process.env.DOSSIER_DONNEES = fs.mkdtempSync(path.join(os.tmpdir(), 'trois-mots-'));
+process.env.DIAPORAMA_OUVERT = '1'; // la démonstration de l'équipe ; coupure.test.js essaie l'application fermée
 
 const { app } = await import('../serveur/app.js');
 let serveur;
