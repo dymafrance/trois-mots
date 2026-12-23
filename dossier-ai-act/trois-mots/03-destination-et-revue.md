@@ -6,11 +6,11 @@
 
 | Ligne | Réponse |
 | --- | --- |
-| Le produit sert à | Écrire, illustrer et dire un discours de fête. Répondre aux visiteurs du site d’un client professionnel : salles, prix, visites |
+| Le produit sert à | Écrire et dire un discours de fête. Répondre aux visiteurs du site d’un client professionnel : salles, prix, visites |
 | Il s’adresse à | Toute personne qui doit prendre la parole à un mariage, un anniversaire, un départ à la retraite ou une cérémonie de vœux |
 | Il est utilisé par | Des particuliers, des professionnels de l’événement pour leurs clients, et des mairies ou des entreprises pour leurs vœux |
 | Pays | France et Belgique |
-| Il produit | Du texte et des images. Le son est prévu : la lecture est une maquette. Aucun score |
+| Il produit | Du texte. Les images sont coupées pour les clients : démonstration dans l’équipe. Le son est prévu : la lecture est une maquette. Aucun score |
 | Il ne sert pas à | Noter, trier ou surveiller des personnes ; déduire une émotion ; convaincre des électeurs |
 | Mauvais usages prévisibles | Préparer un entretien ou une soutenance ; montrer un bilan à un jury ou à un recruteur ; envoyer des résultats à un tiers, comme une école ; faire passer une voix ou une image pour vraie ; chercher des contenus interdits (article 5) |
 | Ce que l’interface empêche vraiment | Aucune note affichée. Aucun résultat envoyé à un tiers. Empêché aussi : couper la mention « IA » ; exporter sans marquage un PDF, des cartes ou une image générés, par les boutons d’export |

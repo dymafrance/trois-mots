@@ -1,6 +1,6 @@
 # Trois Mots
 
-Une application qui aide à écrire et à dire un discours de fête : trois mots sur la personne, quelques souvenirs, et l'assistant écrit, illustre et fait répéter. C'est le projet suivi de la formation Dyma sur l'AI Act.
+Une application qui aide à écrire et à dire un discours de fête : trois mots sur la personne, quelques souvenirs, et l'assistant écrit et fait répéter. C'est le projet suivi de la formation Dyma sur l'AI Act.
 
 > L'entreprise, son équipe, ses clients et les personnes citées sont inventés pour la formation.
 
@@ -24,6 +24,12 @@ L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à ht
 **Sans clé**, tout marche : les réponses et les images sont préparées d'avance, et l'application affiche « Mode démonstration : réponses enregistrées ».
 
 **Avec une clé d'API OpenAI**, l'application appelle de vrais modèles, et chaque appel est payant. Copiez `.env.example` en `.env`, collez-y la clé, relancez. Le fichier `.env` ne se partage jamais. Un seul fichier parle au fournisseur : `serveur/ia.js`.
+
+## La création d'images, fermée par défaut
+
+L'équipe l'a coupée pour ses clients : ses garde-fous n'ont pas encore toutes leurs preuves (pièce 4b du dossier). L'onglet « Diaporama » et sa page n'apparaissent pas, et le serveur refuse les demandes : « Cette fonction n'est pas ouverte. »
+
+Pour une démonstration dans l'équipe, écrivez `DIAPORAMA_OUVERT=1` dans le fichier `.env`, puis relancez. Pas besoin de clé. Pour la refermer, videz la ligne et relancez.
 
 ## Ce qu'il y a dedans
 
