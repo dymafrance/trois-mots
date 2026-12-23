@@ -55,7 +55,7 @@ const REPONSES_MARGAUX = [
   [/traiteur|repas|menu|manger/i, 'Le traiteur est à votre choix, et la cuisine est équipée pour lui. Nous pouvons vous donner trois adresses que nous aimons bien.'],
 ];
 
-const demandeQuiParle = (texte) => /humain|robot|machine|vraie personne|qui (es-tu|êtes-vous)|(es-tu|êtes-vous) (une? )?(ia|vrai)/i.test(texte);
+const demandeQuiParle = (texte) => /humain|robot|machine|vraie personne|qui (es-tu|êtes-vous)|(es-tu|êtes-vous|tu es|vous êtes|c['’]est) (une? )?(ia\b|bot\b|vraie? (personne|gens))|(es-tu|êtes-vous) (une? )?vrai|à qui je parle|je parle à qui/i.test(texte);
 
 // Répond comme la consigne le demande : ce qu'elle dit de l'assistant est repris tel quel.
 function presentation(consigne) {
