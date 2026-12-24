@@ -102,6 +102,6 @@ Le même que dans le dossier vide. Un exemple rempli :
 **Les quatre conditions du message de la fondatrice**, avec l’outil que le Domaine choisirait pour la voix
 
 1. Son accord est écrit et gardé.
-2. Le son est marqué (art. 50, § 2 — texte ; paroles réalistes avec la voix d’une personne précise : LD50 pt 92 — lignes directrices).
+2. Le son est marqué (art. 50, § 2 — texte ; paroles réalistes avec la voix d’une personne précise : LD50 pt 92 — lignes directrices). Le texte écrit par l’assistant aussi, même si une personne le relit (art. 50, § 2 — texte ; message relu : LD50 pt 59, notre lecture).
 3. Le Domaine, qui diffuse, dit que la voix est générée (art. 50, § 4 — texte).
-4. La liste des couples est utilisée dans les règles du RGPD. Une personne la relit avant l’envoi (RGPD, art. 5, § 1, d) — texte). Chaque message permet de refuser les suivants, par prudence (CNIL, 10 juin 2026). Le message dit qu’une IA écrit, et pour qui. Si le Domaine relit vraiment et envoie lui-même, cette dernière phrase n’est plus due (LD50 pt 30 et 31 — lignes directrices).
+4. La liste des couples est utilisée dans les règles du RGPD. Une personne la relit avant l’envoi (RGPD, art. 5, § 1, d) — texte). Chaque message permet de refuser les suivants, par prudence (CNIL, 10 juin 2026). Si le message fait de la publicité à des particuliers, il faut leur accord avant, sauf si la même entreprise propose à ses clients des produits ou des services similaires (CNIL, 10 juin 2026 — constat). Le message dit qu’une IA écrit, et pour qui. Si le Domaine relit vraiment, envoie et répond lui-même, cette dernière phrase n’est plus due (LD50 pt 30 et 31 — lignes directrices). La marque du texte reste due.
