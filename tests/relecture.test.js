@@ -48,3 +48,10 @@ test('un nom corrigé dans le texte rouvre aussi la relecture', async () => {
   await appeler('/api/equipe/personnes/corriger', { corps: { nom: 'Odile', nouveau: 'Odette' } });
   assert.equal((await lire()).validation, null);
 });
+
+test("« Pour qui l'écrivez-vous ? » : aucune réponse cochée d'avance, la personne choisit", async () => {
+  const { octets } = await appeler('/entretien');
+  const choix = octets.toString('utf8').match(/<input[^>]*name="usage"[^>]*>/g);
+  assert.equal(choix.length, 2);
+  for (const c of choix) { assert.doesNotMatch(c, /checked/); assert.match(c, /required/); }
+});
