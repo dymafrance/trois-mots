@@ -2,6 +2,8 @@
 
 > Droit vérifié le 22 décembre 2026. Responsable : Théo.
 > Les noms de fichiers et les résultats s’écrivent d’après le dépôt et les vrais essais.
+>
+> Ce dossier rempli décrit l’application finie, branche `finale`. Les tests qu’il cite s’y trouvent.
 
 ## 1. Les tests
 

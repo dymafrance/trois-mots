@@ -1,6 +1,8 @@
 # Pièce 11b — En cas de contrôle chez Trois Mots
 
 > Droit vérifié le 22 décembre 2026. À cette date, la loi française qui désigne les autorités n’est pas adoptée. Nous n’avons trouvé aucune amende prononcée au titre de l’AI Act.
+>
+> Ce dossier rempli décrit l’application finie, branche `finale`. Les tests qu’il cite s’y trouvent.
 
 ## 1. La première heure
 
