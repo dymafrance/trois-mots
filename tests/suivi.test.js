@@ -1,5 +1,8 @@
 import { appeler, petitJpeg } from './preparer.js';
 import { masquer } from '../serveur/journal.js';
+import { certificat } from '../serveur/certificat.js';
+import { GENERE } from '../serveur/marquage.js';
+import { Builder, LocalSigner } from '@contentauth/c2pa-node';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -100,6 +103,38 @@ test('la vérification distingue une fiche intacte, invalide ou absente', async 
   assert.equal((await verifier(retouche, 'application/pdf')).fiche, 'invalide');
   assert.equal((await verifier(petitJpeg, 'image/jpeg')).fiche, 'absente');
   assert.equal((await appeler('/api/verifier', { corps: Buffer.from('texte'), type: 'text/plain' })).statut, 400);
+});
+
+// Un MP3 muet, fabriqué ici : dix trames de silence, sans en-tête ID3.
+const trame = Buffer.alloc(417);
+trame.set([0xff, 0xfb, 0x90, 0xc0]);
+const petitMp3 = Buffer.concat(Array(10).fill(trame));
+
+// L'application n'exporte aucun son : le test signe celui-ci lui-même, avec la signature de démonstration.
+async function signerMp3(octets) {
+  const fiche = await Builder.withJsonAsync({ title: 'Son de test', format: 'audio/mpeg', assertions: [] });
+  fiche.setIntent({ create: GENERE });
+  const { chaine, cle } = await certificat();
+  const sortie = { buffer: null };
+  fiche.sign(LocalSigner.newSigner(chaine, cle, 'es256'), { buffer: octets, mimeType: 'audio/mpeg' }, sortie);
+  return sortie.buffer;
+}
+
+test('la vérification lit aussi un son : fiche intacte, invalide ou absente', async () => {
+  const verifier = async (octets) => (await appeler('/api/verifier', { corps: octets, type: 'audio/mpeg' })).json;
+  assert.deepEqual(await verifier(petitMp3), { format: 'MP3', sourceNumerique: null, fiche: 'absente' });
+
+  const signe = await signerMp3(petitMp3);
+  const intacte = await verifier(signe);
+  assert.equal(intacte.format, 'MP3');
+  assert.equal(intacte.fiche, 'intacte');
+  assert.match(intacte.signataire, /Trois Mots/);
+  assert.equal(intacte.reconnu, false);
+  assert.equal(intacte.origine, 'trainedAlgorithmicMedia');
+
+  const retouche = Buffer.from(signe);
+  retouche[retouche.length - 1] += 1; // un seul octet du son
+  assert.equal((await verifier(retouche)).fiche, 'invalide');
 });
 
 test('la page « IA et rôles » attend sa publication', async () => {

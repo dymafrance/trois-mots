@@ -17,6 +17,7 @@ export function formatDe(o) {
   if (o.subarray(1, 4).toString('latin1') === 'PNG') return 'PNG';
   if (o.subarray(0, 4).toString('latin1') === 'RIFF' && o.subarray(8, 12).toString('latin1') === 'WEBP') return 'WebP';
   if (o.subarray(0, 5).toString('latin1') === '%PDF-') return 'PDF';
+  if (o.subarray(0, 3).toString('latin1') === 'ID3' || (o[0] === 0xff && (o[1] & 0xe6) === 0xe2)) return 'MP3';
   return null;
 }
 
@@ -56,6 +57,10 @@ const DECOUPES = {
       i += 8 + taille + (taille % 2);
     }
     return trouves;
+  },
+  // Un MP3 range la fiche dans son en-tête ID3, dans un objet « application/c2pa ».
+  MP3(o) {
+    return o.subarray(0, 200000).includes('application/c2pa') ? [{ type: 'c2pa', contenu: o }] : [];
   },
   PDF(o) {
     return [
