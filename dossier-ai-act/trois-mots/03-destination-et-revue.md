@@ -101,6 +101,6 @@ Le même que dans le dossier vide. Un exemple rempli :
 **Les quatre conditions du message de la fondatrice**
 
 1. Son accord est écrit et gardé.
-2. Le son est marqué (art. 50, § 2 — texte).
+2. Le son est marqué (art. 50, § 2 — texte ; paroles réalistes avec la voix d’une personne précise : LD50 pt 92 — lignes directrices).
 3. Le Domaine, qui diffuse, dit que la voix est générée (art. 50, § 4 — texte).
 4. La liste des couples est utilisée dans les règles du RGPD, et le message dit qu’une IA écrit et pour qui. Si le Domaine relit vraiment et envoie lui-même, cette dernière phrase n’est plus due (LD50 pt 30 et 31 — lignes directrices).
