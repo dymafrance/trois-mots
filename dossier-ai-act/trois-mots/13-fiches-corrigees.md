@@ -57,13 +57,13 @@
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
 | Notre rôle, si nous le vendons | Fournisseur | Art. 3, 3) | texte |
-| Interdit ? | Non | Art. 5 | texte |
+| Interdit ? | Non, liste relue le 24 décembre 2026 | Art. 5 | texte |
 | Dire que c’est une IA ? | Non, d’après nous : il corrige un texte, il ne converse pas. La Commission dit que la saisie automatique, où l’on ne voit que la sortie de l’IA, n’est pas concernée. Sur cette question, elle ne parle pas des correcteurs : c’est une raison, pas une preuve | Art. 50, § 1 ; LD50 pt 30, et exemples après le pt 31 | notre lecture ; saisie automatique : lignes directrices |
 | Marquer ? | Non : c’est de la mise en forme standard | Art. 50, § 2 ; LD50 pt 90 et 92 | texte ; lignes directrices |
 | Étiquette du client ? | Non | Art. 50, § 4 | notre lecture |
 | Haut risque ? | Non, liste lue | Annexe III | notre lecture |
 | Autres textes | RGPD : le texte corrigé peut contenir des données personnelles | Pièce 10 | texte (non relu) |
-| Ce qui le ferait basculer | Réécrire le style ou résumer : il faut alors marquer | LD50 pt 90 et 92 | lignes directrices |
+| Ce qui le ferait basculer | Réécrire le style ou résumer : il faut alors marquer. Noter la copie d’un élève : haut risque, au 2 décembre 2027 | LD50 pt 90 et 92 ; annexe III, 3 b) ; art. 113, c) | marquer : lignes directrices ; noter une copie : texte |
 
 ## 2. Six variantes qui basculent
 
