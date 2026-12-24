@@ -16,7 +16,7 @@
 
 | Notre sortie | Étiquette ? | Texte de l’étiquette | Où elle s’affiche |
 | --- | --- | --- | --- |
-| Image réaliste | Proposée d’office au client professionnel | « Image générée par IA » | Dans l’image, en bas |
+| Image réaliste | Aucune image ne sort : fonction coupée pour les clients. À la réouverture, proposée d’office au client professionnel | « Image générée par IA » | Dans l’image, en bas |
 | Voix imitée (absente de cette version) | Prévue d’office pour tous | « La voix que vous allez entendre est générée par IA, avec l’accord de [prénom]. » | Annonce parlée, au début |
 | Texte sans validation | Ajoutée à l’export pour un client professionnel. Due seulement pour un texte publié sur un sujet d’intérêt public. Ailleurs, c’est un choix de l’équipe | « Texte généré par IA » | Près du titre |
 

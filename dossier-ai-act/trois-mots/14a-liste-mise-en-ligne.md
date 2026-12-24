@@ -24,7 +24,7 @@
 | 5 | Les garde-fous sont actifs et leurs preuves sont datées | 4b | à remplir | Garde-fous allumés et appelés : test réussi le 23 décembre 2026. Essai encadré : à remplir |
 | 6 | Le canal de signalement marche | 5 | à remplir | Test réussi le 23 décembre 2026 (`tests/suivi.test.js`, un prénom faux). Essai par le lien de la page : à remplir |
 | 7 | Chaque canal porte la mention « IA », capture à l’appui | 6 | à remplir | Captures : à remplir |
-| 8 | Chaque sortie générée est marquée, test à l’appui | 7 | Non : l’écart est écrit. PDF, cartes, image et montage exportés : oui. Texte copié, e-mails, SMS et widget : pas encore | Test réussi le 23 décembre 2026 (`tests/marquage.test.js`). Écart : pièce 7, partie 5 |
+| 8 | Chaque sortie générée est marquée, test à l’appui | 7 | Non : l’écart est écrit. PDF, cartes, image et montage exportés : oui, en une seule couche. Texte copié, e-mails, SMS et widget : pas encore | Test réussi le 23 décembre 2026 (`tests/marquage.test.js`). Écart : pièce 7, partie 5 |
 | 9 | Chaque écart de détection est écrit | 7 | Oui, à compléter après le constat avec une clé | Pièce 7, partie 5 |
 | 10 | Chaque client professionnel a sa notice | 8b | à remplir | Notice prête ; remise : à remplir |
 | 11 | Le contrat et l’interface excluent les mêmes usages | 3, 8a | Oui | Pièce 3, partie 2. Export de classement : fonction absente de cette version |
