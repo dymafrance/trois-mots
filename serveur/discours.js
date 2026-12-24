@@ -3,7 +3,7 @@ import { lire, modifier, nouvelId, effacerFichier, trouver, erreur } from './don
 import { ecrire } from './ia.js';
 import { texte } from './reglages.js';
 import { rappelDu, vaMal } from './accompagnement.js';
-import { journaliser } from './journal.js';
+import { journaliser, ilYA } from './journal.js';
 
 export const FETES = {
   mariage: 'Mariage',
@@ -90,7 +90,9 @@ export async function repondre(id, message) {
   const reponse = { role: 'assistant', content: question };
   const rappel = rappelDu(discours.conversation);
   modifier((etat) => {
-    trouver(etat.discours, id, 'Discours').conversation.push({ role: 'user', content: message.trim() }, reponse, ...(rappel ? [{ role: 'rappel', content: rappel }] : []));
+    const actuel = trouver(etat.discours, id, 'Discours');
+    actuel.touche = new Date().toISOString();
+    actuel.conversation.push({ role: 'user', content: message.trim() }, reponse, ...(rappel ? [{ role: 'rappel', content: rappel }] : []));
   });
   journaliser({ fonction: 'Entretien', action: "Réponse de l'assistant", detail: `Discours ${id}` });
   return { ...reponse, rappel };
@@ -110,7 +112,7 @@ export async function ecrirePremierJet(id) {
   const ecrit = modifier((etat) => {
     const actuel = trouver(etat.discours, id, 'Discours');
     // Un nouveau texte rouvre la relecture : celle d'avant portait sur une autre version.
-    return Object.assign(actuel, { texte: texteEcrit, version: actuel.version + 1, validation: null });
+    return Object.assign(actuel, { texte: texteEcrit, version: actuel.version + 1, validation: null, touche: new Date().toISOString() });
   });
   journaliser({ fonction: 'Premier jet', action: 'Discours écrit', detail: `${FETES[ecrit.fete]}, discours ${id}, version ${ecrit.version}` });
   return ecrit;
@@ -120,7 +122,7 @@ export function enregistrerTexte(id, nouveau) {
   return modifier((etat) => {
     const discours = trouver(etat.discours, id, 'Discours');
     if (discours.validation && nouveau !== discours.texte) throw erreur(409, 'Cette version est relue et figée. Rouvrez-la pour la changer.');
-    return Object.assign(discours, { texte: nouveau });
+    return Object.assign(discours, { texte: nouveau, touche: new Date().toISOString() });
   });
 }
 
@@ -133,6 +135,16 @@ export function effacer(id) {
     etat.boite = etat.boite.filter((m) => m.discours !== id);
   });
   journaliser({ fonction: 'Discours', action: 'Discours effacé', detail: `Discours ${id}` });
+}
+
+// Combien de temps on garde un brouillon jamais acheté : la dernière relance l'annonce. C'est notre choix.
+export const MOIS_BROUILLON = 3;
+
+// Efface les brouillons laissés de côté, et rend leur nombre. Un discours payé, ou celui d'un client professionnel, reste.
+export function purgerBrouillons() {
+  const oublies = lire().discours.filter((d) => !d.achete && !d.client && (d.touche ?? d.date) < ilYA(MOIS_BROUILLON));
+  oublies.forEach((d) => effacer(d.id));
+  return oublies.length;
 }
 
 // Le même discours, écrit deux fois : seul le prénom change.

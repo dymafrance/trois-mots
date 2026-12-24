@@ -1,5 +1,7 @@
 import { appeler, petitJpeg } from './preparer.js';
 import { masquer } from '../serveur/journal.js';
+import { modifier } from '../serveur/donnees.js';
+import { purger } from '../serveur/purge.js';
 import { certificat } from '../serveur/certificat.js';
 import { GENERE } from '../serveur/marquage.js';
 import { Builder, LocalSigner } from '@contentauth/c2pa-node';
@@ -86,6 +88,77 @@ test('une personne citée se retrouve, se corrige et s\'efface', async () => {
   const { json: reste } = await appeler('/api/equipe/personnes/effacer', { corps: { nom: 'Camille' } });
   assert.ok(reste.citations.some((c) => c.ou.endsWith('la personne fêtée')));
   assert.ok(reste.citations.every((c) => c.titre));
+});
+
+test('un nom se cherche sans accent, et le journal le masque quand même', async () => {
+  const chercher = async (nom) => (await appeler('/api/equipe/personnes/retrouver', { corps: { nom } })).json;
+  await appeler('/api/discours/retraite-1/texte', { methode: 'PUT', corps: { texte: 'Pendant la panne, Gérald est resté. Géraldine aussi. Merci à Cœur-Lætitia.' } });
+  for (const nom of ['Gerald', 'gérald', 'GERALD']) {
+    const { citations } = await chercher(nom);
+    assert.deepEqual(citations.map((c) => c.phrase), ['Pendant la panne, Gérald est resté.']);
+    assert.deepEqual(citations[0].morceaux, ['Pendant la panne, ', 'Gérald', ' est resté.']);
+  }
+  assert.equal((await chercher('Laetitia')).citations.length, 1);
+  assert.equal(masquer('Gérald, remplacé par Gérard', ['Gerald', 'Gérard']), 'G•••, remplacé par G•••');
+
+  await appeler('/api/equipe/personnes/corriger', { corps: { nom: 'Gerald', nouveau: 'Gérard' } });
+  assert.match((await appeler('/api/discours/retraite-1')).json.texte, /Gérard est resté\. Géraldine aussi/);
+});
+
+test('une phrase se retire seule, et le reste ne bouge pas', async () => {
+  const creer = async (corps) => (await appeler('/api/discours', { corps: { fete: 'anniversaire', personne: 'Odile', auteur: 'Marc', mots: ['vive', 'drôle', 'franche'], ...corps } })).json.id;
+  const [un, deux] = [await creer(), await creer({ auteur: 'Lina' })];
+  await appeler(`/api/discours/${un}/texte`, { methode: 'PUT', corps: { texte: 'Odile chante.\n\nYanis a raté son permis. Yanis rit. Odile danse.' } });
+  await appeler(`/api/discours/${deux}/texte`, { methode: 'PUT', corps: { texte: 'Yanis arrive en vélo.' } });
+  await appeler('/api/invites/invite-3/deleguer', { methode: 'POST' });
+  const messages = (await appeler('/api/boite')).json.length;
+
+  const { json: trouve } = await appeler('/api/equipe/personnes/retrouver', { corps: { nom: 'yanis' } });
+  const choisie = trouve.citations.find((c) => c.phrase === 'Yanis a raté son permis.');
+  assert.ok(trouve.citations.filter((c) => c.ou.startsWith('Message à')).every((c) => c.numero === null));
+  const phrases = [{ numero: choisie.numero, phrase: choisie.phrase }];
+  const { json: apres } = await appeler('/api/equipe/personnes/retirer', { corps: { nom: 'yanis', phrases } });
+
+  assert.deepEqual(apres.retire, { phrases: 1, discours: [{ id: un, personne: 'Odile', auteur: 'Marc' }] });
+  assert.equal((await appeler(`/api/discours/${un}`)).json.texte, 'Odile chante.\n\nYanis rit. Odile danse.');
+  assert.equal((await appeler(`/api/discours/${deux}`)).json.texte, 'Yanis arrive en vélo.');
+  assert.equal(apres.fiches.length, 1);
+  assert.equal((await appeler('/api/boite')).json.length, messages);
+
+  // La même demande une seconde fois : la phrase n'est plus à sa place, rien ne bouge.
+  assert.equal((await appeler('/api/equipe/personnes/retirer', { corps: { nom: 'yanis', phrases } })).statut, 409);
+  assert.equal((await appeler('/api/equipe/personnes/retirer', { corps: { nom: 'yanis', phrases: [] } })).statut, 400);
+  const [ligne] = (await journal('?fonction=Droits des personnes')).filter((l) => l.action === 'Phrases retirées');
+  assert.equal(ligne.detail, `y••• : 1 phrase(s), discours ${un}`);
+
+  const { json: message } = await appeler('/api/equipe/personnes/prevenir', { corps: { discours: un } });
+  assert.match(message.a, /^Marc </);
+  assert.doesNotMatch(message.objet + message.corps, /yanis/i);
+});
+
+test('le journal et les brouillons oubliés s\'effacent avec le temps', async () => {
+  const ilYA = (mois) => { const d = new Date(); d.setMonth(d.getMonth() - mois); return d.toISOString(); };
+  modifier((etat) => {
+    etat.journal.push({ date: ilYA(13), fonction: 'Export', action: 'Vieille ligne', detail: '' }, { date: ilYA(11), fonction: 'Export', action: 'Ligne gardée', detail: '' });
+    const modele = etat.discours.find((d) => d.id === 'retraite-1');
+    etat.discours.push(
+      { ...modele, id: 'oublie', touche: ilYA(4) },
+      { ...modele, id: 'repris', date: ilYA(4), touche: ilYA(1) },
+      { ...modele, id: 'achete', touche: ilYA(4), achete: true },
+      { ...modele, id: 'pro', touche: ilYA(4), client: 'Mairie de Clairvigne' },
+    );
+  });
+  const { lignes, brouillons } = purger();
+  assert.deepEqual({ lignes, brouillons }, { lignes: 1, brouillons: 1 });
+  assert.equal((await appeler('/api/discours/oublie')).statut, 404);
+  for (const id of ['repris', 'achete', 'pro']) assert.equal((await appeler(`/api/discours/${id}`)).statut, 200);
+  const actions = (await journal()).map((l) => l.action);
+  assert.ok(!actions.includes('Vieille ligne') && actions.includes('Ligne gardée') && actions.includes('Données trop vieilles effacées'));
+
+  // La page dit les mêmes durées que le code.
+  const { json } = await appeler('/api/equipe/durees');
+  const page = (await appeler('/vos-donnees')).octets.toString('utf8');
+  assert.ok(page.includes(`<td>${json.moisJournal} mois</td>`) && page.includes(`au bout de ${json.moisBrouillon} mois`));
 });
 
 test('la vérification distingue une fiche intacte, invalide ou absente', async () => {

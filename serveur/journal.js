@@ -12,8 +12,23 @@ export function nomsConnus(etat) {
   ])];
 }
 
-// Cherche un nom entier : « Hugo », mais pas « Hugolin ».
-export const motEntier = (nom) => new RegExp(`(?<!\\p{L})${nom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'giu');
+// Les lettres accentuées, rangées sous leur lettre simple : « e » donne « eèéêë… ».
+const VARIANTES = {};
+for (let code = 0xc0; code <= 0x17f; code += 1) {
+  const lettre = String.fromCodePoint(code).toLowerCase();
+  const [simple, accent] = lettre.normalize('NFD');
+  if (accent) VARIANTES[simple] = `${VARIANTES[simple] ?? simple}${lettre}`;
+}
+
+// Cherche un nom entier, sans tenir compte des majuscules ni des accents : « Gerald » trouve « Gérald », mais pas « Géraldine ».
+export function motEntier(nom) {
+  const lettres = nom.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').normalize('NFD').replace(/\p{M}/gu, '');
+  const motif = lettres
+    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/['’]/g, "['’]")
+    .replace(/oe|ae|[a-z]/g, (l) => ({ oe: '(?:œ|oe)', ae: '(?:æ|ae)' }[l] ?? `[${VARIANTES[l] ?? l}]\\p{M}*`));
+  return new RegExp(`(?<!\\p{L})${motif}(?![\\p{L}\\p{M}])`, 'giu');
+}
 
 const sansAdresses = (texte) => String(texte ?? '').replace(/[\w.+-]+@[\w.-]+/g, '•••@•••');
 const initiales = (nom) => nom.replace(/\p{L}\S*/gu, (mot) => `${mot[0]}•••`);
@@ -34,6 +49,25 @@ export function journaliser({ fonction, action, detail = '', noms = [] }) {
       action,
       detail: masquer(detail, noms, nomsConnus(etat)),
     });
+  });
+}
+
+// Combien de temps on garde une ligne. C'est notre choix : aucun texte ne fixe cette durée pour ce journal-ci.
+export const MOIS_JOURNAL = 12;
+
+// La date d'il y a tant de mois.
+export function ilYA(mois) {
+  const date = new Date();
+  date.setMonth(date.getMonth() - mois);
+  return date.toISOString();
+}
+
+// Efface les lignes trop vieilles, et rend leur nombre.
+export function purgerJournal() {
+  return modifier((etat) => {
+    const avant = etat.journal.length;
+    etat.journal = etat.journal.filter((l) => l.date >= ilYA(MOIS_JOURNAL));
+    return avant - etat.journal.length;
   });
 }
 

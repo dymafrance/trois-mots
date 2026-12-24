@@ -5,6 +5,7 @@ const ENVOIS = {
   assistant: "Envoyé par l'assistant IA",
   relu: 'Relu et envoyé par vous',
   relance: 'Relance de Trois Mots',
+  equipe: "Envoyé par l'équipe",
 };
 
 export const email = (m) => `

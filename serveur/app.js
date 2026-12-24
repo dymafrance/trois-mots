@@ -15,6 +15,7 @@ import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { verifier } from './verification.js';
 import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
+import { durees } from './purge.js';
 
 export const app = express();
 
@@ -176,12 +177,18 @@ app.get('/api/equipe/garde-fous', (req, res) => res.json(reglages.couches()));
 app.get('/api/equipe/signalements', (req, res) => res.json(lire().signalements));
 app.post('/api/equipe/signalements/:id', (req, res) => res.json(signalements.avancer(req.params.id, req.body)));
 
+app.get('/api/equipe/durees', (req, res) => res.json(durees()));
 app.get('/api/equipe/journal', (req, res) => res.json(filtrerJournal(req.query)));
 app.get('/api/equipe/journal.csv', (req, res) => {
   res.type('text/csv').attachment('journal-trois-mots.csv').send(journalEnCsv(filtrerJournal(req.query)));
 });
 
 app.post('/api/equipe/personnes/retrouver', (req, res) => res.json(personnes.retrouver(req.body.nom)));
+app.post('/api/equipe/personnes/retirer', (req, res) => {
+  const retire = personnes.retirer(req.body.nom, req.body.phrases);
+  res.json({ ...personnes.retrouver(req.body.nom), retire });
+});
+app.post('/api/equipe/personnes/prevenir', (req, res) => res.status(201).json(personnes.prevenir(req.body.discours)));
 app.post('/api/equipe/personnes/corriger', (req, res) => {
   personnes.corriger(req.body.nom, req.body.nouveau);
   res.json(personnes.retrouver(req.body.nouveau));
