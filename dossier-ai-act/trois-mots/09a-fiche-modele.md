@@ -70,7 +70,7 @@ Prête à partir, quand on n’a pas trouvé un élément.
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
 | Affinez-vous le modèle ? | Pas aujourd’hui. Le grand compte le demande, sur ses 2 000 discours | LD GPAI, section 3.2 (pt 59 à 61) | lignes directrices |
-| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin : voir la pièce 9b. Trois Mots ne deviendrait pas fournisseur du modèle | LD GPAI, section 3.2 (pt 60) | lignes directrices |
+| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin, sur un modèle d’exemple : voir la pièce 9b. Notre lecture : Trois Mots ne deviendrait pas le fournisseur du modèle modifié. À refaire avec le modèle choisi | LD GPAI, section 3.2 (pt 60) | lignes directrices |
 | La licence nous autorise-t-elle, nous, société de l’Union ? Sinon, un autre modèle | À lire avant de choisir : à remplir | La licence elle-même | à remplir |
 | L’auteur a-t-il clairement exclu l’Union ? Celui qui intègre quand même son modèle est considéré comme le fournisseur du modèle | À lire avant de choisir : à remplir | LD GPAI, section 3.1.3 (pt 56) | lignes directrices |
 | La licence est-elle vraiment libre : consulter, utiliser, modifier, redistribuer, sans seuil d’utilisateurs ni interdiction commerciale ? | À lire avant de choisir : à remplir | LD GPAI, section 4.2 | lignes directrices |
