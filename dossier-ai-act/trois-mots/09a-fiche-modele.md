@@ -32,8 +32,8 @@
 | Moyens techniques d’intégration (notice, outils) | à remplir | à remplir |
 | Taille maximale des entrées et des sorties | à remplir | à remplir |
 | Données d’entraînement : type et provenance | à remplir | à remplir |
-| Politique de droit d’auteur (art. 53, § 1, c)) | à remplir | à remplir |
-| Résumé public des données d’entraînement (art. 53, § 1, d)) | à remplir | à remplir |
+| Politique de droit d’auteur (art. 53, § 1, c)) | à demander | Cherchée, pas trouvée, 24 décembre 2026 |
+| Résumé public des données d’entraînement (art. 53, § 1, d)) | à demander | Page d’aide d’OpenAI, 24 décembre 2026 : ne nomme pas notre modèle |
 
 **Modèle ouvert** : c’est le souhait du grand compte. Dans ce cas, on lit ce qui est public : son auteur ne doit pas la documentation, sauf risque systémique (art. 53, § 2 — texte).
 
