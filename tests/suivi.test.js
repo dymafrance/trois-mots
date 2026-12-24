@@ -72,7 +72,7 @@ test('une personne citée se retrouve, se corrige et s\'efface', async () => {
   assert.equal(avant.citations.filter((c) => c.ou.endsWith('le texte')).length, 1);
   assert.equal(avant.fiches.length, 1);
   // Le journal compte comme la page : la fiche d'invité aussi.
-  assert.equal((await journal('?fonction=Droits des personnes'))[0].detail, `B••• : ${avant.citations.length + 1} citation(s)`);
+  assert.equal((await journal('?fonction=Droits des personnes'))[0].detail, `b••• : ${avant.citations.length + 1} citation(s)`);
 
   await appeler('/api/equipe/personnes/corriger', { corps: { nom: 'Gérald', nouveau: 'Gérard' } });
   assert.match((await appeler('/api/discours/retraite-1')).json.texte, /Gérard est resté jusqu'à minuit/);
