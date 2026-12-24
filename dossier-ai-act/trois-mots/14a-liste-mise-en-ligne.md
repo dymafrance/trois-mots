@@ -53,12 +53,12 @@ Les points 6, 10, 14 et 16 valent pour tout le produit, pas pour les cartes. Ils
 
 Les cartes n’ajoutent aucun contenu : elles mettent en page un texte déjà en ligne. Ce qui manque pour ce texte reste à faire : Maëlle demande l’avis du juriste et fait préparer l’essai encadré, au plus tard le 29 janvier 2027.
 
-Le texte copié et les e-mails de l’assistant, déjà en ligne, ont le même manque. Tant qu’il est là, on ne peut pas dire qu’on est en règle.
+Le texte copié et les e-mails de l’assistant, déjà en ligne, n’ont pas cette marque non plus. Tant qu’elle manque, on ne peut pas dire qu’on est en règle.
 
 - **Théo commence par cette marque, avant la prochaine nouveauté** : au plus tard le 15 janvier 2027.
 - **En attendant** : on propose le PDF à la place de la copie.
 - **Si la date passe** : on coupe la copie et ces e-mails.
-- **La petite fenêtre chez les clients (widget)** : même manque, même date. Si la date passe, on la ferme aussi, ou on décide avec le client, et on l’écrit ici.
+- **La petite fenêtre chez les clients (widget)** : pas de marque non plus, même date. Si la date passe, on la ferme aussi, ou on décide avec le client, et on l’écrit ici.
 
 La création d’images reste coupée jusqu’à l’essai encadré.
 
