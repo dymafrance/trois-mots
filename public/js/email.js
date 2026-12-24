@@ -9,10 +9,11 @@ const ENVOIS = {
   accuse: 'Accusé de réception',
 };
 
-// La dernière ligne d'une relance est un lien.
+// Le message finit par un lien : arrêter les relances, ou lire ce qu'on garde.
 const corps = (m) => {
   const texte = echapper(m.corps);
-  return m.envoi === 'relance' ? texte.replace(/.+$/, (stop) => `<a href="/ne-plus-recevoir?message=${encodeURIComponent(m.id)}">${stop}</a>`) : texte;
+  if (m.envoi === 'relance') return texte.replace(/.+$/, (stop) => `<a href="/ne-plus-recevoir?message=${encodeURIComponent(m.id)}">${stop}</a>`);
+  return texte.replace(/Vos données$/, '<a href="/vos-donnees">$&</a>');
 };
 
 export const email = (m) => `
