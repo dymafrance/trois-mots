@@ -32,13 +32,13 @@
 | Modèle de voix : sans objet dans cette version | Son | sans objet | sans objet | sans objet | sans objet |
 | Modèle de secours : à remplir | Texte | à remplir | à remplir | à remplir | à remplir |
 
-Trois Mots peut s’appuyer sur le marquage du fournisseur. La démonstration reste à sa charge (LD50 pt 74 — lignes directrices).
+Trois Mots peut s’appuyer sur le marquage du fournisseur du modèle. La démonstration reste à sa charge (LD50 pt 74 — lignes directrices).
 
 ## 3. Les tests sur la sortie finale
 
 | Test | Fichier d’essai | Outil et version | Attendu | Résultat | Date | Responsable |
 | --- | --- | --- | --- | --- | --- | --- |
-| Texte copié | à remplir | Détecteur du fournisseur, s’il est ouvert | Reconnu comme généré | à remplir | à remplir | Théo |
+| Texte copié | à remplir | Détecteur du fournisseur du modèle, s’il est ouvert | Reconnu comme généré | à remplir | à remplir | Théo |
 | PDF exporté | à remplir | c2patool : version à remplir | Manifeste présent | à remplir | à remplir | Théo |
 | Image du diaporama recompressée | à remplir | c2patool : version à remplir | Manifeste présent et champ IPTC lisible | sans objet tant que la fonction est coupée | à remplir | Théo |
 | Son après montage | sans objet : aucun son produit | sans objet | Marquage présent | sans objet | sans objet | Théo |
@@ -59,7 +59,7 @@ Le plus souvent, il en faut plusieurs. Trois Mots garde les métadonnées reçue
 
 | Sortie | Ce qui manque | Ce qu’on fait en attendant | Quand on revient dessus | Certitude |
 | --- | --- | --- | --- | --- |
-| Texte copié | Le détecteur du fournisseur est-il ouvert aux personnes qui reçoivent le texte ? à remplir | Si non : l’export PDF signé est proposé d’abord, la page « Vérifier un contenu » explique la limite, et la demande est faite au fournisseur (pièce 9a) | Chaque mois. Les signataires du code de marquage visent une détection commune pour le 2 février 2027 | Devoir de détection : texte ; détection commune : engagement volontaire ; solution d’attente : notre lecture |
+| Texte copié | Le détecteur du fournisseur du modèle est-il ouvert aux personnes qui reçoivent le texte ? à remplir | Si non : l’export PDF signé est proposé d’abord, la page « Vérifier un contenu » explique la limite, et la demande est faite au fournisseur du modèle (pièce 9a) | Chaque mois. Les signataires du code de marquage visent une détection commune pour le 2 février 2027 | Devoir de détection : texte ; détection commune : engagement volontaire ; solution d’attente : notre lecture |
 | PDF exporté | Un filigrane dans le texte : nos deux marques sont des métadonnées, et une copie du texte les perd | La fiche signée, et la page « Vérifier un contenu » | Quand le réglage du fournisseur du modèle sera allumé et vérifié | Une seule couche ne suffit pas ici : notre lecture (LD50 pt 72 et 86). Deux couches : code volontaire |
 | Fichier signé par Trois Mots | La signature est une signature de démonstration. Les outils de lecture l’affichent « non reconnue » | La page « Vérifier un contenu » lit le manifeste elle-même | Au prochain changement d’outil | notre lecture |
 

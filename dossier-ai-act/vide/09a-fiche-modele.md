@@ -9,7 +9,7 @@
 | À remplir | Réponse |
 | --- | --- |
 | Nom et version exacte | |
-| Fournisseur | |
+| Fournisseur du modèle | |
 | Fonctions qui l’utilisent (pièce 1) | |
 | Accès : API, ou hébergé chez nous | |
 | Licence, si le modèle est ouvert | |
@@ -40,9 +40,9 @@ Base : annexe XII. Écrivez « trouvé », « à demander » ou « demandé », 
 
 **Modèle ouvert** : sous licence libre, avec ses paramètres publics, son auteur ne doit pas cette documentation, sauf risque systémique (art. 53, § 2). La politique de droit d’auteur et le résumé restent dus. Lisez ce qui est public.
 
-## 3. La demande au fournisseur
+## 3. La demande au fournisseur du modèle
 
-À envoyer pour ce qui reste « à demander ».
+À envoyer quand on n’a pas trouvé un élément.
 
 > Objet : documentation pour l’intégration de [modèle, version]
 >
@@ -65,11 +65,11 @@ Base : annexe XII. Écrivez « trouvé », « à demander » ou « demandé », 
 
 Sans réponse, un intégrateur peut saisir le Bureau de l’IA d’une réclamation motivée (art. 89, § 2), depuis le 2 août 2026.
 
-## 4. Les conditions, fournisseur par fournisseur
+## 4. Les conditions de chaque fournisseur de modèle
 
-Une condition du fournisseur peut interdire ce que la loi permet.
+Une condition du fournisseur du modèle peut interdire ce que la loi permet.
 
-| Fournisseur | Usages interdits | Âge | Pays | Lieu de traitement des données | Date de la version lue |
+| Fournisseur du modèle | Usages interdits | Âge | Pays | Lieu de traitement des données | Date de la version lue |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 | | | | | | |
@@ -81,7 +81,7 @@ Une condition du fournisseur peut interdire ce que la loi permet.
 | Affinez-vous le modèle ? (pièce 9b) | | LD GPAI, section 3.2 (pt 59 à 61) | |
 | Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | | LD GPAI, section 3.2 (pt 60) | |
 | La licence vous autorise-t-elle, vous, société de l’Union ? Sinon, choisissez un autre modèle | | La licence elle-même | |
-| L’auteur a-t-il clairement exclu l’Union ? Celui qui intègre quand même son modèle en est considéré comme le fournisseur | | LD GPAI, section 3.1.3 (pt 56) | |
+| L’auteur a-t-il clairement exclu l’Union ? Celui qui intègre quand même son modèle est considéré comme le fournisseur du modèle | | LD GPAI, section 3.1.3 (pt 56) | |
 | La licence est-elle vraiment libre : consulter, utiliser, modifier, redistribuer, sans seuil d’utilisateurs ni interdiction commerciale ? | | LD GPAI, section 4.2 | |
 | Qui marque les sorties d’un modèle hébergé chez vous ? | | Art. 50, § 2 | |
 
