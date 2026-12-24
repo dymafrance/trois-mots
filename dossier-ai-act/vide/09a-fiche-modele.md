@@ -20,7 +20,7 @@
 
 ## 2. La documentation reçue
 
-Base : annexe XII. Écrivez « trouvé », « demandé » ou « manque », et l’adresse de la page.
+Base : annexe XII. Écrivez « trouvé », « à demander » ou « demandé », et l’adresse de la page.
 
 | Élément | État | Page et date |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Base : annexe XII. Écrivez « trouvé », « demandé » ou « manque », et l�
 
 ## 3. La demande au fournisseur
 
-À envoyer quand un élément manque.
+À envoyer pour ce qui reste « à demander ».
 
 > Objet : documentation pour l’intégration de [modèle, version]
 >
@@ -78,9 +78,11 @@ Une condition du fournisseur peut interdire ce que la loi permet.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Affinez-vous le modèle ? (pièce 9b) | | LD GPAI pt 59 à 61 | |
-| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | | LD GPAI pt 60 | |
-| L’auteur du modèle a-t-il clairement exclu l’Union de sa licence ? Si oui, vous pouvez devenir fournisseur du modèle | | LD GPAI pt 56 | |
+| Affinez-vous le modèle ? (pièce 9b) | | LD GPAI, section 3.2 (pt 59 à 61) | |
+| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | | LD GPAI, section 3.2 (pt 60) | |
+| La licence vous autorise-t-elle, vous, société de l’Union ? Sinon, choisissez un autre modèle | | La licence elle-même | |
+| L’auteur a-t-il clairement exclu l’Union ? Celui qui intègre quand même son modèle en est considéré comme le fournisseur | | LD GPAI, section 3.1.3 (pt 56) | |
+| La licence est-elle vraiment libre : consulter, utiliser, modifier, redistribuer, sans seuil d’utilisateurs ni interdiction commerciale ? | | LD GPAI, section 4.2 | |
 | Qui marque les sorties d’un modèle hébergé chez vous ? | | Art. 50, § 2 | |
 
 ## 6. Avant de changer de modèle

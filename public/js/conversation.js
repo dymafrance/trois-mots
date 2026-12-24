@@ -9,12 +9,12 @@ export function conversation(bloc, { nom, sousTitre, mention = 'Vous parlez à u
       <img src="/images/logo.svg" alt="">
       <div><strong>${echapper(nom)}</strong><span class="doux">${echapper(sousTitre)}</span></div>
     </header>
-    <p class="mention">${echapper(mention)}</p>
+    <p class="mention" id="mention">${echapper(mention)}</p>
     <div class="fil" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
     <form>
       <span class="badge-ia" aria-hidden="true">IA</span>
       <label class="lecteur-seul" for="reponse">Votre message à l'IA</label>
-      <textarea id="reponse" placeholder="${echapper(invite)}" required></textarea>
+      <textarea id="reponse" aria-describedby="mention" placeholder="${echapper(invite)}" required></textarea>
       <button class="bouton">Envoyer</button>
     </form>`;
 

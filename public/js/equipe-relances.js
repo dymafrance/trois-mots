@@ -1,5 +1,5 @@
 // Les relances commerciales et les consignes données à l'assistant.
-import { $, api, echapper, pendant } from './commun.js';
+import { $, api, dateCourte, echapper, pendant } from './commun.js';
 import { boutons, editer } from './editeur.js';
 import { email } from './email.js';
 
@@ -22,8 +22,8 @@ function afficher(nouveaux = reglages) {
 }
 
 async function apercu() {
-  const { objet, corps } = await api(`/api/equipe/relances/${choisi}/apercu?discours=${$('#destinataire').value}`);
-  $('#parti').innerHTML = `<article class="email"><dl><dt>Objet</dt><dd>${echapper(objet)}</dd></dl><p>${echapper(corps)}</p></article>`;
+  const { objet, corps, accord } = await api(`/api/equipe/relances/${choisi}/apercu?discours=${$('#destinataire').value}`);
+  $('#parti').innerHTML = `<p class="avis">${accord ? `Accord donné le ${dateCourte(accord)}.` : "Pas d'accord : cette relance ne partira pas."}</p><article class="email"><dl><dt>Objet</dt><dd>${echapper(objet)}</dd></dl><p>${echapper(corps)}</p></article>`;
 }
 
 document.querySelectorAll('.liste-boutons').forEach((liste) => liste.addEventListener('click', (e) => {

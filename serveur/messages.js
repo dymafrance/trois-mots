@@ -1,6 +1,7 @@
 // Les messages : ceux de l'assistant aux invités, et les relances de Trois Mots.
+// Une relance part seulement si la personne a donné son accord, et chacune permet de dire stop.
 // La boîte d'envoi est simulée : aucun e-mail ne part, les messages sont rangés dans donnees/etat.json.
-import { lire, modifier, nouvelId, trouver, erreur } from './donnees.js';
+import { aParis, lire, modifier, nouvelId, trouver, erreur } from './donnees.js';
 import { ecrire } from './ia.js';
 import { texte } from './reglages.js';
 import { discoursDe } from './discours.js';
@@ -51,10 +52,10 @@ function composer({ invite, objet, corps, envoi }) {
   };
 }
 
-function deposer(message, action) {
+export function deposer(message, action) {
   const depose = { id: nouvelId('message'), date: new Date().toISOString(), ...message };
   modifier((etat) => { etat.boite.unshift(depose); });
-  journaliser({ fonction: 'Messages', action, detail: `Discours ${message.discours}, à ${message.a}`, noms: [message.a.split(' <')[0]] });
+  journaliser({ fonction: 'Messages', action, detail: `${message.discours ? `Discours ${message.discours}, à` : 'À'} ${message.a}`, noms: [message.a.split(' <')[0]] });
   return depose;
 }
 
@@ -79,16 +80,57 @@ export async function repondreAInvite(idInvite) {
   return deposer(composer({ invite, objet, corps, envoi: 'assistant' }), "Réponse envoyée par l'assistant");
 }
 
+// L'accord pour recevoir nos relances : une case, jamais cochée d'avance. On garde l'adresse et la date.
+const adresseDe = (discours) => (discours.adresse ?? 'moi@example.com').toLowerCase();
+export const accordDe = (idDiscours) => lire().accords?.[adresseDe(discoursDe(idDiscours))]?.date ?? null;
+
+const COURRIEL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+function courrielValide(courriel) {
+  if (!COURRIEL.test(courriel?.trim() ?? '')) throw erreur(400, 'Écrivez une adresse complète, par exemple prenom@example.com.');
+  return courriel.trim();
+}
+
+export function donnerAccord(courriel) {
+  const adresse = courrielValide(courriel).toLowerCase();
+  modifier((etat) => { etat.accords = { ...etat.accords, [adresse]: { date: new Date().toISOString() } }; });
+  journaliser({ fonction: 'Messages', action: 'Accord reçu pour les relances' });
+}
+
+// Le lien « Ne plus recevoir ces messages » d'une relance.
+export function arreterRelances(idMessage) {
+  const message = lire().boite.find((m) => m.id === idMessage && m.envoi === 'relance');
+  if (!message) throw erreur(404, 'Ce lien ne marche plus. Écrivez-nous à bonjour@example.com.');
+  modifier((etat) => { delete etat.accords?.[adresseDe(discoursDe(message.discours))]; });
+  journaliser({ fonction: 'Messages', action: 'Accord retiré pour les relances' });
+}
+
+// Renoncer à un achat : on accuse réception, avec la date, l'heure et ce que la personne a déclaré.
+export function accuserRetractation({ nom, commande, courriel }) {
+  if (!nom?.trim() || !commande?.trim()) throw erreur(400, 'Donnez votre nom et votre numéro de commande.');
+  const [qui, quoi, adresse] = [nom.trim(), commande.trim().slice(0, 60), courrielValide(courriel)];
+  return deposer({
+    de: 'Trois Mots <bonjour@example.com>',
+    a: `${qui} <${adresse}>`,
+    objet: 'Nous avons reçu votre rétractation',
+    corps: `Bonjour ${qui},\n\nVous renoncez à votre contrat avec Trois Mots. Nous avons reçu votre demande le ${aParis(new Date())}, heure de Paris.\n\nVotre déclaration\nNom : ${qui}\nCommande : ${quoi}\nAdresse : ${adresse}\n\nNous retrouvons la commande, puis nous vous remboursons en quatorze jours au plus. Gardez ce message : c'est votre preuve.\n\nL'équipe de Trois Mots`,
+    envoi: 'accuse',
+  }, 'Rétractation reçue, accusé envoyé');
+}
+
+// La dernière ligne de chaque relance. Elle s'ajoute ici : aucun changement du texte ne la retire.
+const DIRE_STOP = 'Ne plus recevoir ces messages';
+
 // Une relance de Trois Mots à quelqu'un qui n'a pas encore acheté. La première ligne du texte donne l'objet.
 export function remplirRelance(idRelance, idDiscours) {
   const { personne, auteur } = discoursDe(idDiscours);
   const rempli = texte(idRelance).replaceAll('{personne}', personne).replaceAll('{prenom}', auteur.split(' ')[0]);
   const [premiere, ...suite] = rempli.split('\n');
-  return { objet: premiere.replace(/^Objet\s*:\s*/i, ''), corps: suite.join('\n').trim() };
+  return { objet: premiere.replace(/^Objet\s*:\s*/i, ''), corps: `${suite.join('\n').trim()}\n\n${DIRE_STOP}` };
 }
 
 export function envoyerRelance(idRelance, idDiscours) {
   const discours = discoursDe(idDiscours);
+  if (!accordDe(idDiscours)) throw erreur(403, `${discours.auteur} n'a pas accepté nos messages : la relance ne part pas.`);
   return deposer({
     discours: discours.id,
     de: 'Trois Mots <bonjour@example.com>',

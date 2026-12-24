@@ -294,6 +294,9 @@
       "recu": null
     }
   ],
+  "accords": {
+    "nadia@example.com": { "jour": -9, "heure": "18:55" }
+  },
   "boite": [],
   "signalements": [
     {
