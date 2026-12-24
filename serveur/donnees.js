@@ -67,6 +67,9 @@ export function trouver(liste, id, quoi) {
   return element;
 }
 
+// La date et l'heure de Paris, quelle que soit l'heure de la machine : « 24 décembre 2026 à 14:32 ».
+export const aParis = (date) => new Date(date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Paris' });
+
 // Un fichier reçu ou généré : rangé dans donnees/fichiers/, servi à l'adresse /fichiers/….
 export function rangerFichier(octets, extension) {
   fs.mkdirSync(dossierFichiers, { recursive: true });

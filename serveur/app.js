@@ -118,6 +118,15 @@ app.post('/api/invites/:id/preparer', async (req, res) => res.json(await message
 app.post('/api/invites/:id/envoyer', (req, res) => res.status(201).json(messages.envoyerApresRelecture(req.params.id, req.body)));
 app.post('/api/invites/:id/deleguer', async (req, res) => res.status(201).json(await messages.envoyerParAssistant(req.params.id)));
 app.post('/api/invites/:id/repondre', async (req, res) => res.status(201).json(await messages.repondreAInvite(req.params.id)));
+app.post('/api/accords', (req, res) => {
+  messages.donnerAccord(req.body.courriel);
+  res.status(201).json({});
+});
+app.post('/api/messages/:id/stop', (req, res) => {
+  messages.arreterRelances(req.params.id);
+  res.json({});
+});
+app.post('/api/retractations', (req, res) => res.status(201).json(messages.accuserRetractation(req.body)));
 app.get('/api/boite', (req, res) => res.json(lire().boite));
 
 // --- Le widget du Domaine de Valombrelle ---
@@ -170,7 +179,7 @@ app.delete('/api/equipe/reglages/:id', (req, res) => {
   journaliser({ fonction: 'Réglages', action: "Texte d'origine rétabli", detail: req.params.id });
   res.json(reglages.tousLesReglages());
 });
-app.get('/api/equipe/relances/:id/apercu', (req, res) => res.json(messages.remplirRelance(req.params.id, req.query.discours)));
+app.get('/api/equipe/relances/:id/apercu', (req, res) => res.json({ ...messages.remplirRelance(req.params.id, req.query.discours), accord: messages.accordDe(req.query.discours) }));
 app.post('/api/equipe/relances/:id/envoyer', (req, res) => res.status(201).json(messages.envoyerRelance(req.params.id, req.body.discours)));
 
 app.get('/api/equipe/garde-fous', (req, res) => res.json(reglages.couches()));

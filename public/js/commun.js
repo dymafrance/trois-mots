@@ -112,6 +112,7 @@ async function habillage() {
     <footer class="pied"><div>
       <a href="/conditions">Conditions</a>
       <a href="/vos-donnees">Vos données</a>
+      <a href="/renoncer">Renoncer au contrat ici</a>
       <a href="/ia-et-roles" id="pied-roles" ${etat.rolesPublies ? '' : 'hidden'}>IA et rôles</a>
       <a href="/verifier">Vérifier un contenu</a>
       <a href="/signaler">Signaler un problème</a>
