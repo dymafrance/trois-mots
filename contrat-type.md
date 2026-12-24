@@ -54,11 +54,11 @@
 | Répondre à une autorité | Répond pour le système | Répond pour son usage | Art. 74 et 99, § 5 | texte ; partage : notre lecture |
 | Prévenir l’autre d’un changement | Prévient d’un changement de modèle ou de fonction | Prévient d’un nouvel usage ou d’un nouveau public | — | notre lecture |
 
-## Article 4 — Marque et modifications
+## Article 4 — Nom, logo et modifications
 
 4.1. Le Client choisit le nom et le ton de l’assistant. Ce nom ne contredit pas la mention : l’assistant ne se fait pas passer pour une personne. Le mot « IA » reste visible ou audible.
 
-4.2. Le Client ne revend pas l’application sous sa marque et ne la modifie pas sans un accord écrit séparé.
+4.2. Le Client ne revend pas l’application sous son nom et son logo et ne la modifie pas sans un accord écrit séparé.
 
 4.3. Cet accord dit qui informe, qui marque, qui étiquette et qui répond aux autorités.
 *Note : selon la Commission, celui qui reprend un système, le modifie et le met en service sous son nom ou sa marque devient fournisseur du nouveau système. Le premier reste responsable du système d’origine (LD50 pt 11 — lignes directrices). Le cas d’une marque blanche sans modification est incertain. À faire trancher.*

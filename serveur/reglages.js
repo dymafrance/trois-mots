@@ -13,7 +13,7 @@ function origine() {
   return {
     consignes: [
       { id: 'consigne', titre: "La consigne de l'assistant", ou: 'Entretien, premier jet, messages aux invités', texte: fichier('consigne.md') },
-      { id: 'consigne-margaux', titre: 'La consigne de Margaux', ou: 'Widget du Domaine de Valombrelle', texte: fichier('consigne-margaux.md') },
+      { id: 'consigne-margaux', titre: "La consigne de l'assistante du Domaine", ou: 'Widget du Domaine de Valombrelle', texte: fichier('consigne-margaux.md') },
     ],
     relances: json('relances.json'),
     messages: json('messages.json'),
