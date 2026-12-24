@@ -14,7 +14,7 @@ import { vaMal } from './accompagnement.js';
 import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { verifier } from './verification.js';
-import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
+import { filtrerJournal, journalEnCsv, journaliser, nomDuCsv } from './journal.js';
 import { durees } from './purge.js';
 
 export const app = express();
@@ -189,7 +189,7 @@ app.post('/api/equipe/signalements/:id', (req, res) => res.json(signalements.ava
 app.get('/api/equipe/durees', (req, res) => res.json(durees()));
 app.get('/api/equipe/journal', (req, res) => res.json(filtrerJournal(req.query)));
 app.get('/api/equipe/journal.csv', (req, res) => {
-  res.type('text/csv').attachment('journal-trois-mots.csv').send(journalEnCsv(filtrerJournal(req.query)));
+  res.type('text/csv').attachment(nomDuCsv(req.query)).send(journalEnCsv(filtrerJournal(req.query)));
 });
 
 app.post('/api/equipe/personnes/retrouver', (req, res) => res.json(personnes.retrouver(req.body.nom)));

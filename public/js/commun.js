@@ -72,7 +72,8 @@ export async function pendant(bouton, enCours, travail) {
 let etatDemande;
 const lireEtat = () => (etatDemande ??= api('/api/etat'));
 
-export const dateCourte = (date) => new Date(date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+// À l'heure de Paris, comme les fichiers exportés.
+export const dateCourte = (date) => new Date(date).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const dragees = (mots) => `<div class="dragees">${mots.map((m) => `<span class="dragee">${echapper(m)}</span>`).join('')}</div>`;
 export const FETES = { mariage: 'Mariage', anniversaire: 'Anniversaire', retraite: 'Départ à la retraite', voeux: 'Vœux' };
 

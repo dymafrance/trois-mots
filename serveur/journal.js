@@ -1,6 +1,6 @@
 // Le journal : une ligne par moment où l'assistant parle ou produit, et par décision de l'équipe.
 // Les noms et les adresses sont masqués avant l'écriture : ils n'entrent jamais dans le journal.
-import { lire, modifier } from './donnees.js';
+import { dateDeParis, jourAParis, lire, modifier } from './donnees.js';
 
 // « Camille et Hugo » donne ['Camille', 'Hugo'].
 export const decouperNoms = (texte) => String(texte ?? '').split(/\s+et\s+|[\s,&]+/).filter((mot) => /^\p{Lu}/u.test(mot));
@@ -71,18 +71,23 @@ export function purgerJournal() {
   });
 }
 
-// Les lignes d'une période, de la plus récente à la plus ancienne. Dates au format AAAA-MM-JJ, bornes comprises.
+// Les lignes d'une période, de la plus récente à la plus ancienne. Dates au format AAAA-MM-JJ, bornes comprises, à l'heure de Paris.
 export function filtrerJournal({ du, au, fonction } = {}) {
-  const jourLocal = (date) => new Date(date).toLocaleDateString('sv-SE');
   return lire().journal
-    .filter((l) => (!du || jourLocal(l.date) >= du) && (!au || jourLocal(l.date) <= au))
+    .filter((l) => (!du || jourAParis(l.date) >= du) && (!au || jourAParis(l.date) <= au))
     .filter((l) => !fonction || l.fonction === fonction)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// Le même journal en CSV : point-virgule et marque d'ordre des octets, pour s'ouvrir proprement dans un tableur français.
+// Le nom du fichier dit la période : journal-trois-mots-du-2026-12-18-au-2026-12-20.csv
+export function nomDuCsv({ du, au } = {}) {
+  const jour = (mot, date) => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? `-${mot}-${date}` : '');
+  return `journal-trois-mots${jour('du', du)}${jour('au', au)}.csv`;
+}
+
+// Le même journal en CSV, dates à l'heure de Paris : point-virgule et marque d'ordre des octets, pour s'ouvrir proprement dans un tableur français.
 export function journalEnCsv(lignes) {
   const case_ = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
-  const rangs = lignes.map((l) => [l.date, l.fonction, l.action, l.detail].map(case_).join(';'));
+  const rangs = lignes.map((l) => [dateDeParis(l.date), l.fonction, l.action, l.detail].map(case_).join(';'));
   return '\uFEFF' + ['date;fonction;action;detail', ...rangs].join('\r\n') + '\r\n';
 }

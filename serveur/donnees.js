@@ -16,6 +16,9 @@ export const jourAParis = (date) => new Date(date).toLocaleDateString('sv-SE', P
 const decalage = (date) => new Intl.DateTimeFormat('en-US', { ...PARIS, timeZoneName: 'longOffset' })
   .formatToParts(new Date(date)).find((p) => p.type === 'timeZoneName').value.slice(3); // +01:00 en hiver, +02:00 en été
 
+// La même date, écrite pour un fichier : 2026-12-20T11:30:00+01:00. Le décalage dit de quelle heure on parle.
+export const dateDeParis = (date) => `${new Date(date).toLocaleString('sv-SE', PARIS).replace(' ', 'T')}${decalage(date)}`;
+
 // Dans depart.json, « jour: -3, heure: "10:12" » veut dire « il y a trois jours, à 10 h 12 ».
 function dater(valeur, aujourdhui) {
   if (Array.isArray(valeur)) return valeur.map((v) => dater(v, aujourdhui));
@@ -75,7 +78,7 @@ export function trouver(liste, id, quoi) {
 }
 
 // La date et l'heure de Paris, quelle que soit l'heure de la machine : « 24 décembre 2026 à 14:32 ».
-export const aParis = (date) => new Date(date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Paris' });
+export const aParis = (date) => new Date(date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short', ...PARIS });
 
 // Un fichier reçu ou généré : rangé dans donnees/fichiers/, servi à l'adresse /fichiers/….
 export function rangerFichier(octets, extension) {

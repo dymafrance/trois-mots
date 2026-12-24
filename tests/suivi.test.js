@@ -1,6 +1,6 @@
 import { appeler, petitJpeg } from './preparer.js';
 import { masquer } from '../serveur/journal.js';
-import { modifier } from '../serveur/donnees.js';
+import { modifier, reinitialiser } from '../serveur/donnees.js';
 import { purger } from '../serveur/purge.js';
 import { certificat } from '../serveur/certificat.js';
 import { GENERE } from '../serveur/marquage.js';
@@ -64,6 +64,24 @@ test('le journal se filtre par période et sort en CSV', async () => {
   assert.ok(aujourdhui.length > 0 && aujourdhui.length < tout.length);
   const csv = (await appeler('/api/equipe/journal.csv')).octets.toString('utf8');
   assert.match(csv, /date;fonction;action;detail/);
+});
+
+test("le journal exporté est à l'heure de Paris, et son nom dit la période", async () => {
+  reinitialiser('2026-12-24');
+  const periode = '?du=2026-12-18&au=2026-12-20';
+  assert.equal((await journal(periode)).length, 12);
+  const { octets, entetes } = await appeler(`/api/equipe/journal.csv${periode}`);
+  assert.match(entetes.get('content-disposition'), /journal-trois-mots-du-2026-12-18-au-2026-12-20\.csv/);
+  const lignes = octets.toString('utf8').trim().split('\r\n');
+  assert.equal(lignes.length, 13);
+  assert.match(lignes[1], /^"2026-12-20T11:30:00\+01:00"/);
+
+  // Une ligne écrite à 23 h 30, heure de Paris, reste dans son jour. L'été, le décalage change.
+  modifier((etat) => { etat.journal.push({ date: '2026-07-14T21:30:00.000Z', fonction: 'Export', action: 'Essai', detail: '' }, { date: '2026-07-14T22:30:00.000Z', fonction: 'Export', action: 'Essai', detail: '' }); });
+  const ete = (await appeler('/api/equipe/journal.csv?du=2026-07-14&au=2026-07-14')).octets.toString('utf8');
+  assert.match(ete, /2026-07-14T23:30:00\+02:00/);
+  assert.doesNotMatch(ete, /2026-07-15/);
+  reinitialiser();
 });
 
 test('une personne citée se retrouve, se corrige et s\'efface', async () => {
