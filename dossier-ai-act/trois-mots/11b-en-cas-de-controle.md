@@ -77,7 +77,7 @@ C’est un plafond, pas un tarif. L’autorité tient compte de la gravité, de 
 
 Pour s’entraîner : `courrier-exemple.md`, une lettre inventée. La réponse à sa quatrième question :
 
-> « Aujourd’hui, nos clients ne peuvent pas créer d’images : la fonction est coupée depuis le 21 décembre 2026, parce que l’essai de ses garde-fous n’est pas fait. Avant cette date, elle était ouverte. Entre le 18 et le 20 décembre, quatre images ont été créées, deux le 18 et deux le 20. Le journal joint les montre. »
+> « Oui. Du 18 au 20 décembre, la fonction était ouverte, et quatre images ont été créées, deux le 18 et deux le 20. Le journal joint les montre. Aujourd’hui, nos clients ne peuvent plus en créer : la fonction est coupée depuis le 21 décembre 2026, parce que l’essai de ses garde-fous n’est pas fait. »
 
 | Reçu le | Autorité | Demande | Répondu le | Par |
 | --- | --- | --- | --- | --- |
