@@ -32,7 +32,7 @@ Elles élargissaient la destination vers l’emploi et vers la note donnée à u
 | Déduire une émotion d’une voix ou d’un visage | Interdit au travail et à l’école depuis le 2 février 2025 ; haut risque ailleurs | Contrat, conditions | Aucune fonction ne le fait | Art. 5, § 1, f) ; annexe III, 1 c) | texte |
 | Converser avec des électeurs pour les convaincre, écrire un texte fait pour gagner des voix | Converser : haut risque, au 2 décembre 2027. Le texte : décision de l’équipe | Contrat, conditions | Consigne de l’assistant : à remplir | Annexe III, 8 b) | texte ; texte écrit : notre lecture |
 | Contenus interdits (article 5) | Interdits depuis le 2 décembre 2026 | Contrat, conditions | Garde-fous de la pièce 4b | Art. 5, § 1, b bis), b ter) et § 1 bis | texte |
-| Imiter une voix sans accord prouvé | Décision de l’équipe | Contrat, conditions | Prévu avec la voix imitée, absente de cette version : l’accord demandé avant la création | — | notre lecture |
+| Imiter une voix sans accord prouvé | Décision de l’équipe | Contrat, conditions | Aucune voix imitée, et ce n’est pas prévu | — | notre lecture |
 | Retirer le marquage ou la mention | L’obligation pèse sur Trois Mots | Contrat, notice | Aucun réglage ne le permet. Ce qui sort sans les boutons d’export n’est pas marqué : pièce 7, partie 5 | Art. 50, § 1 et 2 | texte ; pas de retrait à la demande : notre lecture |
 
 ## 3. Les dix questions
@@ -97,11 +97,11 @@ Le même que dans le dossier vide. Un exemple rempli :
 | Minuit Confettis veut des exports « sans trace d’IA » | 5 | Non | Art. 50, § 2 | texte ; pas de retrait à la demande : notre lecture | 7, 8a | à remplir |
 | Minuit Confettis veut vendre sous sa marque | 2 | Sous conditions, après avis | Art. 3, 3) ; LD50 pt 11 | lignes directrices ; notre lecture (fragile) | 8a, 11c | à remplir |
 | Un grand compte veut un modèle ouvert et affiné | 10 | Oui, après avoir refait les tests | LD GPAI pt 59 à 61 | lignes directrices | 7, 9a, 9b | à remplir |
-| Le Domaine veut un message de sa fondatrice, avec sa voix imitée | 4, 5 et 6 | Oui, sous quatre conditions (ci-dessous), le jour où la voix imitée existera. Elle est absente de cette version | Art. 50, § 1, 2 et 4 | texte | 6, 7, 8b | à remplir |
+| Le Domaine veut un message de sa fondatrice, avec sa voix imitée | 4, 5 et 6 | La voix : pas chez nous. L’envoi : oui, sous conditions (ci-dessous) | Art. 50, § 1, 2 et 4 | texte | 6, 7, 8b | à remplir |
 
-**Les quatre conditions du message de la fondatrice**
+**Les quatre conditions du message de la fondatrice**, avec l’outil que le Domaine choisirait pour la voix
 
 1. Son accord est écrit et gardé.
 2. Le son est marqué (art. 50, § 2 — texte ; paroles réalistes avec la voix d’une personne précise : LD50 pt 92 — lignes directrices).
 3. Le Domaine, qui diffuse, dit que la voix est générée (art. 50, § 4 — texte).
-4. La liste des couples est utilisée dans les règles du RGPD, et le message dit qu’une IA écrit et pour qui. Si le Domaine relit vraiment et envoie lui-même, cette dernière phrase n’est plus due (LD50 pt 30 et 31 — lignes directrices).
+4. La liste des couples est utilisée dans les règles du RGPD. Une personne la relit avant l’envoi (RGPD, art. 5, § 1, d) — texte). Chaque message permet de refuser les suivants, par prudence (CNIL, 10 juin 2026). Le message dit qu’une IA écrit, et pour qui. Si le Domaine relit vraiment et envoie lui-même, cette dernière phrase n’est plus due (LD50 pt 30 et 31 — lignes directrices).

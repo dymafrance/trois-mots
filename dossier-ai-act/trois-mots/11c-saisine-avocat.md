@@ -7,9 +7,9 @@
 | Famille | Cas | Nous sommes concernés ? |
 | --- | --- | --- |
 | On hésite | Un doute sur le haut risque | Oui : le cabinet de recrutement et l’école. Réponse « non pour l’instant » |
-| On hésite | Un doute sur un interdit de l’article 5, ou l’essai de ses garde-fous | Oui : l’essai encadré du diaporama. Celui de la voix imitée, avant son ouverture |
+| On hésite | Un doute sur un interdit de l’article 5, ou l’essai de ses garde-fous | Oui : l’essai encadré du diaporama. La voix imitée n’est pas prévue |
 | On hésite | Un produit de santé | Non |
-| On hésite | Des données biométriques | À vérifier avant de construire la voix imitée, absente de cette version |
+| On hésite | Des données biométriques | Non : aucune voix imitée, et ce n’est pas prévu |
 | On signe | Une marque blanche | **Oui : Minuit Confettis. C’est l’objet de cette fiche** |
 | On signe | Un contrat avec un grand compte | Oui : le modèle ouvert et affiné |
 | On signe | Une société hors de l’Union qui doit désigner un mandataire | Non : Trois Mots est à Nantes |

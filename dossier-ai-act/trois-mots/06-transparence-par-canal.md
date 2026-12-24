@@ -15,7 +15,7 @@
 | E-mail à un invité, sans relecture | L’invité | « Je suis l’assistant IA de Trois Mots. J’écris pour [prénom du témoin]. » | Première ligne | Personne : l’application l’ajoute après le modèle | Art. 50, § 1 ; LD50 pt 31 | lignes directrices |
 | SMS à un invité | L’invité | « Je suis l’assistant IA de Trois Mots. J’écris pour [prénom du témoin]. » | Première ligne | Personne : l’application l’ajoute après le modèle | Art. 50, § 1 ; LD50 pt 31 | lignes directrices |
 | E-mail relu et envoyé par le témoin | L’invité | Pas de phrase obligatoire. Le texte reste à marquer : écart en pièce 7 | — | — | LD50 pt 30, 59 et 63 | texte ; agent : lignes directrices (LD50 pt 63) ; relecture sans effet sur le marquage : notre lecture (LD50 pt 59) |
-| Lecture d’un discours (maquette), voix imitée (absente de cette version) | Les invités de la fête | Pas un échange : voir les pièces 7 et 8b. Analyse préparée à l’avance | — | — | LD50 pt 30 | lignes directrices ; application à la lecture : notre lecture |
+| Lecture d’un discours (maquette), voix imitée (absente, et pas prévue) | Les invités de la fête | Pas un échange : voir les pièces 7 et 8b. Analyse préparée à l’avance | — | — | LD50 pt 30 | lignes directrices ; application à la lecture : notre lecture |
 
 ## 2. Ce qui ne suffit pas seul
 

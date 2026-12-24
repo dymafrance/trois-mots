@@ -1,7 +1,7 @@
 # Pièce 8b — Étiquetage et notice client
 
 > **À quoi ça sert** : dire au client ce qu’il doit étiqueter lui-même.
-> **La règle** : l’étiquette est due par le professionnel qui diffuse, quand c’est lui qui a décidé de se servir de l’IA (art. 50, § 4 ; LD50 pt 14 et 16), depuis le 2 août 2026, au plus tard à la première exposition (art. 50, § 5).
+> **La règle** : l’étiquette est due par le professionnel qui publie, quand c’est lui qui a décidé de se servir de l’IA (art. 50, § 4 ; LD50 pt 14 et 16), depuis le 2 août 2026, au plus tard à la première exposition (art. 50, § 5).
 > Vous pouvez l’aider. Vous ne pouvez pas le faire à sa place.
 
 ## 1. Quand faut-il étiqueter ?

@@ -62,7 +62,7 @@ Les autres pièces répondent à un « oui » de la grille.
 | 13 | `13-fiches-corrigees.md` | S’entraîner sur d’autres produits | Pour apprendre |
 | 14 | `14a-liste-mise-en-ligne.md` | La vérification avant de sortir | Avant chaque version |
 | 14 | `14b-tests-automatiques.md` | Ce que chaque test prouve, et ne prouve pas | Avec un développeur |
-| 14 | `14c-registre-de-veille.csv` | Ce qui change, quand, et qui le suit | Toujours, une heure par mois |
+| 14 | `14c-registre-de-veille.csv` | Ce qui change, quand, et qui le suit | Toujours, une fois par mois |
 
 Le contrat type est à côté du dossier : [`contrat-type.md`](../contrat-type.md).
 
