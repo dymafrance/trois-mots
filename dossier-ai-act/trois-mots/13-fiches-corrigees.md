@@ -197,7 +197,7 @@ Vue avec la voix imitée (chapitre 6).
 | Notre rôle, si nous le vendons | Fournisseur. Le professionnel qui diffuse est déployeur. Un particulier ne l’est pas | Art. 3, 3) et 4) ; art. 2, § 10 | texte |
 | Interdit ? | Mêmes garde-fous que l’image contre les contenus interdits (article 5) | Art. 5, § 1, b bis), b ter) et § 1 bis | texte ; niveau : projet |
 | Dire que c’est une IA ? | Non pour une simple lecture. Oui si la voix répond à quelqu’un | Art. 50, § 1 ; LD50 pt 30 | lignes directrices ; application à la lecture : notre lecture |
-| Marquer ? | Oui | Art. 50, § 2 | texte |
+| Marquer ? | Oui | Art. 50, § 2 ; LD50 pt 60 et 92 | le son est visé : texte ; paroles réalistes avec la voix d’une personne précise : lignes directrices |
 | Étiquette du client ? | Oui si on peut la prendre pour vraie, même avec l’accord de la personne | Art. 50, § 4 ; LD50 pt 113 | texte ; lignes directrices ; accord sans effet : notre lecture |
 | Haut risque ? | Non | Annexe III | notre lecture |
 | Autres textes | Code pénal, art. 226-8 ; RGPD | Pièce 10 | texte (non relu) |
