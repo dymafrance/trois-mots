@@ -51,7 +51,7 @@ Un PDF ou une image qui contient du généré sort avec deux marques : le champ 
 
 **Ce que le marquage ne couvre pas :**
 
-- une image enregistrée depuis l'écran, par un clic droit : c'est le fichier du fournisseur, sans nos marques ;
+- une image enregistrée depuis l'écran, par un clic droit : c'est le fichier du fournisseur du modèle, sans nos marques ;
 - un texte généré, collé dans un discours neuf ou dans le canevas : l'application le prend pour un texte écrit par vous ;
 - un texte copié, un message envoyé ou une réponse de l'assistant : ils partent sans marque.
 

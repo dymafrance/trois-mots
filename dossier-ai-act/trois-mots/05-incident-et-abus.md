@@ -36,7 +36,7 @@
 | Un client professionnel est touché | Son contact au contrat | Le jour même | `contrat-type.md`, article 6 | notre lecture |
 | Des données personnelles ont fui | La CNIL, et les personnes si le risque est élevé | 72 heures au plus, si possible, sauf si la fuite ne présente sans doute pas de risque | RGPD, art. 33 et 34 | texte |
 | Incident grave d’un système à haut risque | Sans objet : Trois Mots n’est pas à haut risque | — | Art. 73, § 1 | texte |
-| Le problème vient du modèle | Le fournisseur du modèle : à remplir | Le jour même | Conditions du fournisseur : à remplir | notre lecture |
+| Le problème vient du modèle | Le fournisseur du modèle : à remplir | Le jour même | Conditions du fournisseur du modèle : à remplir | notre lecture |
 | Une personne veut se plaindre à une autorité | Elle peut le faire elle-même. L’autorité française n’est pas encore désignée : on le lui dit. L’outil de plainte de la Commission vise ce que surveille le Bureau de l’IA : il ne couvre pas Trois Mots | À sa demande | Art. 85 | texte |
 | Un membre de l’équipe veut signaler un manquement | Les règles européennes sur les lanceurs d’alerte le protègent | — | Art. 87 | texte |
 
