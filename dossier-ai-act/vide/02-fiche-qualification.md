@@ -47,7 +47,7 @@ Les autres lignes concernent aussi un produit qui converse par écrit (LD50 pt 4
 | Pour qui ? (la personne seule, son employeur, son école…) | | Art. 5, § 1, f) | |
 | Des enfants, des personnes âgées, handicapées ou en détresse peuvent-ils l’utiliser ? | | Art. 5, § 1, b) | |
 | Y a-t-il des rappels « je suis une IA » ? À quel rythme ? | | LD50 pt 40 | |
-| Que dit le produit si une personne va mal ? | | Art. 5, § 1, a) et b) | |
+| Que dit le produit si une personne dit qu’elle va mal ? | | Art. 5, § 1, a) et b) | |
 | Comment connaît-on l’âge ? Déclaré ou estimé ? | | Art. 50, § 3 ; LD50 pt 104 | |
 
 ## 4. Haut risque

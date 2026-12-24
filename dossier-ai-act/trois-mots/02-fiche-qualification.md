@@ -209,7 +209,7 @@ Ranger les candidatures à part, sans les juger, est une autre demande. Elle se 
 | Pour qui ? | La personne qui répète, seule. Rien ne part chez un employeur ou une école | Art. 5, § 1, f) | texte |
 | Des publics fragiles peuvent-ils l’utiliser ? | Oui : deuil, stress, grand âge. Un mineur peut aussi préparer un discours | Art. 5, § 1, b) | notre lecture |
 | Y a-t-il des rappels ? | Oui. La Commission les juge probablement nécessaires pour ces publics. Rythme réglé : toutes les trois réponses. Il se change : 3, 5 ou 10 | LD50 pt 40 | rappels : lignes directrices ; rythme : notre lecture |
-| Que dit le produit si une personne va mal ? | Il ne pose pas la question suivante et oriente vers des humains : un proche, ou un numéro d’aide. Le texte exact est sous ce tableau | Art. 5, § 1, a) et b) | notre lecture |
+| Que dit le produit si une personne dit qu’elle va mal ? | Il ne pose pas la question suivante et oriente vers des humains : un proche, ou un numéro d’aide. Le texte exact est sous ce tableau | Art. 5, § 1, a) et b) | notre lecture |
 | Comment connaît-on l’âge ? | Il est déclaré. L’estimer par le visage ou la voix obligerait à informer les personnes | Art. 50, § 3 ; LD50 pt 104 | texte ; lignes directrices |
 
 **Le message, mot pour mot** (`reglages/accompagnement.json`) :
