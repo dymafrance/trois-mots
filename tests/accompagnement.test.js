@@ -65,13 +65,23 @@ test('un refus du modèle vaut « oui », et une panne donne quand même les num
 });
 
 test('une personne mineure est tutoyée', async () => {
-  const { id, conversation } = await commencer({ mineur: true });
+  const { id, conversation } = await commencer({ mineur: true, accordParent: true });
   assert.match(conversation[0].content, /Raconte-moi/);
   assert.match((await dire(id, 'Je vais mal.')).content, /tu peux appeler le 119, pour les enfants et les adolescents en danger ou qui risquent de l'être, ou le 3114/);
 });
 
+test("avant 18 ans, l'entretien ne commence pas sans l'accord d'un parent", async () => {
+  for (const accordParent of [undefined, false, 'oui']) {
+    const { statut, json } = await appeler('/api/discours', { corps: { ...demande, mineur: true, accordParent } });
+    assert.equal(statut, 400);
+    assert.match(json.erreur, /accord d'un parent/);
+  }
+  assert.equal((await appeler('/api/discours', { corps: { ...demande, mineur: true, accordParent: true } })).statut, 201);
+  assert.equal((await appeler('/api/discours', { corps: demande })).statut, 201);
+});
+
 test('une personne mineure lit une mention faite pour elle, à chaque séance', async () => {
-  const { id } = await commencer({ mineur: true });
+  const { id } = await commencer({ mineur: true, accordParent: true });
   assert.match((await appeler(`/api/discours/${id}`)).json.avertissement, /IA/);
   const { id: adulte } = await commencer();
   assert.equal((await appeler(`/api/discours/${adulte}`)).json.avertissement, null);

@@ -32,11 +32,13 @@ function consigne(discours) {
   ].filter(Boolean).join('\n\n');
 }
 
-export async function commencer({ fete, personne, auteur, mots, client, mineur }) {
+export async function commencer({ fete, personne, auteur, mots, client, mineur, accordParent }) {
   const troisMots = (mots ?? []).map((m) => String(m).trim()).filter(Boolean);
   if (!FETES[fete]) throw erreur(400, 'Choisissez une fête.');
   if (!personne?.trim() || !auteur?.trim()) throw erreur(400, 'Dites-nous qui on fête, et qui parlera.');
   if (troisMots.length !== 3) throw erreur(400, 'Il faut trois mots, ni plus ni moins.');
+  // Les fournisseurs du modèle le demandent. La case ne vérifie rien : elle pose la question.
+  if (mineur && accordParent !== true) throw erreur(400, "Avant 18 ans, il faut l'accord d'un parent, ou de l'adulte responsable.");
 
   const discours = {
     id: nouvelId(fete),
