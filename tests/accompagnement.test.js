@@ -1,6 +1,8 @@
 import { appeler, avecFournisseur } from './preparer.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { modifier } from '../serveur/donnees.js';
+import { purger } from '../serveur/purge.js';
 
 const demande = { fete: 'anniversaire', personne: 'Odile', auteur: 'Marc', mots: ['vive', 'drôle', 'franche'] };
 const commencer = async (plus) => (await appeler('/api/discours', { corps: { ...demande, ...plus } })).json;
@@ -29,9 +31,27 @@ test('une personne qui dit aller mal est orientée vers des humains, sans trace 
   const { content } = await dire(id, 'Je vais mal.');
   for (const numero of ['3114', '119', '112']) assert.match(content, new RegExp(numero));
   assert.doesNotMatch(JSON.stringify((await appeler(`/api/discours/${id}`)).json), /Je vais mal/);
-  const journal = JSON.stringify((await appeler('/api/equipe/journal')).json);
-  assert.doesNotMatch(journal, /Je vais mal/);
-  assert.match(journal, /Numéros d'aide affichés/);
+  assert.doesNotMatch(JSON.stringify((await appeler('/api/equipe/journal')).json), /Je vais mal/);
+});
+
+test("les numéros d'aide se comptent par mois, sans ligne datée", async () => {
+  const lignes = async () => (await appeler('/api/equipe/journal')).json.length;
+  const compte = async () => (await appeler('/api/equipe/aides')).json;
+  const { id } = await commencer();
+  const [avant, deja] = [await lignes(), (await compte())[0]?.nombre ?? 0];
+  await dire(id, 'Je vais mal.');
+  await appeler('/api/accueil', { corps: { echanges: [{ role: 'user', content: 'Je vais mal.' }] } });
+  assert.equal(await lignes(), avant);
+  const [mois, ...autres] = await compte();
+  assert.deepEqual(Object.keys(mois), ['mois', 'nombre']);
+  assert.match(mois.mois, /^\d{4}-\d{2}$/);
+  assert.equal(mois.nombre, deja + 2);
+  assert.equal(autres.length, 0);
+
+  // Un compte de plus d'un an s'efface avec le journal.
+  modifier((etat) => { etat.aides['2020-01'] = 3; });
+  purger();
+  assert.deepEqual((await compte()).map((m) => m.mois), [mois.mois]);
 });
 
 test('plusieurs tournures sont reconnues, et un souvenir triste ne suffit pas', async () => {

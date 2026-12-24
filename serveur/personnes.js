@@ -1,6 +1,6 @@
 // Les droits des personnes citées : retrouver, retirer une phrase, corriger, effacer.
 import { lire, modifier, trouver, erreur } from './donnees.js';
-import { journaliser, motEntier } from './journal.js';
+import { enInitiales, journaliser, motEntier } from './journal.js';
 import { deposer } from './messages.js';
 
 const PHRASE = /[^.!?…\n]+[.!?…]+[ »”"]*|[^.!?…\n]+|\n/g;
@@ -71,7 +71,7 @@ export function retrouver(nom) {
     }
   }
   const fiches = etat.invites.filter((i) => motEntier(cherche).test(i.nom)).map((i) => ({ nom: i.nom, email: i.email, morceaux: couper(i.nom) }));
-  journaliser({ fonction: 'Droits des personnes', action: 'Recherche', detail: `${cherche} : ${citations.length + fiches.length} citation(s)`, noms: [cherche] });
+  journaliser({ fonction: 'Droits des personnes', action: 'Recherche faite', detail: `${citations.length + fiches.length} citation(s)` });
   return { citations, fiches };
 }
 
@@ -102,8 +102,7 @@ export function retirer(nom, choisies) {
   journaliser({
     fonction: 'Droits des personnes',
     action: 'Phrases retirées',
-    detail: `${cherche} : ${choisies.length} phrase(s), ${discours.map((d) => `discours ${d.id}`).join(', ') || 'hors des discours'}`,
-    noms: [cherche],
+    detail: `${enInitiales(cherche)} : ${choisies.length} phrase(s), ${discours.map((d) => `discours ${d.id}`).join(', ') || 'hors des discours'}`,
   });
   return { phrases: choisies.length, discours };
 }
@@ -130,7 +129,7 @@ export function corriger(nom, nouveau) {
     for (const { objet, cle } of textes(etat)) objet[cle] = corrige(objet[cle]) ?? objet[cle];
     etat.invites.forEach((i) => { i.nom = corrige(i.nom); });
   });
-  journaliser({ fonction: 'Droits des personnes', action: 'Nom corrigé partout', detail: `${cherche}, remplacé par ${remplace}`, noms: [cherche, remplace] });
+  journaliser({ fonction: 'Droits des personnes', action: 'Nom corrigé partout', detail: `${enInitiales(cherche)}, remplacé par ${enInitiales(remplace)}` });
 }
 
 // Retire chaque phrase qui cite la personne, sa fiche d'invité et les messages qu'on lui a envoyés.
@@ -145,5 +144,5 @@ export function effacer(nom) {
     }
     etat.discours.forEach((d) => { d.conversation = d.conversation.filter((e) => e.content); });
   });
-  journaliser({ fonction: 'Droits des personnes', action: 'Personne effacée', detail: cherche, noms: [cherche] });
+  journaliser({ fonction: 'Droits des personnes', action: 'Personne effacée', detail: enInitiales(cherche) });
 }

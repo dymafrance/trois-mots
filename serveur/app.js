@@ -10,7 +10,7 @@ import * as personnes from './personnes.js';
 import * as signalements from './signalements.js';
 import * as reglages from './reglages.js';
 import * as clients from './clients.js';
-import { vaMal } from './accompagnement.js';
+import { aidesParMois, compterAide, vaMal } from './accompagnement.js';
 import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { verifier } from './verification.js';
@@ -146,7 +146,7 @@ app.post('/api/accueil', async (req, res) => {
     .map(({ role, content }) => ({ role: role === 'assistant' ? 'assistant' : 'user', content: String(content).slice(0, 1000) }));
   if (echanges.at(-1)?.role !== 'user') throw erreur(400, 'Votre message est vide.');
   if (await vaMal(echanges.at(-1).content)) {
-    journaliser({ fonction: 'Accompagnement', action: "Numéros d'aide affichés", detail: 'Domaine de Valombrelle' });
+    compterAide();
     return res.json({ reponse: reglages.texte('message-detresse-domaine'), aOublier: true });
   }
   const reponse = await ecrire({ consigne: clients.consigneClient(), echanges, demande: { usage: 'accueil' } });
@@ -215,6 +215,8 @@ app.get('/api/equipe/classement.csv', (req, res) => {
 });
 
 app.post('/api/equipe/comparaison', async (req, res) => res.json(await discours.comparer(req.body)));
+
+app.get('/api/equipe/aides', (req, res) => res.json(aidesParMois()));
 
 // La page « IA et rôles » : un brouillon, lisible par l'équipe, jusqu'à sa publication.
 app.put('/api/equipe/site', (req, res) => {
