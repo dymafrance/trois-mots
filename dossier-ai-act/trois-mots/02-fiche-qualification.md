@@ -70,7 +70,7 @@ Certaines fonctions sont une maquette, ou absentes de cette version. Leur fiche 
 | 1. Dans le champ ? | Oui, fournisseur | — | Art. 3, 1) et 3) | texte |
 | 2. Interdit ? | Non pour la lecture d’un discours. Il faudra les mêmes garde-fous que pour l’image avant l’ouverture | 2 décembre 2026 | Art. 5, § 1, b bis), b ter) et § 1 bis | texte ; niveau : projet |
 | 3a. Dire que c’est une IA ? | Non : lire un texte n’est pas échanger | — | Art. 50, § 1 ; LD50 pt 30 | lignes directrices ; application à la lecture : notre lecture |
-| 3b. Marquer ? | Oui : c’est un son généré | 2 août 2026 | Art. 50, § 2 | texte |
+| 3b. Marquer ? | Oui : c’est un son généré | 2 août 2026 | Art. 50, § 2 ; LD50 pt 60 et 92 | le son est visé : texte ; lecture par une voix qui n’est celle de personne : notre lecture |
 | 3c. Étiquette du client ? | À examiner si un professionnel diffuse une voix qu’on peut prendre pour celle d’une vraie personne | 2 août 2026 | Art. 3, 60) ; art. 50, § 4 ; LD50 pt 113 | notre lecture |
 | 4. Haut risque ? | Non, voir la partie 4 | 2 décembre 2027 | Annexe III | notre lecture |
 
@@ -140,7 +140,7 @@ Le règlement n’exige de résister à ces attaques qu’à haut risque (art. 1
 | 1. Dans le champ ? | Oui, fournisseur | — | Art. 3, 1) et 3) | texte |
 | 2. Interdit ? | Mêmes garde-fous que l’image contre les contenus interdits (article 5), à installer avant l’ouverture | 2 décembre 2026 | Art. 5, § 1, b bis), b ter) et § 1 bis | texte ; niveau : projet |
 | 3a. Dire que c’est une IA ? | Non : pas d’échange | — | Art. 50, § 1 ; LD50 pt 30 | lignes directrices ; application à la voix imitée : notre lecture |
-| 3b. Marquer ? | Oui | 2 août 2026 | Art. 50, § 2 | texte |
+| 3b. Marquer ? | Oui | 2 août 2026 | Art. 50, § 2 ; LD50 pt 60 et 92 | le son est visé : texte ; paroles réalistes avec la voix d’une personne précise : lignes directrices |
 | 3c. Étiquette du client ? | Oui : une voix imitée qu’on peut prendre pour vraie est un hypertrucage. Un témoin, à titre privé, n’est pas déployeur | 2 août 2026 | Art. 3, 4) et 60) ; art. 50, § 4 ; LD50 pt 113 | texte ; lignes directrices |
 | 4. Haut risque ? | Non, voir la partie 4 | 2 décembre 2027 | Annexe III | notre lecture |
 
