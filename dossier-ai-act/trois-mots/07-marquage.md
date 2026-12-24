@@ -18,7 +18,7 @@
 | Messages aux invités | Un e-mail ou un SMS | Oui | Oui, relu ou pas | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 ; LD50 pt 59 et 63 | texte ; agent : lignes directrices (LD50 pt 63) ; relecture sans effet : notre lecture (LD50 pt 59) |
 | Réponses du widget et de la messagerie | Du texte à l’écran | Oui | Oui | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 | texte |
 | Commentaires du Souffleur C (écarté, non construit) | Rien | Ils l’auraient été | Il aurait fallu | — | — | Art. 50, § 2 | texte |
-| Mesures du Souffleur A | Des chiffres | Non | Non | — | — | LD50 pt 68 | lignes directrices |
+| Mesures du Souffleur A | Des mesures | Non | Non | — | — | LD50 pt 68 | lignes directrices |
 | classe-tickets | Une catégorie, un mot | Oui | Non : un mot isolé | — | — | LD50 pt 68 | lignes directrices |
 
 **L’ordre compte.** Le champ IPTC « Digital Source Type » s’écrit d’abord, la fiche C2PA signée en dernier. Une écriture après la signature rend la fiche invalide.
@@ -89,7 +89,7 @@ La loi vise aussi le texte : cet écart est à combler, pas seulement à écrire
 > Bonjour,
 > Vous souhaitez des exports « sans trace d’IA ». Nous ne pouvons pas le faire.
 > Depuis le 2 août 2026 (le 2 décembre 2026 pour un produit lancé avant), l’article 50, paragraphe 2, du règlement européen sur l’IA nous oblige à marquer ce que notre application génère.
-> Ce marquage est invisible à l’œil. Il ne gêne ni la lecture ni l’impression.
+> Ce marquage est invisible à l’œil. Il ne gêne ni la lecture ni l’impression. Les invités peuvent le vérifier.
 > Nous pouvons en revanche vous aider à choisir une étiquette courte et lisible quand vous devez en afficher une.
 > L’équipe de Trois Mots
 

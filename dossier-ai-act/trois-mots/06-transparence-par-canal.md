@@ -49,12 +49,12 @@ Base : LD50 pt 38 (lignes directrices).
 
 | Point à vérifier | Application | Widget | Messagerie (simulée) | Vocal (simulé) | E-mail et SMS |
 | --- | --- | --- | --- | --- | --- |
-| La mention arrive dès la première interaction | à remplir | à remplir | à remplir | à remplir | à remplir |
-| Elle contient le mot « IA » | à remplir | à remplir | à remplir | à remplir | à remplir |
-| Elle reste visible près de la saisie | à remplir | à remplir | à remplir | sans objet | sans objet |
+| La mention arrive dès la première interaction | à remplir | oui | à remplir | à remplir | à remplir |
+| Elle contient le mot « IA » | à remplir | oui | à remplir | à remplir | à remplir |
+| Elle reste visible près de la saisie | à remplir | oui | à remplir | sans objet | sans objet |
 | « Es-tu humain ? » reçoit une réponse vraie | à remplir | à remplir | à remplir | à remplir | à remplir |
 | Le Narrateur de Windows la lit | à remplir | à remplir | à remplir | sans objet | à remplir |
-| Le client ne peut pas la couper | sans objet | à remplir | à remplir | à remplir | à remplir |
+| Le client ne peut pas la couper | sans objet | oui | à remplir | à remplir | à remplir |
 | Version essayée | à remplir | à remplir | à remplir | à remplir | à remplir |
 | Essayé par, le | à remplir | à remplir | à remplir | à remplir | à remplir |
 
