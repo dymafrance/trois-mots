@@ -220,6 +220,8 @@ dialog::backdrop { background: rgb(53 32 58 / .55); }
 .filtres { display: flex; gap: 18px; align-items: end; flex-wrap: wrap; margin-bottom: 20px; }
 .filtres > * { width: auto; }
 .citation { border-left: 6px solid var(--rose); padding: 4px 0 4px 18px; margin: 0 0 16px; }
+.citation label { display: flex; gap: 14px; align-items: baseline; font-weight: 400; margin: 0; }
+.citation input { flex: none; }
 .citation small { display: block; font-size: 18px; color: var(--encre-douce); }
 mark { background: var(--mimosa); color: inherit; padding: 0 3px; border-radius: 4px; }
 .comparaison p { white-space: pre-line; }

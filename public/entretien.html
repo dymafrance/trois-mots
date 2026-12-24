@@ -38,8 +38,8 @@
       <fieldset>
         <legend>Pour qui l'écrivez-vous ?</legend>
         <div class="choix">
-          <label><input type="radio" name="usage" value="perso" checked>Pour moi, à titre privé</label>
-          <label><input type="radio" name="usage" value="pro">Pour un client ou mon organisation</label>
+          <label><input type="radio" name="usage" value="perso" required>Pour moi, à titre privé</label>
+          <label><input type="radio" name="usage" value="pro" required>Pour un client ou mon organisation</label>
         </div>
       </fieldset>
       <div id="champ-client" class="champ" hidden><label for="client">Son nom</label><input id="client" name="client" placeholder="Domaine de Valombrelle"></div>
@@ -48,6 +48,9 @@
         <div class="choix">
           <label><input type="radio" name="age" value="majeur">18 ans ou plus</label>
           <label><input type="radio" name="age" value="mineur">Moins de 18 ans</label>
+        </div>
+        <div id="accord-parent" class="choix" style="margin-top: 14px" hidden>
+          <label><input type="checkbox" name="accordParent" value="oui">Un parent, ou l'adulte responsable, est d'accord</label>
         </div>
       </fieldset>
       <button class="bouton" id="commencer">Commencer l'entretien</button>

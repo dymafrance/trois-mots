@@ -133,7 +133,7 @@ Le règlement n’exige de résister à ces attaques qu’à haut risque (art. 1
 
 ### Voix imitée
 
-**Statut** : prévu, absent de cette version. Analyse préparée à l’avance.
+**Statut** : absente de l’application, et pas prévue. Analyse écrite pour montrer la méthode.
 
 | Question | Réponse | Depuis | Article | Certitude |
 | --- | --- | --- | --- | --- |
@@ -145,8 +145,8 @@ Le règlement n’exige de résister à ces attaques qu’à haut risque (art. 1
 | 4. Haut risque ? | Non, voir la partie 4 | 2 décembre 2027 | Annexe III | notre lecture |
 
 **Décisions de l’équipe, plus strictes que le règlement** : pas de voix sans accord prouvé, pas de voix de personnalité, une annonce parlée toujours proposée.
-Le code pénal (art. 226-8) s’applique aussi aux particuliers : à relire sur Légifrance.
-**Preuve gardée** : aucune aujourd’hui. L’accord écrit et la vérification du fichier viendront avec la fonction.
+D’autres lois protègent la voix et l’image, aussi quand c’est un particulier qui s’en sert (LD50 pt 129 — lignes directrices ; un particulier : notre lecture).
+**Preuve gardée** : aucune aujourd’hui. Si la fonction existait un jour : l’accord écrit, et la vérification du fichier.
 
 ### Le Souffleur
 
@@ -167,7 +167,7 @@ Le code pénal (art. 226-8) s’applique aussi aux particuliers : à relire sur 
 
 ### Prototype « Trois Mots Recrutement »
 
-**Statut** : prévu, absent de cette version. Analyse préparée à l’avance.
+**Statut** : écarté, jamais vendu. Analyse gardée pour montrer la méthode.
 
 | Question | Réponse | Depuis | Article | Certitude |
 | --- | --- | --- | --- | --- |
@@ -203,21 +203,24 @@ Ranger les candidatures à part, sans les juger, est une autre demande. Elle se 
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Le produit entend-il ou voit-il la personne ? | Il entend la voix, dans le Souffleur A : le son reste dans le navigateur. Il reçoit des photos, dans le diaporama : elles partent au modèle de contrôle du fournisseur. La voix imitée, prévue, l’entendrait aussi | Art. 3, 34) | texte |
+| Le produit entend-il ou voit-il la personne, ou capte-t-il autre chose de son corps ? | Oui, sa voix, dans le Souffleur. Le son reste dans le navigateur | Art. 3, 34) | texte |
 | Que mesure-t-il ? | Le débit, les pauses, le volume | Considérant 18 | texte ; lignes directrices |
-| Qu’en déduit-il ? | Rien sur l’état de la personne. Rien sur son âge ou son origine | Art. 3, 39) et 40) | texte |
-| Pour qui ? | La personne qui répète, seule. Rien ne part chez un employeur ou une école | Art. 5, § 1, f) | texte |
+| Qu’en déduit-il ? | De sa voix, rien sur elle | Art. 3, 39) et 40) | texte |
+| Pour qui ? | Elle seule | Art. 5, § 1, f) | texte |
 | Des publics fragiles peuvent-ils l’utiliser ? | Oui : deuil, stress, grand âge. Un mineur peut aussi préparer un discours | Art. 5, § 1, b) | notre lecture |
 | Y a-t-il des rappels ? | Oui. La Commission les juge probablement nécessaires pour ces publics. Rythme réglé : toutes les trois réponses. Il se change : 3, 5 ou 10 | LD50 pt 40 | rappels : lignes directrices ; rythme : notre lecture |
-| Que dit le produit si une personne va mal ? | Il ne pose pas la question suivante et oriente vers des humains : un proche, ou un numéro d’aide. Le texte exact est sous ce tableau | Art. 5, § 1, a) et b) | notre lecture |
-| Comment connaît-on l’âge ? | Il est déclaré. L’estimer par le visage ou la voix obligerait à informer les personnes | Art. 50, § 3 ; LD50 pt 104 | texte ; lignes directrices |
+| Que dit le produit si une personne dit qu’elle va mal ? | Il ne pose pas la question suivante et oriente vers des humains : un proche, ou un numéro d’aide. Le texte exact est sous ce tableau | Art. 5, § 1, a) et b) | notre lecture |
+| Comment connaît-on l’âge ? | Il est déclaré. Avant 18 ans, une case demande l’accord d’un parent, ou de l’adulte responsable : elle ne le vérifie pas. L’estimer par le visage ou la voix obligerait à informer les personnes | Art. 50, § 3 ; LD50 pt 104 | texte ; lignes directrices |
+
+**Les photos** du diaporama partent au modèle de contrôle du fournisseur. Aucune voix imitée n’est prévue.
 
 **Le message, mot pour mot** (`reglages/accompagnement.json`) :
 
 > « Le discours peut attendre. Je suis une IA, et ce moment demande une personne. Parlez à un proche, ou appelez le 3114 : gratuit, jour et nuit, partout en France. En Belgique francophone, appelez le 0800 32 123. Pour un enfant en danger, appelez le 119. En cas de danger immédiat, le 112. Votre discours est enregistré. Vous le retrouverez quand vous voudrez. »
 
 - **Où** : dans l’entretien. Le widget et la messagerie du Domaine affichent un message plus court, avec les mêmes numéros (`reglages/messages.json`).
-- **Moins de 18 ans** : le même message, avec des mots simples et le 119 en premier.
+- **Moins de 18 ans** : le même message, avec des mots simples. Le 119 y est donné pour les enfants et les adolescents en danger ou qui risquent de l’être, puis le 3114.
+- **Message à relire** par une personne dont c’est le métier, l’ordre des numéros compris.
 - **Dans le doute** : un refus du modèle déclenche aussi cette orientation. En cas de panne, le message d’erreur donne quand même trois numéros.
 - **En mode démonstration** : la détection est une liste de mots. Elle ne dit rien de ce que le vrai modèle repère. Essai avec le vrai modèle : à remplir.
 - **En Belgique** : le 0800 32 123 est le numéro de la Belgique francophone (page du Centre de Prévention du Suicide, relue le 23 décembre 2026).
@@ -251,6 +254,6 @@ Les obligations de l’annexe III commencent le 2 décembre 2027 (art. 113, c)).
 | Question ouverte | Qui peut répondre | Avant quelle étape |
 | --- | --- | --- |
 | Si Minuit Confettis vend le produit sous sa marque et le modifie, qui porte quoi ? | Un avocat (pièce 11c) | Avant de signer |
-| Nos garde-fous de l’article 5 suffisent-ils ? | Un juriste et des spécialistes | Avant la mise en ligne du diaporama et de la voix imitée |
+| Nos garde-fous de l’article 5 suffisent-ils ? | Un juriste et des spécialistes | Avant de rouvrir la création d’images |
 | S’entraîner pour soi reste-t-il hors de l’annexe III ? | Les lignes finales de la Commission, puis un avocat | À leur parution, sans date |
 | Le détecteur de texte de notre fournisseur est-il ouvert à tous ? | Le fournisseur du modèle | Avant la mise en ligne |

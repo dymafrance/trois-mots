@@ -19,6 +19,14 @@
     cadre.hidden = !cadre.hidden;
     bouton.setAttribute('aria-expanded', String(!cadre.hidden));
     bouton.textContent = cadre.hidden ? `Écrire à ${prenom} (IA)` : 'Fermer';
+    if (!cadre.hidden) cadre.contentWindow?.postMessage('trois-mots:ouvrir', '*');
   });
-  document.body.append(cadre, bouton);
+  // Échap, dans la fenêtre : elle se ferme, et le clavier revient sur le bouton.
+  addEventListener('message', (e) => {
+    if (e.source !== cadre.contentWindow || e.data !== 'trois-mots:fermer' || cadre.hidden) return;
+    bouton.click();
+    bouton.focus();
+  });
+  // Le bouton avant la fenêtre : au clavier, on arrive d'abord sur lui.
+  document.body.append(bouton, cadre);
 })();

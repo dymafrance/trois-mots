@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renoncer au contrat · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu" class="colonne">
+    <h1>Renoncer au contrat</h1>
+    <p>Vous avez quatorze jours après l'achat, sans donner de raison. Remplissez trois lignes, puis confirmez.</p>
+    <form id="formulaire" class="carte">
+      <div class="champ"><label for="nom">Votre nom</label><input id="nom" autocomplete="name" required></div>
+      <div class="champ"><label for="commande">Votre numéro de commande</label><input id="commande" required maxlength="60" aria-describedby="aide-commande"><p id="aide-commande" class="doux petit">Il est sur votre reçu, par exemple TM-1024. Vous ne l'avez plus ? Écrivez la date de l'achat.</p></div>
+      <div class="champ"><label for="courriel">Votre adresse e-mail</label><input id="courriel" type="email" autocomplete="email" required aria-describedby="aide-courriel"><p id="aide-courriel" class="doux petit">L'accusé de réception part à cette adresse.</p></div>
+      <button class="bouton" id="confirmer">Confirmer la rétractation</button>
+    </form>
+    <p id="erreur" class="message-erreur" role="alert"></p>
+    <section id="recu" tabindex="-1" hidden></section>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/renoncer.js"></script>
+</body>
+</html>

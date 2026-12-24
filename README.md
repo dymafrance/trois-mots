@@ -15,7 +15,7 @@ npm start
 
 L'application s'ouvre sur http://localhost:3000. L'espace de l'équipe est à http://localhost:3000/equipe/, celui du client Domaine de Valombrelle à http://localhost:3000/client.
 
-- **Revenir à l'état de départ** : `npm run reinitialiser`. Tout ce que vous avez écrit dans l'application est effacé. À faire aussi après un changement de branche.
+- **Revenir à l'état de départ** : `npm run reinitialiser`. Tout ce que vous avez écrit dans l'application est effacé. À faire aussi après un changement de branche. Pour retrouver les dates d’une leçon, ajoutez le jour : `npm run reinitialiser -- 2026-12-24`.
 - **Lancer les tests** : `npm test`. Ils n'appellent aucun modèle.
 - **Classer une demande de support** : `npm run --silent classe-tickets -- "Je n'arrive plus à me connecter"`.
 

@@ -1,14 +1,14 @@
 # Pièce 14a — Liste de mise en ligne de Trois Mots
 
-> Version 2.0.0. Droit vérifié le 22 décembre 2026.
-> Tant qu’un point dit « non » ou « à remplir », la version ne sort pas.
+> Version 2.0.0. Droit vérifié le 24 décembre 2026.
+> Un « non » bloque la fonction concernée, ou toute la version. Un « à remplir » compte comme un « non ».
 
 ## 1. La version
 
 | À remplir | Réponse |
 | --- | --- |
 | Version | 2.0.0 |
-| Ce qui change | Widget « Margaux », messages aux invités par e-mail et par SMS, discours en cartes, Souffleur A, rappels et message de soutien, « Relu et assumé par », page « Vérifier un contenu » |
+| Ce qui change | Messages aux invités par SMS, discours en cartes |
 | Tickets « Revue AI Act » fermés | Huit réponses écrites en pièce 3. Dates : à remplir |
 | Responsable de la décision | Maëlle |
 | Date | à remplir |
@@ -20,18 +20,19 @@
 | 1 | Chaque fonction et chaque outil a sa ligne | 1 | Fonctions : oui. Autres outils de l’équipe : à remplir | Pièce 1 |
 | 2 | Chaque fonction d’IA a sa fiche à jour | 2 | Oui | Pièce 2 |
 | 3 | Les textes de vente disent la même chose que la destination | 3 | à remplir | Deux phrases retirées ; relecture du site : à remplir |
-| 4 | Chaque « oui » ou doute sur un interdit a reçu un avis écrit | 4a | à remplir | Deux points demandent un avis : b bis et b ter (pièces 4a et 4b) |
-| 5 | Les garde-fous sont actifs et leurs preuves sont datées | 4b | à remplir | Garde-fous allumés et appelés : test réussi le 23 décembre 2026. Essai encadré : à remplir |
+| 4 | Chaque « oui » ou doute sur un interdit a reçu un avis écrit | 4a | à remplir | Contenus interdits (article 5) : l’avis d’un juriste est à demander (pièces 4a et 4b) |
+| 5 | Les garde-fous sont actifs et leurs preuves sont datées | 4b | Création d’images : non, donc coupée pour les clients. Autres fonctions : à remplir | Garde-fous allumés et appelés : test réussi le 24 décembre 2026. Essai encadré : à remplir. Coupure : `tests/coupure.test.js` |
 | 6 | Le canal de signalement marche | 5 | à remplir | Test réussi le 23 décembre 2026 (`tests/suivi.test.js`, un prénom faux). Essai par le lien de la page : à remplir |
 | 7 | Chaque canal porte la mention « IA », capture à l’appui | 6 | à remplir | Captures : à remplir |
-| 8 | Chaque sortie générée est marquée, test à l’appui | 7 | Non : l’écart est écrit. PDF, cartes, image et montage exportés : oui, en une seule couche. Texte copié, e-mails, SMS et widget : pas encore | Test réussi le 23 décembre 2026 (`tests/marquage.test.js`). Écart : pièce 7, partie 5 |
+| 8 | Chaque fichier exporté est marqué, test à l’appui | 7 | Oui : PDF, cartes, image et montage, en une seule couche | Test réussi le 24 décembre 2026 (`tests/marquage.test.js`) |
+| 8 bis | Chaque texte qui part sans fichier est marqué : copie, e-mail, message | 7 | Non : texte copié, e-mails, SMS et widget, pas encore | Écart : pièce 7, partie 5. L’écrire ne remplace pas la marque |
 | 9 | Chaque écart de détection est écrit | 7 | Oui, à compléter après le constat avec une clé | Pièce 7, partie 5 |
 | 10 | Chaque client professionnel a sa notice | 8b | à remplir | Notice prête ; remise : à remplir |
 | 11 | Le contrat et l’interface excluent les mêmes usages | 3, 8a | Oui | Pièce 3, partie 2. Export de classement : fonction absente de cette version |
 | 12 | La fiche modèle correspond au modèle en ligne | 9a | à remplir | Pièce 9a : à remplir |
 | 13 | Les autres textes sont vus | 10 | Oui, à relire à la source | Pièce 10 |
 | 14 | L’équipe a suivi son plan de maîtrise | 11a | à remplir | Dates : à remplir |
-| 15 | Les tests automatiques sont verts | 14b | Oui | `npm test` : 75 tests réussis sur 75 (branche `finale`), le 24 décembre 2026, sous Linux. À relancer après chaque changement du code |
+| 15 | Les tests automatiques sont verts | 14b | Oui | `npm test` : 67 tests réussis sur 67 le 24 décembre 2026, sous Linux. Sous Windows : à refaire. À relancer après chaque changement du code |
 | 16 | La veille du mois est faite | 14c | à remplir | à remplir |
 | 17 | Aucun « oui » ni doute sur le haut risque | 2, partie 4 | Oui : usages exclus. Prototype Recrutement absent de cette version | Pièces 2 et 3 |
 
@@ -44,5 +45,8 @@
 
 ## 4. La décision
 
-On sort / on ne sort pas / on sort sans cette fonction : à remplir
+**On sort les cartes. Les SMS attendent la marque du texte.**
+
+Le texte copié et les e-mails, déjà en ligne, ont le même manque. Il passe avant toute nouveauté. La création d’images reste coupée jusqu’à l’essai encadré.
+
 Signé par : à remplir

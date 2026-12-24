@@ -1,7 +1,7 @@
 # Pièce 14a — Liste de mise en ligne
 
 > **À quoi ça sert** : ne rien sortir sans que chaque « oui » de la grille ait sa preuve.
-> **Quand** : la veille de chaque version. Un seul « non » bloque la sortie.
+> **Quand** : la veille de chaque version. Un « non » bloque la fonction concernée, ou toute la version.
 > Écrivez « sans objet » pour les pièces que vous n’avez pas ouvertes.
 
 ## 1. La version
@@ -25,7 +25,8 @@
 | 5 | Les garde-fous sont actifs et leurs preuves sont datées | 4b | | |
 | 6 | Le canal de signalement marche | 5 | | |
 | 7 | Chaque canal porte la mention « IA », capture à l’appui | 6 | | |
-| 8 | Chaque sortie générée est marquée, test à l’appui | 7 | | |
+| 8 | Chaque fichier exporté est marqué, test à l’appui | 7 | | |
+| 8 bis | Chaque texte qui part sans fichier est marqué : copie, e-mail, message | 7 | | |
 | 9 | Chaque écart de détection est écrit | 7 | | |
 | 10 | Chaque client professionnel a sa notice | 8b | | |
 | 11 | Le contrat et l’interface excluent les mêmes usages | 3, 8a | | |

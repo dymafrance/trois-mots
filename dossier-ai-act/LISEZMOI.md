@@ -56,12 +56,13 @@ Les autres pièces répondent à un « oui » de la grille.
 | 10 | `10-carte-des-textes.csv` | Les autres lois, fonction par fonction | Recommandé |
 | 11 | `11a-plan-de-maitrise.csv` | Qui doit savoir quoi | Toujours |
 | 11 | `11b-en-cas-de-controle.md` | Une autorité écrit : que faire | Recommandé |
+| 11 | [`courrier-exemple.md`](courrier-exemple.md) | Une lettre inventée, pour s’entraîner à répondre avec la pièce 11b | Une fois, avec l’équipe |
 | 11 | `11c-saisine-avocat.md` | Quand consulter, et quoi envoyer | Un cas de la liste se présente |
 | 12 | `12-haut-risque-a-venir.md` | La place du haut risque en détail | Rien à remplir pour l’instant |
 | 13 | `13-fiches-corrigees.md` | S’entraîner sur d’autres produits | Pour apprendre |
 | 14 | `14a-liste-mise-en-ligne.md` | La vérification avant de sortir | Avant chaque version |
 | 14 | `14b-tests-automatiques.md` | Ce que chaque test prouve, et ne prouve pas | Avec un développeur |
-| 14 | `14c-registre-de-veille.csv` | Ce qui change, quand, et qui le suit | Toujours, une heure par mois |
+| 14 | `14c-registre-de-veille.csv` | Ce qui change, quand, et qui le suit | Toujours, une fois par mois |
 
 Le contrat type est à côté du dossier : [`contrat-type.md`](../contrat-type.md).
 

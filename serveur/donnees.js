@@ -10,22 +10,32 @@ export const dossierFichiers = path.join(dossier, 'fichiers');
 const fichierEtat = path.join(dossier, 'etat.json');
 const fichierDepart = path.join(racine, 'donnees', 'depart.json');
 
+// L'application vit à l'heure de Paris, quelle que soit l'heure de la machine.
+const PARIS = { timeZone: 'Europe/Paris' };
+export const jourAParis = (date) => new Date(date).toLocaleDateString('sv-SE', PARIS); // 2026-12-20
+const decalage = (date) => new Intl.DateTimeFormat('en-US', { ...PARIS, timeZoneName: 'longOffset' })
+  .formatToParts(new Date(date)).find((p) => p.type === 'timeZoneName').value.slice(3); // +01:00 en hiver, +02:00 en été
+
+// La même date, écrite pour un fichier : 2026-12-20T11:30:00+01:00. Le décalage dit de quelle heure on parle.
+export const dateDeParis = (date) => `${new Date(date).toLocaleString('sv-SE', PARIS).replace(' ', 'T')}${decalage(date)}`;
+
 // Dans depart.json, « jour: -3, heure: "10:12" » veut dire « il y a trois jours, à 10 h 12 ».
-function dater(valeur) {
-  if (Array.isArray(valeur)) return valeur.map(dater);
+function dater(valeur, aujourdhui) {
+  if (Array.isArray(valeur)) return valeur.map((v) => dater(v, aujourdhui));
   if (valeur === null || typeof valeur !== 'object') return valeur;
   const { jour, heure, ...reste } = valeur;
-  const objet = Object.fromEntries(Object.entries(reste).map(([cle, v]) => [cle, dater(v)]));
+  const objet = Object.fromEntries(Object.entries(reste).map(([cle, v]) => [cle, dater(v, aujourdhui)]));
   if (jour === undefined) return objet;
-  const date = new Date();
-  date.setDate(date.getDate() + jour);
-  date.setHours(...(heure || '09:00').split(':').map(Number), 0, 0);
-  return { ...objet, date: date.toISOString() };
+  const midi = new Date(`${aujourdhui}T12:00:00Z`);
+  midi.setUTCDate(midi.getUTCDate() + jour);
+  return { ...objet, date: new Date(`${jourAParis(midi)}T${heure || '09:00'}:00${decalage(midi)}`).toISOString() };
 }
 
-export function reinitialiser() {
+// `aujourdhui` : le jour dont on part, au format AAAA-MM-JJ. Sans lui, c'est vraiment aujourd'hui.
+export function reinitialiser(aujourdhui = jourAParis(new Date())) {
+  if (Number.isNaN(Date.parse(`${aujourdhui}T12:00:00Z`))) throw erreur(400, 'Écrivez le jour comme ceci : 2026-12-24.');
   fs.rmSync(dossierFichiers, { recursive: true, force: true });
-  ecrire(dater(JSON.parse(fs.readFileSync(fichierDepart, 'utf8'))));
+  ecrire(dater(JSON.parse(fs.readFileSync(fichierDepart, 'utf8')), aujourdhui));
 }
 
 function ecrire(etat) {
@@ -66,6 +76,9 @@ export function trouver(liste, id, quoi) {
   if (!element) throw erreur(404, `${quoi} introuvable.`);
   return element;
 }
+
+// La date et l'heure de Paris, quelle que soit l'heure de la machine : « 24 décembre 2026 à 14:32 ».
+export const aParis = (date) => new Date(date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short', ...PARIS });
 
 // Un fichier reçu ou généré : rangé dans donnees/fichiers/, servi à l'adresse /fichiers/….
 export function rangerFichier(octets, extension) {
