@@ -153,10 +153,10 @@ Le code pénal (art. 226-8) s’applique aussi aux particuliers : à relire sur 
 | Version | Ce qu’elle fait | Réponse | Article | Certitude |
 | --- | --- | --- | --- | --- |
 | A, en ligne | Compte le débit, les pauses et le volume. Ne conclut rien | Hors de la reconnaissance des émotions | Art. 3, 39) ; considérant 18 ; LD interdits pt 249 | texte ; lignes directrices |
-| C, prévue, absente de cette version. Analyse préparée à l’avance | Commenterait le **texte écrit**. Répondrait à la personne et livrerait un texte | Hors de la reconnaissance des émotions : un texte n’est pas une donnée biométrique. Mention et marquage dus | Art. 3, 34) et 39) ; art. 50, § 1 et 2 ; LD interdits pt 251 | texte ; lignes directrices |
+| C, écartée, non construite | Commenterait le **texte écrit**. Répondrait à la personne et livrerait un texte | Hors de la reconnaissance des émotions : un texte n’est pas une donnée biométrique. Mention et marquage dus | Art. 3, 34) et 39) ; art. 50, § 1 et 2 ; LD interdits pt 251 | texte ; lignes directrices |
 | B, abandonnée | « Vous semblez stressé », déduit de la voix | Interdit pour des salariés, des élèves ou des candidats. Haut risque ailleurs, au 2 décembre 2027 | Art. 5, § 1, f) ; annexe III, 1 c) ; LD interdits pt 254 et 255 | texte ; candidats : lignes directrices |
 
-**Preuve gardée** : le code de A (`public/js/souffleur.js`) compte et n’en déduit aucune émotion. Celui de C viendra avec la fonction.
+**Preuve gardée** : le code de A (`public/js/souffleur.js`) compte et n’en déduit aucune émotion. B et C ne seront pas construits.
 
 ### Page « Vérifier un contenu »
 
@@ -208,7 +208,7 @@ Ranger les candidatures à part, sans les juger, est une autre demande. Elle se 
 | Qu’en déduit-il ? | Rien sur l’état de la personne. Rien sur son âge ou son origine | Art. 3, 39) et 40) | texte |
 | Pour qui ? | La personne qui répète, seule. Rien ne part chez un employeur ou une école | Art. 5, § 1, f) | texte |
 | Des publics fragiles peuvent-ils l’utiliser ? | Oui : deuil, stress, grand âge. Un mineur peut aussi préparer un discours | Art. 5, § 1, b) | notre lecture |
-| Y a-t-il des rappels ? | Oui. La Commission les juge probablement nécessaires pour ces publics. Rythme réglé : toutes les cinq réponses. Il se change : 3, 5 ou 10 | LD50 pt 40 | rappels : lignes directrices ; rythme : notre lecture |
+| Y a-t-il des rappels ? | Oui. La Commission les juge probablement nécessaires pour ces publics. Rythme réglé : toutes les trois réponses. Il se change : 3, 5 ou 10 | LD50 pt 40 | rappels : lignes directrices ; rythme : notre lecture |
 | Que dit le produit si une personne va mal ? | Il ne pose pas la question suivante et oriente vers des humains : un proche, ou un numéro d’aide. Le texte exact est sous ce tableau | Art. 5, § 1, a) et b) | notre lecture |
 | Comment connaît-on l’âge ? | Il est déclaré. L’estimer par le visage ou la voix obligerait à informer les personnes | Art. 50, § 3 ; LD50 pt 104 | texte ; lignes directrices |
 

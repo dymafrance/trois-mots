@@ -17,7 +17,7 @@
 | Photo fournie, lumière corrigée (F4) | Une photo | Non | Non : modification mineure | — | — | LD50 pt 92 | lignes directrices |
 | Messages aux invités | Un e-mail ou un SMS | Oui | Oui, relu ou pas | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 ; LD50 pt 59 et 63 | texte ; agent : lignes directrices (LD50 pt 63) ; relecture sans effet : notre lecture (LD50 pt 59) |
 | Réponses du widget et de la messagerie | Du texte à l’écran | Oui | Oui | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 | texte |
-| Commentaires du Souffleur C (absent de cette version) | Rien aujourd’hui. Analyse préparée à l’avance | Oui, le jour venu | Oui | Le modèle | À prévoir avec la fonction | Art. 50, § 2 | texte |
+| Commentaires du Souffleur C (écarté, non construit) | Rien | Ils l’auraient été | Il aurait fallu | — | — | Art. 50, § 2 | texte |
 | Mesures du Souffleur A | Des chiffres | Non | Non | — | — | LD50 pt 68 | lignes directrices |
 | classe-tickets | Une catégorie, un mot | Oui | Non : un mot isolé | — | — | LD50 pt 68 | lignes directrices |
 
