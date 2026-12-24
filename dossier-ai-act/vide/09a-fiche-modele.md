@@ -42,7 +42,7 @@ Base : annexe XII. Écrivez « trouvé », « à demander » ou « demandé », 
 
 ## 3. La demande au fournisseur du modèle
 
-À envoyer pour ce qui reste « à demander ».
+À envoyer quand on n’a pas trouvé un élément.
 
 > Objet : documentation pour l’intégration de [modèle, version]
 >

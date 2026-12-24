@@ -7,7 +7,7 @@
 
 | À remplir | Réponse |
 | --- | --- |
-| Nom et version exacte | Texte : à remplir. Image : à remplir. Contrôle : à remplir. Voix : sans objet dans cette version |
+| Nom et version exacte | Texte : `gpt-6-luna`. Image : `gpt-image-2.6-flare`. Contrôle : `omni-moderation-latest`, un nom sans version : ce modèle peut changer sans qu’on touche à rien. Voix : sans objet dans cette version |
 | Fournisseur du modèle | à remplir |
 | Fonctions qui l’utilisent | Texte : F1, F2, messages aux invités, widget, classe-tickets. Image : F4. Contrôle : F4, pour la description, la photo fournie et l’image produite. Voix : aucune dans cette version |
 | Accès : API, ou hébergé chez nous | API : à confirmer |
@@ -39,7 +39,7 @@
 
 ## 3. La demande au fournisseur du modèle
 
-Prête à partir, pour ce qui reste « à demander ».
+Prête à partir, quand on n’a pas trouvé un élément.
 
 > Objet : documentation pour l’intégration de [modèle et version : à remplir]
 >
