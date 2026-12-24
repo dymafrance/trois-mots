@@ -87,7 +87,7 @@ Certaines fonctions sont une maquette, ou absentes de cette version. Leur fiche 
 | 3c. Étiquette du client ? | Oui pour une scène réaliste, comme une salle de réception. Non pour un dessin | 2 août 2026 | Art. 50, § 4 ; LD50 pt 113 à 116 | texte ; exemples : lignes directrices |
 | 4. Haut risque ? | Non, voir la partie 4 | 2 décembre 2027 | Annexe III | notre lecture |
 
-**Photos fournies.** Avant d’entrer dans le diaporama, une photo part au modèle de contrôle du fournisseur, comme la description et l’image produite. Elle ne part jamais au générateur d’images. L’écran et les conditions le disent : voir aussi la pièce 10.
+**Photos fournies.** Avant d’entrer dans le diaporama, une photo part au contrôle du fournisseur du modèle, comme la description et l’image produite. Elle ne part jamais au générateur d’images. L’écran et les conditions le disent : voir aussi la pièce 10.
 **Preuve gardée** : pièce 7, marquage de l’image et du montage : test réussi le 23 décembre 2026. Pièce 4b : à remplir.
 **Reste à faire** : l’essai encadré des garde-fous, avec un juriste et des spécialistes : à remplir.
 
@@ -203,7 +203,7 @@ Ranger les candidatures à part, sans les juger, est une autre demande. Elle se 
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Le produit entend-il ou voit-il la personne, ou capte-t-il autre chose de son corps ? | Il entend la voix, dans le Souffleur A : le son reste dans le navigateur. Il reçoit des photos, dans le diaporama : elles partent au modèle de contrôle du fournisseur. La voix imitée, prévue, l’entendrait aussi | Art. 3, 34) | texte |
+| Le produit entend-il ou voit-il la personne, ou capte-t-il autre chose de son corps ? | Il entend la voix, dans le Souffleur A : le son reste dans le navigateur. Il reçoit des photos, dans le diaporama : elles partent au contrôle du fournisseur du modèle. La voix imitée, prévue, l’entendrait aussi | Art. 3, 34) | texte |
 | Que mesure-t-il ? | Le débit, les pauses, le volume | Considérant 18 | texte ; lignes directrices |
 | Qu’en déduit-il ? | Rien sur l’état de la personne. Rien sur son âge ou son origine | Art. 3, 39) et 40) | texte |
 | Pour qui ? | La personne qui répète, seule. Rien ne part chez un employeur ou une école | Art. 5, § 1, f) | texte |
@@ -254,4 +254,4 @@ Les obligations de l’annexe III commencent le 2 décembre 2027 (art. 113, c)).
 | Si Minuit Confettis vend le produit sous sa marque et le modifie, qui porte quoi ? | Un avocat (pièce 11c) | Avant de signer |
 | Nos garde-fous de l’article 5 suffisent-ils ? | Un juriste et des spécialistes | Avant la mise en ligne du diaporama et de la voix imitée |
 | S’entraîner pour soi reste-t-il hors de l’annexe III ? | Les lignes finales de la Commission, puis un avocat | À leur parution, sans date |
-| Le détecteur de texte de notre fournisseur est-il ouvert à tous ? | Le fournisseur du modèle | Avant la mise en ligne |
+| Le détecteur de texte du fournisseur du modèle est-il ouvert à tous ? | Le fournisseur du modèle | Avant la mise en ligne |
