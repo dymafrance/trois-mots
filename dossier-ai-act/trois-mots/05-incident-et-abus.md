@@ -36,7 +36,7 @@
 | Un client professionnel est touché | Son contact au contrat | Le jour même | `contrat-type.md`, article 6 | notre lecture |
 | Des données personnelles ont fui | La CNIL, et les personnes si le risque est élevé | Selon le RGPD : délai à relire | RGPD, art. 33 | texte (non relu) |
 | Incident grave d’un système à haut risque | Sans objet : Trois Mots n’est pas à haut risque | — | Art. 73, § 1 | texte |
-| Le problème vient du modèle | Le fournisseur du modèle : à remplir | Le jour même | Conditions du fournisseur : à remplir | notre lecture |
+| Le problème vient du modèle | Le fournisseur du modèle : à remplir | Le jour même | Conditions du fournisseur du modèle : à remplir | notre lecture |
 | Une personne veut se plaindre à une autorité | Elle peut le faire elle-même. On lui donne l’adresse | À sa demande | Art. 85 | texte |
 | Un membre de l’équipe veut signaler un manquement | Les règles européennes sur les lanceurs d’alerte le protègent | — | Art. 87 | texte |
 
