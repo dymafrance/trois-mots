@@ -9,6 +9,6 @@ Aide (à supprimer);Seulement si vous affinez un modèle;Un nombre, ou « inconn
 7;Calcul d’affinage estimé (C);;FLOP;6 × P × D. Approximation pour un grand modèle de langage de type transformeur dense;;LD GPAI, annexe A.2.2;lignes directrices
 8;Autre méthode : par le matériel;;FLOP;Nombre de cartes × durée en secondes × puissance de crête en FLOP par seconde × taux d’utilisation;;LD GPAI, annexe A.2.1;lignes directrices
 9;Calcul d’entraînement d’origine;;FLOP;Documentation du fournisseur, ou « inconnu »;;LD GPAI pt 60;lignes directrices
-10;Repère à ne pas dépasser;;FLOP;Le tiers du calcul d’origine. S’il est inconnu : le tiers de 10^23, soit environ 3,3 × 10^22. Si le modèle d’origine présente un risque systémique : le tiers de 10^25, soit environ 3,3 × 10^24;;LD GPAI pt 60 et 61;lignes directrices
+10;Repère de la Commission;;FLOP;Le tiers du calcul d’origine. S’il est inconnu et impossible à estimer : le tiers de 10^23, soit environ 3,3 × 10^22, ou le tiers de 10^25, soit environ 3,3 × 10^24, si le modèle d’origine présente un risque systémique;;LD GPAI pt 60 et 61;lignes directrices
 11;Résultat;;;Comparer l’étape 7 à l’étape 10;;LD GPAI pt 59 à 61;lignes directrices
 12;Marge et hypothèses;;;Marge d’erreur admise : 30 %. Écrire la méthode et les hypothèses;;LD GPAI, annexe A.2;lignes directrices
