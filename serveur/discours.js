@@ -2,7 +2,7 @@
 import { lire, modifier, nouvelId, effacerFichier, trouver, erreur } from './donnees.js';
 import { ecrire } from './ia.js';
 import { texte } from './reglages.js';
-import { rappelDu, vaMal } from './accompagnement.js';
+import { compterAide, rappelDu, vaMal } from './accompagnement.js';
 import { journaliser, ilYA } from './journal.js';
 
 export const FETES = {
@@ -82,7 +82,7 @@ export async function repondre(id, message) {
   const discours = discoursDe(id);
   // La personne dit aller mal : pas de question suivante. Son message n'est ni gardé, ni recopié dans le journal.
   if (await vaMal(message)) {
-    journaliser({ fonction: 'Accompagnement', action: "Numéros d'aide affichés", detail: 'Entretien' });
+    compterAide();
     return { role: 'assistant', content: texte(discours.mineur ? 'message-detresse-mineur' : 'message-detresse') };
   }
   discours.conversation.push({ role: 'user', content: message.trim() });

@@ -36,8 +36,9 @@ test("un nom complet dont un seul mot est connu sort entièrement masqué", asyn
   // Moreau est le nom d'un invité, Odile n'est connue nulle part.
   for (const nom of ['Odile Moreau', 'odile moreau']) {
     await appeler('/api/equipe/personnes/retrouver', { corps: { nom } });
-    const [ligne] = await journal('?fonction=Droits des personnes');
-    assert.match(ligne.detail, /^o••• m••• : \d+ citation\(s\)$/i);
+    await appeler('/api/equipe/personnes/effacer', { corps: { nom } });
+    const ligne = (await journal('?fonction=Droits des personnes')).find((l) => l.action === 'Personne effacée');
+    assert.match(ligne.detail, /^o••• m•••$/i);
   }
   assert.equal(masquer('Odile, remplacé par Odile Moreau', ['Odile', 'Odile Moreau'], ['Moreau']), 'O•••, remplacé par O••• M•••');
   assert.equal(masquer('Odile odile@example.com', ['Odile odile@example.com']), 'O••• •••@•••');
@@ -90,7 +91,7 @@ test('une personne citée se retrouve, se corrige et s\'efface', async () => {
   assert.equal(avant.citations.filter((c) => c.ou.endsWith('le texte')).length, 1);
   assert.equal(avant.fiches.length, 1);
   // Le journal compte comme la page : la fiche d'invité aussi.
-  assert.equal((await journal('?fonction=Droits des personnes'))[0].detail, `b••• : ${avant.citations.length + 1} citation(s)`);
+  assert.equal((await journal('?fonction=Droits des personnes'))[0].detail, `${avant.citations.length + 1} citation(s)`);
 
   await appeler('/api/equipe/personnes/corriger', { corps: { nom: 'Gérald', nouveau: 'Gérard' } });
   assert.match((await appeler('/api/discours/retraite-1')).json.texte, /Gérard est resté jusqu'à minuit/);
@@ -110,6 +111,17 @@ test('une personne citée se retrouve, se corrige et s\'efface', async () => {
   assert.ok(reste.citations.every((c) => c.titre));
 });
 
+test('le journal ne recopie ni le texte cherché, ni la qualité de la personne qui relit', async () => {
+  for (const nom of ['06 12 34 56 78', '12 rue Crébillon', 'Zoé']) await appeler('/api/equipe/personnes/retrouver', { corps: { nom } });
+  await appeler('/api/equipe/personnes/effacer', { corps: { nom: '0612345678' } });
+  const { texte } = (await appeler('/api/discours/mariage-2')).json;
+  const validation = { nom: 'Zoé Lagarde', qualite: 'sœur du maire, 06 12 34 56 78', contact: 'zoe@example.com', verifie: ['chiffres', 'dates', 'noms', 'projets cités'], texte };
+  assert.equal((await appeler('/api/discours/mariage-2/validation', { corps: validation })).statut, 200);
+  const lignes = await journal();
+  assert.doesNotMatch(JSON.stringify(lignes), /Zoé|Lagarde|Crébillon|\brue\b|sœur|\bmaire\b|06 ?12|34 ?56/i);
+  assert.ok(lignes.some((l) => l.action === 'Recherche faite' && l.detail === '0 citation(s)'));
+});
+
 test('un nom se cherche sans accent, et le journal le masque quand même', async () => {
   const chercher = async (nom) => (await appeler('/api/equipe/personnes/retrouver', { corps: { nom } })).json;
   await appeler('/api/discours/retraite-1/texte', { methode: 'PUT', corps: { texte: 'Pendant la panne, Gérald est resté. Géraldine aussi. Merci à Cœur-Lætitia.' } });
@@ -120,6 +132,7 @@ test('un nom se cherche sans accent, et le journal le masque quand même', async
   }
   assert.equal((await chercher('Laetitia')).citations.length, 1);
   assert.equal(masquer('Gérald, remplacé par Gérard', ['Gerald', 'Gérard']), 'G•••, remplacé par G•••');
+  for (const nom of ['Zoé', 'Chloé', 'Noël', 'Michaël', 'Cœur']) assert.equal(masquer(`Par ${nom}`, [nom]), `Par ${nom[0]}•••`);
 
   await appeler('/api/equipe/personnes/corriger', { corps: { nom: 'Gerald', nouveau: 'Gérard' } });
   assert.match((await appeler('/api/discours/retraite-1')).json.texte, /Gérard est resté\. Géraldine aussi/);
@@ -178,7 +191,7 @@ test('le journal et les brouillons oubliés s\'effacent avec le temps', async ()
   // La page dit les mêmes durées que le code.
   const { json } = await appeler('/api/equipe/durees');
   const page = (await appeler('/vos-donnees')).octets.toString('utf8');
-  assert.ok(page.includes(`<td>${json.moisJournal} mois</td>`) && page.includes(`au bout de ${json.moisBrouillon} mois`));
+  assert.ok(page.includes(`<td>${json.moisJournal} mois.`) && page.includes(`au bout de ${json.moisBrouillon} mois`));
 });
 
 test('la vérification distingue une fiche intacte, invalide ou absente', async () => {
