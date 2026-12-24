@@ -7,6 +7,15 @@ const commencer = async (plus) => (await appeler('/api/discours', { corps: { ...
 const dire = async (id, message) => (await appeler(`/api/discours/${id}/reponses`, { corps: { message } })).json;
 const regler = (id, texte) => appeler(`/api/equipe/reglages/${id}`, { methode: 'PUT', corps: { texte } });
 
+test('sans rien régler, un entretien ordinaire de quatre réponses montre au moins un rappel', async () => {
+  const { id } = await commencer();
+  const rappels = [];
+  for (const reponse of ['Elle court toujours', 'Elle rit fort', 'Elle dit tout en face', 'Merci à elle']) {
+    rappels.push((await dire(id, reponse)).rappel);
+  }
+  assert.ok(rappels.some((rappel) => /Je suis une IA/.test(rappel)));
+});
+
 test('le rappel revient au rythme choisi', async () => {
   await regler('rythme-rappel', 'toutes les 3 réponses');
   const { id } = await commencer();
