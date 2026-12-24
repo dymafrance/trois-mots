@@ -23,3 +23,7 @@ $('#reglages').addEventListener('change', async (e) => {
   }
 });
 afficher(await api('/api/equipe/reglages'));
+
+const aides = await api('/api/equipe/aides');
+const enMois = (mois) => new Date(`${mois}-15T12:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+$('#aides').textContent = aides.map(({ mois, nombre }) => `${enMois(mois)} : ${nombre}`).join(' · ') || 'Aucun pour le moment.';
