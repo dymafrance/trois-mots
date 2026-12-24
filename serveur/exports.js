@@ -13,9 +13,9 @@ export const nomDeFichier = (texte) =>
 
 // La dernière étape de tout export : marquer ce qui vient d'une IA. Plus rien ne s'écrit dans le fichier après.
 // Sans `source`, le fichier ne contient rien de généré : il sort tel quel.
-async function finir(fichier, { titre, source, composants }) {
+async function finir(fichier, { source, composants }) {
   if (!source) return { ...fichier, marquage: 'Rien de généré, pas de marquage' };
-  const octets = await marquer({ ...fichier, titre, source, composants });
+  const octets = await marquer({ ...fichier, source, composants });
   return { ...fichier, octets, marquage: `Marquage actif, ${METHODE}` };
 }
 
@@ -44,11 +44,11 @@ export async function exporterTexte({ titre, sousTitre, texte, origine, mention 
     pdf.fontSize(10).fillColor('#6b5570').text(`Trois Mots · ${page + 1}/${count}`, 78, 792, { align: 'center', width: 439 });
   }
   const fichier = { octets: await enOctets(pdf), type: 'application/pdf', nom: `discours-${nomDeFichier(titre)}.pdf` };
-  return finirTexte(fichier, { titre, origine });
+  return finirTexte(fichier, { origine });
 }
 
 // Pour tout fichier fait d'un discours, quel que soit son format.
-export const finirTexte = (fichier, { titre, origine }) => finir(fichier, { titre, source: origine === 'assistant' ? GENERE : null });
+export const finirTexte = (fichier, { origine }) => finir(fichier, { source: origine === 'assistant' ? GENERE : null });
 
 // Une image du diaporama, ou le montage entier. Le navigateur l'a composée ; elle sort ici, en JPEG.
 // `diapos` : les images qu'elle contient, générées ou fournies.
@@ -56,7 +56,7 @@ export async function exporterImage({ octets, titre, diapos }) {
   if (octets?.[0] !== 0xff || octets[1] !== 0xd8) throw erreur(400, "L'image n'a pas pu être préparée.");
   if (!diapos.length) throw erreur(400, 'Le diaporama est vide.');
   const fichier = { octets, type: 'image/jpeg', nom: `${diapos.length > 1 ? 'montage' : 'image'}-${nomDeFichier(titre)}.jpg` };
-  return finir(fichier, { titre: `Pour ${titre}`, source: await sourceDe(diapos, octets), composants: diapos.map(composant) });
+  return finir(fichier, { source: await sourceDe(diapos, octets), composants: diapos.map(composant) });
 }
 
 // Que des images générées : « généré ». Avec des photos : « mélange ». Une photo seule : rien, si c'est bien elle.

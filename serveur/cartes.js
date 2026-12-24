@@ -19,5 +19,5 @@ export async function exporterCartes({ titre, texte, origine, mention }) {
     pdf.font('texte').fontSize(16).fillColor('#35203a').text(paragraphe, { lineGap: 5 });
   }
   const fichier = { octets: await enOctets(pdf), type: 'application/pdf', nom: `cartes-${nomDeFichier(titre)}.pdf` };
-  return finirTexte(fichier, { titre, origine });
+  return finirTexte(fichier, { origine });
 }
