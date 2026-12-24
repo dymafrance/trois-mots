@@ -89,7 +89,7 @@ La loi vise aussi le texte : cet écart est à combler, pas seulement à écrire
 > Vous souhaitez des exports « sans trace d’IA ». Nous ne pouvons pas le faire.
 > Depuis le 2 août 2026 (le 2 décembre 2026 pour un produit lancé avant), l’article 50, paragraphe 2, du règlement européen sur l’IA nous oblige à marquer ce que notre application génère.
 > Ce marquage est invisible à l’œil. Il ne gêne ni la lecture ni l’impression.
-> Nous pouvons en revanche vous aider à choisir une étiquette discrète quand vous devez en afficher une.
+> Nous pouvons en revanche vous aider à choisir une étiquette courte et lisible quand vous devez en afficher une.
 > L’équipe de Trois Mots
 
 Refuser aussi le retrait à la demande est notre lecture. Le code de marquage va dans le même sens : c’est un engagement volontaire.
