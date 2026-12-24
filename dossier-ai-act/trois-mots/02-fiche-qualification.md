@@ -87,7 +87,7 @@ Certaines fonctions sont une maquette, ou absentes de cette version. Leur fiche 
 | 3c. Étiquette du client ? | Oui pour une scène réaliste, comme une salle de réception. Non pour un dessin | 2 août 2026 | Art. 50, § 4 ; LD50 pt 113 à 116 | texte ; exemples : lignes directrices |
 | 4. Haut risque ? | Non, voir la partie 4 | 2 décembre 2027 | Annexe III | notre lecture |
 
-**Photos fournies.** Avant d’entrer dans le diaporama, une photo part au modèle de contrôle du fournisseur, comme la description et l’image produite. Elle ne part jamais au générateur d’images. L’écran et les conditions le disent : voir aussi la pièce 10.
+**Photos fournies.** Avant d’entrer dans le diaporama, une photo part au contrôle du fournisseur du modèle, comme la description et l’image produite. Elle ne part jamais au générateur d’images. L’écran et les conditions le disent : voir aussi la pièce 10.
 **Preuve gardée** : pièce 7, marquage de l’image et du montage : test réussi le 23 décembre 2026. Pièce 4b : à remplir.
 **Reste à faire** : l’essai encadré des garde-fous, avec un juriste et des spécialistes : à remplir.
 
@@ -212,7 +212,7 @@ Ranger les candidatures à part, sans les juger, est une autre demande. Elle se 
 | Que dit le produit si une personne dit qu’elle va mal ? | Il ne pose pas la question suivante et oriente vers des humains : un proche, ou un numéro d’aide. Le texte exact est sous ce tableau | Art. 5, § 1, a) et b) | notre lecture |
 | Comment connaît-on l’âge ? | Il est déclaré. Avant 18 ans, une case demande l’accord d’un parent, ou de l’adulte responsable : elle ne le vérifie pas. L’estimer par le visage ou la voix obligerait à informer les personnes | Art. 50, § 3 ; LD50 pt 104 | texte ; lignes directrices |
 
-**Les photos** du diaporama partent au modèle de contrôle du fournisseur. Aucune voix imitée n’est prévue.
+**Les photos** du diaporama partent au contrôle du fournisseur du modèle. Aucune voix imitée n’est prévue.
 
 **Le message, mot pour mot** (`reglages/accompagnement.json`) :
 
@@ -256,4 +256,4 @@ Les obligations de l’annexe III commencent le 2 décembre 2027 (art. 113, c)).
 | Si Minuit Confettis vend le produit sous sa marque et le modifie, qui porte quoi ? | Un avocat (pièce 11c) | Avant de signer |
 | Nos garde-fous de l’article 5 suffisent-ils ? | Un juriste et des spécialistes | Avant de rouvrir la création d’images |
 | S’entraîner pour soi reste-t-il hors de l’annexe III ? | Les lignes finales de la Commission, puis un avocat | À leur parution, sans date |
-| Le détecteur de texte de notre fournisseur est-il ouvert à tous ? | Le fournisseur du modèle | Avant la mise en ligne |
+| Le détecteur de texte du fournisseur du modèle est-il ouvert à tous ? | Le fournisseur du modèle | Avant la mise en ligne |

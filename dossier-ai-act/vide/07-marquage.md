@@ -18,9 +18,9 @@
 
 **Colonne « Moyen », pour un texte affiché à l’écran.** Un texte affiché ou copié ne porte pas de fiche. Regardez donc ce que fait le fournisseur du modèle, puis écrivez :
 
-| Le fournisseur… | Écrivez |
+| Le fournisseur du modèle… | Écrivez |
 | --- | --- |
-| marque le texte | « Filigrane du fournisseur, réglage [nom], constaté le [date] » |
+| marque le texte | « Filigrane du fournisseur du modèle, réglage [nom], constaté le [date] » |
 | ne marque pas le texte | « Aucun marquage. Écart écrit en partie 5 », puis ce que vous ferez |
 | n’est pas encore vérifié | « Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 » |
 
