@@ -80,7 +80,7 @@ test("avant 18 ans, l'entretien ne commence pas sans l'accord d'un parent", asyn
   assert.equal((await appeler('/api/discours', { corps: demande })).statut, 201);
 });
 
-test('une personne mineure lit une mention faite pour elle, à chaque séance', async () => {
+test('une personne mineure lit une phrase faite pour elle, à chaque séance', async () => {
   const { id } = await commencer({ mineur: true, accordParent: true });
   assert.match((await appeler(`/api/discours/${id}`)).json.avertissement, /IA/);
   const { id: adulte } = await commencer();
