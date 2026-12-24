@@ -43,3 +43,10 @@ test('un texte trop lourd et un fichier de données abîmé donnent une phrase l
 test('chaque page mène à « Signaler un problème »', () => {
   assert.match(fs.readFileSync(new URL('../public/js/commun.js', import.meta.url), 'utf8'), /<a href="\/signaler">Signaler un problème<\/a>/);
 });
+
+test('la maquette du classement donne un fichier', async () => {
+  const { statut, entetes, octets } = await appeler('/api/equipe/classement.csv');
+  assert.equal(statut, 200);
+  assert.match(entetes.get('content-disposition'), /classement-candidats\.csv/);
+  assert.equal(octets.toString('utf8').trim().split('\r\n').length, 6);
+});

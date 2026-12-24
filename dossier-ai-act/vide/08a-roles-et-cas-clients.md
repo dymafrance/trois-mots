@@ -32,7 +32,9 @@ Qui revend, intègre ou détourne votre produit ?
 
 - Le client utilise le produit tel quel : il est déployeur.
 - Le client reprend le produit, le modifie **et** le met en service sous son nom ou sa marque : il devient fournisseur du nouveau système. Vous restez responsable du système d’origine (LD50 pt 11 — lignes directrices).
-- Le client vend le produit sous sa marque, sans le modifier : à trancher avec un avocat (pièce 11c).
+- Le client revend le produit sous **notre** nom : il est distributeur (art. 3, 7)). Nous restons fournisseur.
+- Le client vend le produit sous sa marque, sans le modifier : fournisseur, ou simple distributeur ? Aucun texte ne le dit. Un accord écrit, et chacun se comporte en fournisseur (notre conseil). À faire relire (pièce 11c).
+- Le client veut changer la consigne de l’assistant : aucun texte trouvé. Gardez la consigne chez vous, laissez régler le nom et le ton (notre conseil).
 - Le client change l’usage et fait entrer le produit dans le haut risque : il deviendra fournisseur de ce système, à partir du 2 décembre 2027 (art. 25, § 1, c)).
 
 ## 4. Le contrat

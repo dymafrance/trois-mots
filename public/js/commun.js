@@ -18,6 +18,7 @@ const MENU_EQUIPE = [
   ['/equipe/journal', 'Journal'],
   ['/equipe/personnes', 'Droits des personnes'],
   ['/equipe/comparaison', 'Deux prénoms'],
+  ['/equipe/classement', 'Classement (maquette)'],
 ];
 
 export const $ = (selecteur, dans = document) => dans.querySelector(selecteur);

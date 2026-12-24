@@ -28,6 +28,7 @@ Elles élargissaient la destination vers l’emploi et vers la note donnée à u
 | --- | --- | --- | --- | --- | --- |
 | Noter ou classer des candidats | Haut risque, au 2 décembre 2027 | Contrat, conditions, site | Fonction absente de cette version : aucun classement à exporter | Annexe III, 4 a) | texte |
 | Noter des élèves, montrer un bilan au jury | Haut risque, au 2 décembre 2027 | Contrat, conditions | Le bilan reste visible de la personne seule | Annexe III, 3 b) | texte |
+| Envoyer à une école ou à un employeur les résultats d’une personne | Haut risque, au 2 décembre 2027 : évaluer des élèves ou des salariés | Contrat, conditions | Aucun résultat envoyé à un tiers | Annexe III, 3 b) et 4 b) | texte, lecture prudente |
 | Déduire une émotion d’une voix ou d’un visage | Interdit au travail et à l’école depuis le 2 février 2025 ; haut risque ailleurs | Contrat, conditions | Aucune fonction ne le fait | Art. 5, § 1, f) ; annexe III, 1 c) | texte |
 | Converser avec des électeurs pour les convaincre, écrire un texte fait pour gagner des voix | Converser : haut risque, au 2 décembre 2027. Le texte : décision de l’équipe | Contrat, conditions | Consigne de l’assistant : à remplir | Annexe III, 8 b) | texte ; texte écrit : notre lecture |
 | Contenus interdits (article 5) | Interdits depuis le 2 décembre 2026 | Contrat, conditions | Garde-fous de la pièce 4b | Art. 5, § 1, b bis), b ter) et § 1 bis | texte |

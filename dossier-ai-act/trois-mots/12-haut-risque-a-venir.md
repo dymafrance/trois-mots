@@ -9,3 +9,4 @@ Elle contiendra une note de classement, une note de décision et le squelette du
 - Les usages exclus sont écrits en pièce 3 et dans le contrat type.
 - Le prototype « Trois Mots Recrutement » serait à haut risque. Il est prévu, absent de cette version : analyse préparée à l’avance. La réponse au cabinet reste « non pour l’instant », pilote compris.
 - Les échéances sont dans la pièce 14c : le 2 décembre 2027 pour l’annexe III, le 2 août 2028 pour l’annexe I (art. 113).
+- Les lignes finales de la Commission sur le haut risque sont annoncées pour la fin de 2026. Elles ne sont pas parues au 24 décembre 2026.

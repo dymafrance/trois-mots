@@ -30,9 +30,9 @@
 | Notre produit, en deux phrases | Une application qui aide à écrire et à dire un discours de fête. Elle génère du texte ; les images sont coupées pour les clients, et le son est prévu |
 | Notre rôle | Fournisseur du système. Le modèle vient d’un autre |
 | Les faits utiles | Minuit Confettis est une agence de Bruxelles. Elle veut son logo, ses couleurs, et changer la consigne de l’assistant |
-| Ce que nous avons lu | Art. 3, 3) ; art. 25, § 1, qui vise seulement le haut risque ; LD50 pt 11, premier et dernier exemples |
-| Notre réponse provisoire, et son degré de certitude | Minuit Confettis devient fournisseur du nouveau système si elle modifie le produit et le vend sous sa marque. Nous restons tenus d’informer et de marquer pour le nôtre. Lignes directrices, puis notre lecture |
-| Ce qui nous fait douter | Changer le logo suffit-il ? Les lignes directrices citent comme fournisseur l’entreprise qui fournit une application sous son propre nom. Changer la consigne est-il une modification ? Peut-on répartir les devoirs par contrat ? |
+| Ce que nous avons lu | Art. 3, 3) et 7) ; art. 25, § 1, qui vise seulement le haut risque ; LD50 pt 11, premier et dernier exemples ; LD50 pt 12 |
+| Notre réponse provisoire, et son degré de certitude | Le logo et les couleurs : oui, par un accord écrit. La consigne, la mention et le marquage restent chez nous : notre choix. Chacun se comporte en fournisseur, et l’accord dit qui fait quoi. Si elle modifiait aussi le produit, elle deviendrait fournisseur du nouveau système, et nous resterions tenus pour le nôtre. Modification : lignes directrices. Le reste : notre lecture |
+| Ce qui nous fait douter | Changer le logo suffit-il ? Deux lectures. Fournisseur : les lignes directrices citent l’entreprise qui fournit une application sous son propre nom. Ou simple distributeur : l’agence n’a rien développé. Changer la consigne est-il une modification ? Nous n’avons rien trouvé, et nous la gardons. L’accord écrit suffit-il à répartir les devoirs devant une autorité ? |
 | Pièces jointes | 1, 2, 8a, `contrat-type.md` |
 | Contact | Maëlle, `bonjour@example.com` |
 
