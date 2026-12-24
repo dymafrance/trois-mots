@@ -71,7 +71,7 @@ export function retrouver(nom) {
     }
   }
   const fiches = etat.invites.filter((i) => motEntier(cherche).test(i.nom)).map((i) => ({ nom: i.nom, email: i.email, morceaux: couper(i.nom) }));
-  journaliser({ fonction: 'Droits des personnes', action: 'Recherche', detail: `${cherche} : ${citations.length} citation(s)`, noms: [cherche] });
+  journaliser({ fonction: 'Droits des personnes', action: 'Recherche', detail: `${cherche} : ${citations.length + fiches.length} citation(s)`, noms: [cherche] });
   return { citations, fiches };
 }
 
