@@ -4,7 +4,7 @@ Ce dossier aide une équipe produit à répondre à une question simple : **qu�
 Il contient deux copies des mêmes pièces.
 
 - [`vide/`](vide/) : les pièces à remplir pour **votre** produit.
-- [`trois-mots/`](trois-mots/) : les mêmes pièces, remplies pour Trois Mots, une application fictive qui aide à écrire et à dire un discours de fête. Ce dossier rempli décrit l’application finie, branche `finale`. Les tests qu’il cite s’y trouvent.
+- [`trois-mots/`](trois-mots/) : les mêmes pièces, remplies pour Trois Mots, une application fictive qui aide à écrire et à dire un discours de fête. Ce dossier rempli décrit l’application finie, branche `finale`. Les tests qu’il cite s’y trouvent. Une différence voulue : le dossier dit que les SMS attendent, et l’application propose encore « L’assistant envoie un SMS », car la leçon sur les tests s’en sert.
 
 Le droit a été vérifié le **23 décembre 2026**. Après cette date, relisez les articles avant de vous en servir.
 

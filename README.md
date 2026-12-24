@@ -31,6 +31,12 @@ L'équipe l'a coupée pour ses clients : ses garde-fous n'ont pas encore toutes 
 
 Pour une démonstration dans l'équipe, écrivez `DIAPORAMA_OUVERT=1` dans le fichier `.env`, puis relancez. Pas besoin de clé. Pour la refermer, videz la ligne et relancez.
 
+## Le SMS aux invités, encore là
+
+Sur la page des invités, le choix « L'assistant envoie un SMS » marche toujours, en démonstration : aucun SMS ne part. Pourtant, Trois Mots a décidé d'attendre : le SMS dit bien qu'il vient d'une IA, mais son texte n'a pas encore la marque pour les machines (pièce 14a du dossier, partie 4).
+
+Nous l'avons laissé exprès : la leçon sur les tests s'en sert, et `tests/mention.test.js` l'envoie. Dans un vrai produit, ce choix serait coupé jusqu'à ce que la marque soit prête.
+
 ## Ce qu'il y a dedans
 
 | Dossier | Contenu |

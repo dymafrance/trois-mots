@@ -1,7 +1,7 @@
 # Pièce 14a — Liste de mise en ligne de Trois Mots
 
 > Version 2.0.0. Droit vérifié le 24 décembre 2026.
-> Un « non » bloque la fonction concernée, ou toute la version. Un « à remplir » compte comme un « non ».
+> Un « non » ou un « à remplir » bloque ce qu’il concerne. Une fonction qu’il ne concerne pas peut sortir.
 >
 > Ce dossier rempli décrit l’application finie, branche `finale`. Les tests qu’il cite s’y trouvent.
 
@@ -49,6 +49,12 @@
 
 **On sort les cartes. Les SMS attendent la marque du texte.**
 
-Le texte copié et les e-mails, déjà en ligne, ont le même manque. Il passe avant toute nouveauté. La création d’images reste coupée jusqu’à l’essai encadré.
+Le texte copié et les e-mails de l’assistant, déjà en ligne, ont le même manque. Tant qu’il est là, on ne peut pas dire qu’on est en règle.
+
+- **Théo commence par cette marque, avant la prochaine nouveauté** : au plus tard le 15 janvier 2027.
+- **En attendant** : on propose le PDF à la place de la copie.
+- **Si la date passe** : on coupe la copie et ces e-mails.
+
+La création d’images reste coupée jusqu’à l’essai encadré.
 
 Signé par : à remplir
