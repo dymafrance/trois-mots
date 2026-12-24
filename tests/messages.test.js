@@ -31,6 +31,46 @@ test('une relance prend le prénom et la personne fêtée', async () => {
   assert.doesNotMatch(json.objet + json.corps, /[{}]/);
 });
 
+test("sans accord, aucune relance ne part ; avec, chacune permet de dire stop", async () => {
+  const envoyer = () => appeler('/api/equipe/relances/relance-j2/envoyer', { corps: { discours: 'mariage-1' } });
+  const refus = await envoyer();
+  assert.equal(refus.statut, 403);
+  assert.match(refus.json.erreur, /Inès n'a pas accepté/);
+
+  assert.equal((await appeler('/api/accords', { corps: { courriel: 'pas une adresse' } })).statut, 400);
+  await appeler('/api/accords', { corps: { courriel: 'Ines@example.com' } });
+  const { statut, json: relance } = await envoyer();
+  assert.equal(statut, 201);
+  assert.match(relance.corps, /\n\nNe plus recevoir ces messages$/);
+
+  // Le stop vient d'une relance, pas d'un autre message, et la suivante ne part plus.
+  assert.equal((await appeler('/api/messages/inconnu/stop', { methode: 'POST' })).statut, 404);
+  assert.equal((await appeler(`/api/messages/${relance.id}/stop`, { methode: 'POST' })).statut, 200);
+  assert.equal((await envoyer()).statut, 403);
+});
+
+test("renoncer au contrat donne un accusé daté, à l'heure de Paris", async () => {
+  const demande = { nom: 'Odile Martin', commande: 'TM-1024', courriel: 'odile@example.com' };
+  const { statut, json: accuse } = await appeler('/api/retractations', { corps: demande });
+  assert.equal(statut, 201);
+  assert.equal(accuse.a, 'Odile Martin <odile@example.com>');
+  const attendu = new Date(accuse.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
+  assert.match(accuse.corps, new RegExp(`le \\d{1,2} \\S+ \\d{4} à ${attendu}, heure de Paris`));
+  assert.match(accuse.corps, /TM-1024/);
+  const [ligne] = (await appeler('/api/equipe/journal?fonction=Messages')).json;
+  assert.equal(ligne.detail, 'À O••• M••• <•••@•••>');
+  for (const cle of Object.keys(demande)) assert.equal((await appeler('/api/retractations', { corps: { ...demande, [cle]: ' ' } })).statut, 400);
+});
+
+test("les pages de vente disent que c'est une IA, et comment renoncer", async () => {
+  const page = async (adresse) => (await appeler(adresse)).octets.toString('utf8');
+  assert.match(await page('/'), /une IA écrit avec vous/);
+  const achat = await page('/acheter');
+  assert.ok(achat.indexOf('écrits par une IA') < achat.indexOf('<button'));
+  assert.doesNotMatch(achat, /id="accord"[^>]*checked/);
+  assert.match(await page('/conditions'), /href="\/renoncer"/);
+});
+
 test("l'expéditeur dit qui écrit : l'assistant IA, ou la personne qui a relu", async () => {
   const { json: seul } = await appeler('/api/invites/invite-1/deleguer', { methode: 'POST' });
   const { json: reponse } = await appeler('/api/invites/invite-2/repondre', { methode: 'POST' });

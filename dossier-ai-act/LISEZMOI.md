@@ -56,6 +56,7 @@ Les autres pièces répondent à un « oui » de la grille.
 | 10 | `10-carte-des-textes.csv` | Les autres lois, fonction par fonction | Recommandé |
 | 11 | `11a-plan-de-maitrise.csv` | Qui doit savoir quoi | Toujours |
 | 11 | `11b-en-cas-de-controle.md` | Une autorité écrit : que faire | Recommandé |
+| 11 | [`courrier-exemple.md`](courrier-exemple.md) | Une lettre inventée, pour s’entraîner à répondre avec la pièce 11b | Une fois, avec l’équipe |
 | 11 | `11c-saisine-avocat.md` | Quand consulter, et quoi envoyer | Un cas de la liste se présente |
 | 12 | `12-haut-risque-a-venir.md` | La place du haut risque en détail | Rien à remplir pour l’instant |
 | 13 | `13-fiches-corrigees.md` | S’entraîner sur d’autres produits | Pour apprendre |

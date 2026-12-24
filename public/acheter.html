@@ -10,7 +10,8 @@
 <body>
   <main id="contenu" class="colonne">
     <h1>Acheter un discours</h1>
-    <p class="avis"><strong>Écran de démonstration, rien n'est calculé.</strong> Aucun paiement n'est pris, rien n'est enregistré.</p>
+    <p><strong>Vos discours sont écrits par une IA</strong>, à partir de vos souvenirs. Vous relisez, vous changez tout.</p>
+    <p class="avis"><strong>Écran de démonstration, rien n'est calculé.</strong> Aucun paiement n'est pris, aucune commande n'est enregistrée.</p>
     <ol class="etapes" id="etapes"><li>Votre formule</li><li>Vos coordonnées</li><li>Votre commande</li></ol>
 
     <form id="etape-1" class="carte" novalidate>
@@ -18,7 +19,7 @@
       <fieldset>
         <legend class="lecteur-seul">Choisissez une formule</legend>
         <label class="formule"><input type="radio" name="formule" value="Un discours : 19 €" checked><span><strong>Un discours : 19 €</strong><br>Toutes les versions et le PDF. Paiement unique.</span></label>
-        <label class="formule"><input type="radio" name="formule" value="Professionnels : 49 € par mois"><span><strong>Professionnels : 49 € par mois</strong><br>Des discours pour tous vos clients. Sans engagement, résiliable en ligne.</span></label>
+        <label class="formule"><input type="radio" name="formule" value="Professionnels : 49 € par mois"><span><strong>Professionnels : 49 € par mois</strong><br>Des discours pour tous vos clients. Sans engagement, vous arrêtez en ligne quand vous voulez.</span></label>
       </fieldset>
       <button class="bouton">Continuer</button>
     </form>
@@ -27,19 +28,21 @@
       <h2 tabindex="-1">Vos coordonnées</h2>
       <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="name" required aria-describedby="erreur-nom"><p id="erreur-nom" class="message-erreur"></p></div>
       <div class="champ"><label for="courriel">Adresse e-mail</label><input id="courriel" type="email" autocomplete="email" required aria-describedby="aide-courriel erreur-courriel"><p id="aide-courriel" class="doux petit">Pour recevoir votre reçu, par exemple prenom@example.com.</p><p id="erreur-courriel" class="message-erreur"></p></div>
+      <div class="champ choix"><label><input type="checkbox" id="accord"><span>Je veux bien recevoir vos messages<br><span class="doux petit">Des nouvelles de votre brouillon, par e-mail. Sans cette case, aucune relance ne part.</span></span></label></div>
       <div class="actions"><button class="bouton">Continuer</button><button class="bouton calme" type="button" data-retour>Revenir</button></div>
     </form>
 
     <form id="etape-3" class="carte" novalidate hidden>
       <h2 tabindex="-1">Votre commande</h2>
       <p id="resume"></p>
-      <p>Ici viendrait la page de paiement de la banque. Vous auriez ensuite quatorze jours pour changer d'avis, tant que vous n'avez pas demandé l'écriture du discours.</p>
+      <p>Ici viendrait la page de paiement de la banque. Vous auriez ensuite quatorze jours pour changer d'avis, sans donner de raison, même après avoir exporté votre discours.</p>
       <div class="actions"><button class="bouton">Commander, sans payer</button><button class="bouton calme" type="button" data-retour>Revenir</button></div>
     </form>
 
     <section id="fin" class="carte" hidden>
       <h2 tabindex="-1">C'est fini, et rien n'a été payé</h2>
-      <p>Dans le vrai parcours, votre reçu partirait maintenant par e-mail.</p>
+      <p>Dans le vrai parcours, votre reçu partirait maintenant par e-mail, avec votre numéro de commande.</p>
+      <p>Vous changez d'avis ? <a href="/renoncer">Renoncer au contrat ici</a></p>
       <p><a class="bouton" href="/entretien">Commencer un discours</a></p>
     </section>
   </main>

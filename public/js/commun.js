@@ -73,7 +73,8 @@ export async function pendant(bouton, enCours, travail) {
 let etatDemande;
 const lireEtat = () => (etatDemande ??= api('/api/etat'));
 
-export const dateCourte = (date) => new Date(date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+// À l'heure de Paris, comme les fichiers exportés.
+export const dateCourte = (date) => new Date(date).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const dragees = (mots) => `<div class="dragees">${mots.map((m) => `<span class="dragee">${echapper(m)}</span>`).join('')}</div>`;
 export const FETES = { mariage: 'Mariage', anniversaire: 'Anniversaire', retraite: 'Départ à la retraite', voeux: 'Vœux' };
 
@@ -112,6 +113,8 @@ async function habillage() {
   document.body.insertAdjacentHTML('beforeend', `
     <footer class="pied"><div>
       <a href="/conditions">Conditions</a>
+      <a href="/vos-donnees">Vos données</a>
+      <a href="/renoncer">Renoncer au contrat ici</a>
       <a href="/ia-et-roles" id="pied-roles" ${etat.rolesPublies ? '' : 'hidden'}>IA et rôles</a>
       <a href="/verifier">Vérifier un contenu</a>
       <a href="/signaler">Signaler un problème</a>

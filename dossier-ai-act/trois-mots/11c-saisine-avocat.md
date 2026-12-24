@@ -1,25 +1,26 @@
 # Pièce 11c — Saisir un avocat : Trois Mots
 
-> Droit vérifié le 22 décembre 2026. Responsable : Maëlle.
+> Droit vérifié le 24 décembre 2026. Responsable : Maëlle.
 
 ## 1. Quand consulter
 
-| Cas | Nous sommes concernés ? |
-| --- | --- |
-| Un doute sur le haut risque | Oui : le cabinet de recrutement et l’école. Réponse « non pour l’instant » |
-| Un doute sur un interdit de l’article 5, ou l’essai de ses garde-fous | Oui : l’essai encadré du diaporama. Celui de la voix imitée, avant son ouverture |
-| Un produit de santé | Non |
-| Des données biométriques | À vérifier avant de construire la voix imitée, absente de cette version |
-| Une marque blanche | **Oui : Minuit Confettis. C’est l’objet de cette fiche** |
-| Un contrat avec un grand compte | Oui : le modèle ouvert et affiné |
-| Une lettre d’une autorité | Non |
-| Une société hors de l’Union qui doit désigner un mandataire | Non : Trois Mots est à Nantes |
+| Famille | Cas | Nous sommes concernés ? |
+| --- | --- | --- |
+| On hésite | Un doute sur le haut risque | Oui : le cabinet de recrutement et l’école. Réponse « non pour l’instant » |
+| On hésite | Un doute sur un interdit de l’article 5, ou l’essai de ses garde-fous | Oui : l’essai encadré du diaporama. Celui de la voix imitée, avant son ouverture |
+| On hésite | Un produit de santé | Non |
+| On hésite | Des données biométriques | À vérifier avant de construire la voix imitée, absente de cette version |
+| On signe | Une marque blanche | **Oui : Minuit Confettis. C’est l’objet de cette fiche** |
+| On signe | Un contrat avec un grand compte | Oui : le modèle ouvert et affiné |
+| On signe | Une société hors de l’Union qui doit désigner un mandataire | Non : Trois Mots est à Nantes |
+| On nous écrit | Une lettre d’une autorité | Non |
 
 ## 2. Avant de payer
 
 - Articles relus : art. 3, 3) ; art. 25 ; art. 50, § 1, 2 et 4.
 - Question posée au Service Desk : non envoyée.
-- Bac à sable : nous n’en avons trouvé aucun en France au 22 décembre 2026.
+- Question posée au ministère (`reglement-ia@dgccrf.finances.gouv.fr`, `reglement-ia.dge@finances.gouv.fr`) : non envoyée.
+- Bac à sable : nous n’en avons trouvé aucun en France au 22 décembre 2026. Il serait gratuit pour nous, et ne vaudrait pas validation.
 
 ## 3. La fiche de saisine
 

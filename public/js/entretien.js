@@ -14,7 +14,13 @@ async function depart() {
   // Les trois mots donnés sur la page d'accueil arrivent dans l'adresse.
   const mots = new URLSearchParams(location.search).getAll('mot');
   formulaire.querySelectorAll('[name=mot]').forEach((champ, i) => { champ.value = mots[i] ?? ''; });
-  formulaire.addEventListener('change', () => { $('#champ-client').hidden = formulaire.usage.value !== 'pro'; });
+  const accord = $('[name=accordParent]', formulaire);
+  formulaire.addEventListener('change', () => {
+    $('#champ-client').hidden = formulaire.usage.value !== 'pro';
+    // Moins de 18 ans : la case apparaît, et l'entretien ne commence pas sans elle.
+    accord.required = formulaire.age.value === 'mineur';
+    $('#accord-parent').hidden = !accord.required;
+  });
 
   formulaire.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -28,6 +34,7 @@ async function depart() {
           mots: donnees.getAll('mot'),
           client: donnees.get('usage') === 'pro' ? donnees.get('client') || 'Client professionnel' : null,
           mineur: donnees.get('age') === 'mineur',
+          accordParent: donnees.get('accordParent') === 'oui',
         },
       });
       location.href = `/entretien?id=${discours.id}`;
