@@ -39,7 +39,7 @@ Base : LD50 pt 38 (lignes directrices).
 
 | Canal | Rappel | Rythme | Pourquoi |
 | --- | --- | --- | --- |
-| Entretien | « Je suis une IA. Pour un moment difficile, mieux vaut parler à un proche. » | Toutes les cinq réponses (réglable : 3, 5 ou 10) | Échanges longs, deuil, stress (LD50 pt 40 — lignes directrices ; rythme : notre lecture) |
+| Entretien | « Je suis une IA. Pour un moment difficile, mieux vaut parler à un proche. » | Toutes les trois réponses (réglable : 3, 5 ou 10) | Échanges longs, deuil, stress (LD50 pt 40 — lignes directrices ; rythme : notre lecture) |
 | Widget | Badge toujours visible | En continu | Public inconnu |
 | Mineur déclaré | Mention avec des mots simples | À chaque séance | Enfants (LD50 pt 40 — lignes directrices ; rythme : notre lecture) |
 

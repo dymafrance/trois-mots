@@ -17,8 +17,7 @@
         <div class="carte">
           <div class="champ"><label for="choix">Discours</label><select id="choix"></select></div>
           <div class="champ"><label for="fin">J'ai lu jusqu'à</label><select id="fin"></select></div>
-          <p>Volume</p>
-          <div class="niveau" aria-hidden="true"><i id="niveau"></i></div>
+          <div class="volume">Volume <div class="niveau" aria-hidden="true"><i id="niveau"></i></div></div>
         </div>
         <button class="bouton" id="micro">Commencer</button>
         <dl class="mesures" id="mesures" hidden>
@@ -26,7 +25,7 @@
           <div><dt>Débit</dt><dd id="m-debit"></dd></div>
           <div><dt>Pauses</dt><dd id="m-pauses"></dd></div>
           <div><dt>La plus longue</dt><dd id="m-longue"></dd></div>
-          <div style="grid-column: 1 / -1"><dt>Volume moyen</dt><dd id="m-volume"></dd></div>
+          <div><dt>Volume</dt><dd id="m-volume"></dd></div>
         </dl>
         <p id="erreur" class="message-erreur" role="alert"></p>
       </aside>
