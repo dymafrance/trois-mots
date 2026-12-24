@@ -38,6 +38,7 @@ Copiez ce bloc pour chaque ligne de la pièce 1.
 
 Rien n’est entendu, vu ni déduit ? Écrivez « sans objet » aux quatre premières lignes seulement.
 Les autres lignes concernent aussi un produit qui converse par écrit (LD50 pt 40).
+Personne n’échange avec lui ? « Sans objet » aussi aux rappels et à la réponse.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
