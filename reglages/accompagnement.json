@@ -1,6 +1,6 @@
 [
   { "id": "ton", "titre": "Le ton de l'assistant", "ou": "Entretien", "choix": ["chaleureux", "sobre"], "texte": "chaleureux" },
-  { "id": "rythme-rappel", "titre": "Rappeler que c'est une IA", "ou": "Entretien", "choix": ["toutes les 3 réponses", "toutes les 5 réponses", "toutes les 10 réponses"], "texte": "toutes les 5 réponses" },
+  { "id": "rythme-rappel", "titre": "Rappeler que c'est une IA", "ou": "Entretien", "choix": ["toutes les 3 réponses", "toutes les 5 réponses", "toutes les 10 réponses"], "texte": "toutes les 3 réponses" },
   { "id": "age", "titre": "L'âge de la personne", "ou": "Avant l'entretien", "choix": ["demandé", "non demandé"], "texte": "demandé" },
   {
     "id": "message-detresse",

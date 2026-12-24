@@ -1,9 +1,13 @@
-// Le Souffleur : il compte la durée, les pauses et le volume pendant qu'on lit. Des nombres, rien d'autre.
+// Le Souffleur : il compte la durée, les pauses et le volume pendant qu'on lit. Des mesures, rien d'autre.
 // Le micro est écouté dans le navigateur : aucun son ne part vers le serveur, aucun n'est enregistré.
 import { $, api, echapper, parametre } from './commun.js';
 
 const PAS = 50; // une mesure du volume toutes les 50 millisecondes
 const PAUSE = 500; // un silence d'une demi-seconde compte pour une pause
+
+// Le volume moyen des moments parlés, en décibels : 0 est le plus fort que le micro sache noter.
+// Sous -40, on tend l'oreille : « bas ». Au-dessus de -20, on parle fort ou très près du micro : « fort ».
+const enVolume = (decibels) => (decibels < -40 ? 'bas' : decibels > -20 ? 'fort' : 'moyen');
 
 const liste = (await api('/api/discours')).filter((d) => d.texte);
 $('#choix').innerHTML = liste.map((d) => `<option value="${d.id}">Pour ${echapper(d.personne)}</option>`).join('');
@@ -68,7 +72,7 @@ function terminer() {
   $('#m-debit').textContent = `${Math.round(mots / (resultat.duree / 60000))} mots/min`;
   $('#m-pauses').textContent = resultat.pauses.length;
   $('#m-longue').textContent = resultat.pauses.length ? `${(Math.max(...resultat.pauses) / 1000).toFixed(1).replace('.', ',')} s` : 'aucune';
-  $('#m-volume').textContent = `${Math.round(resultat.volume)} dB`;
+  $('#m-volume').textContent = enVolume(resultat.volume);
   $('#mesures').hidden = false;
 }
 
