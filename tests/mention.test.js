@@ -8,12 +8,12 @@ const IA = /\bIA\b/;
 // Une page sans ses commentaires : une mention mise en commentaire ne s'affiche pas.
 const page = (chemin) => fs.readFileSync(new URL(`../public/${chemin}`, import.meta.url), 'utf8').replace(/<!--[^]*?-->/g, '');
 
-test("l'entretien commence par la mention", async () => {
+test("l'entretien commence par la phrase qui dit « IA »", async () => {
   const demande = { fete: 'anniversaire', personne: 'Odile', auteur: 'Marc', mots: ['vive', 'drôle', 'franche'] };
   const { json: discours } = await appeler('/api/discours', { corps: demande });
   assert.match(discours.conversation[0].content, IA);
 
-  const { json: { id } } = await appeler('/api/discours', { corps: { ...demande, mineur: true } });
+  const { json: { id } } = await appeler('/api/discours', { corps: { ...demande, mineur: true, accordParent: true } });
   assert.match((await appeler(`/api/discours/${id}`)).json.avertissement, IA);
 });
 
@@ -22,7 +22,7 @@ test('le widget, la messagerie et la voix du Domaine se présentent comme une IA
   for (const texte of [nom, message, vocal]) assert.match(texte, IA);
 });
 
-test("tout message envoyé sans relecture s'ouvre sur la mention", async () => {
+test("tout message envoyé sans relecture s'ouvre sur la phrase qui dit « IA »", async () => {
   const envois = ['invite-3/deleguer', 'invite-2/repondre', 'invite-1/sms'];
   for (const envoi of envois) {
     const { json: message } = await appeler(`/api/invites/${envoi}`, { methode: 'POST' });
@@ -30,9 +30,9 @@ test("tout message envoyé sans relecture s'ouvre sur la mention", async () => {
   }
 });
 
-test('la mention est écrite à côté de la saisie, et au-dessus du champ des images', () => {
+test('« IA » est écrit à côté de la saisie, et au-dessus du champ des images', () => {
   assert.match(page('js/conversation.js'), /<span class="badge-ia"[^>]*>IA</);
-  assert.match(page('js/conversation.js'), /<p class="mention">\$\{/);
+  assert.match(page('js/conversation.js'), /<p class="mention"[^>]*>\$\{/);
   assert.match(page('js/conversation.js'), /Vous parlez à une IA/);
   assert.match(page('js/entretien.js'), /mention: discours\.avertissement/);
   assert.match(page('diaporama.html'), /<p class="mention">Cette image sera créée par une IA\./);
@@ -41,7 +41,7 @@ test('la mention est écrite à côté de la saisie, et au-dessus du champ des i
   for (const regle of regles) assert.doesNotMatch(regle, /display: *none|visibility: *hidden|opacity: *0/);
 });
 
-test('le widget porte la mention sur son bouton, son titre et son en-tête', () => {
+test('le widget porte « IA » sur son bouton, son titre et son en-tête', () => {
   assert.equal(page('widget/trois-mots.js').match(/\(IA\)`/g).length, 3);
   assert.match(page('js/widget.js'), /\{ nom, sousTitre/);
 });
@@ -57,7 +57,7 @@ test("le texte copié et l'image exportée gardent leur mention", () => {
   assert.match(page('js/diaporama.js'), /if \(diapo\.etiquette\) etiqueter\(ctx/);
 });
 
-test('personne ne peut couper la mention, ni le client, ni l\'équipe', async () => {
+test('personne ne peut couper la phrase qui dit « IA », ni le client, ni l\'équipe', async () => {
   const client = await appeler('/api/client', { methode: 'PUT', corps: { prenom: 'Louise', ton: 'sobre', mention: false } });
   assert.equal(client.statut, 403);
   const equipe = await appeler('/api/equipe/reglages/consigne', { methode: 'PUT', corps: { texte: 'Tu écris des discours.' } });
