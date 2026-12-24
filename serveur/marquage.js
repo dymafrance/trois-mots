@@ -12,8 +12,8 @@ export const COMPOSE = `${BASE}compositeSynthetic`; // un mélange, avec au moin
 export const METHODE = 'IPTC puis C2PA';
 
 // `composants` : les fichiers d'origine. Les déclarer garde la fiche qu'ils portaient déjà.
-export async function marquer({ octets, type, titre, source, composants = [] }) {
-  return signer({ octets: await ecrireIptc(octets, type, source), type, titre, source, composants });
+export async function marquer({ octets, type, source, composants = [] }) {
+  return signer({ octets: await ecrireIptc(octets, type, source), type, source, composants });
 }
 
 async function ecrireIptc(octets, type, source) {
@@ -30,7 +30,7 @@ const blocXmp = (source) => `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc
 <Iptc4xmpExt:DigitalSourceType>${source}</Iptc4xmpExt:DigitalSourceType>
 </rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
 
-async function signer({ octets, type, titre, source, composants }) {
+async function signer({ octets, type, source, composants }) {
   const fiche = await Builder.withJsonAsync({
     claim_generator_info: [{ name: 'Trois Mots', version: '1.0.0' }],
     title: 'Contenu exporté de Trois Mots',
