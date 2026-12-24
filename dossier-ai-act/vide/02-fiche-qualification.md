@@ -41,7 +41,7 @@ Les autres lignes concernent aussi un produit qui converse par écrit (LD50 pt 4
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Le produit entend-il ou voit-il la personne ? | | Art. 3, 34) | |
+| Le produit entend-il ou voit-il la personne, ou capte-t-il autre chose de son corps ? | | Art. 3, 34) | |
 | Que mesure-t-il ? (débit, volume, geste…) | | Considérant 18 | |
 | Qu’en déduit-il ? (une émotion, une intention, un âge…) | | Art. 3, 39) et 40) | |
 | Pour qui ? (la personne seule, son employeur, son école…) | | Art. 5, § 1, f) | |
