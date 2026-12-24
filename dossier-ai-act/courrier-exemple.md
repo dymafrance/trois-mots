@@ -15,7 +15,7 @@ Votre société propose au public une application qui utilise l’intelligence a
 1. **Le produit.** Que fait votre application ? Où l’IA intervient-elle, et quel est votre rôle ?
 2. **L’annonce.** Où et comment une personne apprend-elle qu’elle parle à une IA ?
 3. **Le marquage.** Quels tests montrent que les fichiers générés portent une marque lisible par une machine ?
-4. **L’activité.** Envoyez-nous le journal du 18 au 20 décembre 2026. Vos clients peuvent-ils créer des images ?
+4. **L’activité.** Envoyez-nous le journal du 18 au 20 décembre 2026. Sur cette période, vos clients pouvaient-ils créer des images ?
 
 Si une information vous manque, dites-le, et indiquez la date à laquelle vous pourrez la donner.
 
