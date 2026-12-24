@@ -40,7 +40,7 @@ Ces délais sont **votre choix**. Choisissez ce que vous tiendrez vraiment.
 | Un client est touché | | | Contrat | |
 | Des données personnelles ont fui | L’autorité des données (la CNIL en France) | Selon le RGPD, art. 33 | RGPD, art. 33 (à relire) | |
 | Incident grave d’un système à haut risque | L’autorité de surveillance du marché | 15 jours au plus dans le cas général. En pratique, à partir du 2 décembre 2027 (annexe III) ou du 2 août 2028 (annexe I) | Art. 73, § 1 et 2 ; art. 113 | texte ; dates en pratique : notre lecture |
-| Le problème vient du modèle | Le fournisseur du modèle | | Conditions du fournisseur | |
+| Le problème vient du modèle | Le fournisseur du modèle | | Conditions du fournisseur du modèle | |
 
 Pour un produit ordinaire, nous n’avons trouvé dans l’AI Act aucun signalement d’office à une autorité.
 
