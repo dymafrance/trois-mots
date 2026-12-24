@@ -203,7 +203,7 @@ Ranger les candidatures à part, sans les juger, est une autre demande. Elle se 
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Le produit entend-il ou voit-il la personne ? | Il entend la voix, dans le Souffleur A : le son reste dans le navigateur. Il reçoit des photos, dans le diaporama : elles partent au modèle de contrôle du fournisseur. La voix imitée, prévue, l’entendrait aussi | Art. 3, 34) | texte |
+| Le produit entend-il ou voit-il la personne, ou capte-t-il autre chose de son corps ? | Il entend la voix, dans le Souffleur A : le son reste dans le navigateur. Il reçoit des photos, dans le diaporama : elles partent au modèle de contrôle du fournisseur. La voix imitée, prévue, l’entendrait aussi | Art. 3, 34) | texte |
 | Que mesure-t-il ? | Le débit, les pauses, le volume | Considérant 18 | texte ; lignes directrices |
 | Qu’en déduit-il ? | Rien sur l’état de la personne. Rien sur son âge ou son origine | Art. 3, 39) et 40) | texte |
 | Pour qui ? | La personne qui répète, seule. Rien ne part chez un employeur ou une école | Art. 5, § 1, f) | texte |
