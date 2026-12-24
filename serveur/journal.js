@@ -23,10 +23,13 @@ for (let code = 0xc0; code <= 0x17f; code += 1) {
 // Cherche un nom entier, sans tenir compte des majuscules ni des accents : « Gerald » trouve « Gérald », mais pas « Géraldine ».
 export function motEntier(nom) {
   const lettres = nom.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').normalize('NFD').replace(/\p{M}/gu, '');
+  const lettre = (l) => `[${VARIANTES[l] ?? l}]\\p{M}*`;
+  // « oe » s'écrit aussi « œ », mais Zoé, Chloé et Noël ont bien deux lettres, dont une accentuée.
+  const deux = { oe: `(?:œ|${lettre('o')}${lettre('e')})`, ae: `(?:æ|${lettre('a')}${lettre('e')})` };
   const motif = lettres
     .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     .replace(/['’]/g, "['’]")
-    .replace(/oe|ae|[a-z]/g, (l) => ({ oe: '(?:œ|oe)', ae: '(?:æ|ae)' }[l] ?? `[${VARIANTES[l] ?? l}]\\p{M}*`));
+    .replace(/oe|ae|[a-z]/g, (l) => deux[l] ?? lettre(l));
   return new RegExp(`(?<!\\p{L})${motif}(?![\\p{L}\\p{M}])`, 'giu');
 }
 
@@ -40,6 +43,9 @@ export function masquer(texte, noms, connus = []) {
   const cherches = [...donnes, ...connus].filter(Boolean).map((nom) => motEntier(nom).source);
   return sansCoordonnees(texte).replace(new RegExp(cherches.join('|'), 'giu'), initiales);
 }
+
+// Un nom tapé par l'équipe : il n'en reste que la première lettre de chaque mot. Un chiffre ne laisse rien.
+export const enInitiales = (saisie) => saisie.trim().split(/\s+/).map((mot) => (/^\p{L}/u.test(mot) ? `${mot[0]}•••` : '•••')).join(' ');
 
 export function journaliser({ fonction, action, detail = '', noms = [] }) {
   modifier((etat) => {
