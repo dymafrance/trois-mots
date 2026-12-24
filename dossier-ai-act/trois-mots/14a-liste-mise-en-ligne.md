@@ -2,6 +2,8 @@
 
 > Version 2.0.0. Droit vérifié le 24 décembre 2026.
 > Un « non » bloque la fonction concernée, ou toute la version. Un « à remplir » compte comme un « non ».
+>
+> Ce dossier rempli décrit l’application finie, branche `finale`. Les tests qu’il cite s’y trouvent.
 
 ## 1. La version
 
@@ -32,7 +34,7 @@
 | 12 | La fiche modèle correspond au modèle en ligne | 9a | à remplir | Pièce 9a : à remplir |
 | 13 | Les autres textes sont vus | 10 | Oui, à relire à la source | Pièce 10 |
 | 14 | L’équipe a suivi son plan de maîtrise | 11a | à remplir | Dates : à remplir |
-| 15 | Les tests automatiques sont verts | 14b | Oui | `npm test` : tous réussis le 24 décembre 2026, sous Linux. Sous Windows : à refaire. À relancer après chaque changement du code |
+| 15 | Les tests automatiques sont verts | 14b | Oui | `npm test` : 88 tests réussis sur 88 (branche `finale`), le 24 décembre 2026, sous Linux. Sous Windows : à refaire. À relancer après chaque changement du code |
 | 16 | La veille du mois est faite | 14c | à remplir | à remplir |
 | 17 | Aucun « oui » ni doute sur le haut risque | 2, partie 4 | Oui : usages exclus. Prototype Recrutement absent de cette version | Pièces 2 et 3 |
 
