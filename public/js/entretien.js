@@ -17,13 +17,17 @@ async function depart() {
   const accord = $('[name=accordParent]', formulaire);
   formulaire.addEventListener('change', () => {
     $('#champ-client').hidden = formulaire.usage.value !== 'pro';
-    // Moins de 18 ans : la case apparaît, et l'entretien ne commence pas sans elle.
-    accord.required = formulaire.age.value === 'mineur';
-    $('#accord-parent').hidden = !accord.required;
+    // Moins de 18 ans : la case apparaît, et l'entretien ne commence pas sans elle. Le serveur la contrôle aussi.
+    $('#accord-parent').hidden = formulaire.age.value !== 'mineur';
+    $('#sans-accord').textContent = '';
   });
 
   formulaire.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (formulaire.age.value === 'mineur' && !accord.checked) {
+      $('#sans-accord').textContent = "Avant 18 ans, il faut l'accord d'un parent, ou de l'adulte responsable.";
+      return;
+    }
     const donnees = new FormData(formulaire);
     pendant($('#commencer'), 'Un instant…', async () => {
       const discours = await api('/api/discours', {
