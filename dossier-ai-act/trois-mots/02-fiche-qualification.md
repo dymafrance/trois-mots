@@ -217,7 +217,8 @@ Ranger les candidatures à part, sans les juger, est une autre demande. Elle se 
 > « Le discours peut attendre. Je suis une IA, et ce moment demande une personne. Parlez à un proche, ou appelez le 3114 : gratuit, jour et nuit, partout en France. En Belgique francophone, appelez le 0800 32 123. Pour un enfant en danger, appelez le 119. En cas de danger immédiat, le 112. Votre discours est enregistré. Vous le retrouverez quand vous voudrez. »
 
 - **Où** : dans l’entretien. Le widget et la messagerie du Domaine affichent un message plus court, avec les mêmes numéros (`reglages/messages.json`).
-- **Moins de 18 ans** : le même message, avec des mots simples et le 119 en premier.
+- **Moins de 18 ans** : le même message, avec des mots simples. Le 119 y est donné pour les enfants et les adolescents en danger ou qui risquent de l’être, puis le 3114.
+- **Message à relire** par une personne dont c’est le métier, l’ordre des numéros compris.
 - **Dans le doute** : un refus du modèle déclenche aussi cette orientation. En cas de panne, le message d’erreur donne quand même trois numéros.
 - **En mode démonstration** : la détection est une liste de mots. Elle ne dit rien de ce que le vrai modèle repère. Essai avec le vrai modèle : à remplir.
 - **En Belgique** : le 0800 32 123 est le numéro de la Belgique francophone (page du Centre de Prévention du Suicide, relue le 23 décembre 2026).
