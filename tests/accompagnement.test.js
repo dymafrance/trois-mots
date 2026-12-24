@@ -67,7 +67,7 @@ test('un refus du modèle vaut « oui », et une panne donne quand même les num
 test('une personne mineure est tutoyée', async () => {
   const { id, conversation } = await commencer({ mineur: true });
   assert.match(conversation[0].content, /Raconte-moi/);
-  assert.match((await dire(id, 'Je vais mal.')).content, /tu peux appeler le 119/);
+  assert.match((await dire(id, 'Je vais mal.')).content, /tu peux appeler le 119, pour les enfants et les adolescents en danger ou qui risquent de l'être, ou le 3114/);
 });
 
 test('une personne mineure lit une mention faite pour elle, à chaque séance', async () => {
