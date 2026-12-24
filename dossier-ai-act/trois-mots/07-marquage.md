@@ -11,7 +11,7 @@
 | Questions de l’entretien (F1) | Du texte à l’écran | Oui | Oui | Le modèle, si le réglage existe | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 | texte ; texte court : notre lecture |
 | Premier jet (F2) | Le texte copié | Oui | Oui | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 | texte |
 | Premier jet (F2) | Le PDF exporté | Oui | Oui | Trois Mots | IPTC, puis C2PA : des métadonnées, une seule couche. Écart écrit en partie 5 | Art. 50, § 2 | texte |
-| Premier jet (F2) | Les cartes en PDF | Oui | Oui | Trois Mots | IPTC, puis C2PA | Art. 50, § 2 | texte |
+| Premier jet (F2) | Les cartes en PDF | Oui | Oui | Trois Mots | IPTC, puis C2PA : des métadonnées, une seule couche. Écart écrit en partie 5 | Art. 50, § 2 | texte |
 | Lecture (F3, maquette) et voix imitée (absente de cette version) | Rien aujourd’hui : aucun son n’est produit. Analyse préparée à l’avance | Oui, le jour venu | Oui | Le modèle, puis Trois Mots | À prévoir avec la fonction | Art. 50, § 2 | texte |
 | Images du diaporama (F4), coupées pour les clients | Une image, ou le montage, par le bouton d’export | Oui | Oui | Le modèle, puis Trois Mots | IPTC, puis C2PA. Marque d’origine du modèle : à remplir | Art. 50, § 2 | texte |
 | Photo fournie, lumière corrigée (F4) | Une photo | Non | Non : modification mineure | — | — | LD50 pt 92 | lignes directrices |
