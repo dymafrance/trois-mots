@@ -34,5 +34,5 @@
 | Version | Mention | Marquage | Réglages | Date | Lien |
 | --- | --- | --- | --- | --- | --- |
 | Version d’avant la revue | **rouge** : le SMS | **rouge** : les cartes | réussi | 24 décembre 2026, sous Linux | à remplir |
-| 2.0.0 | réussi | réussi | réussi : allumés et appelés | 24 décembre 2026, sous Linux. Sous Windows : à refaire | à remplir |
+| 2.0.0 | réussi | réussi | réussi : allumés et appelés | 24 décembre 2026, sous Linux et sous Windows | à remplir |
 | Essai : mention retirée exprès | rouge, comme attendu | — | — | 23 décembre 2026, sous Linux | à remplir |
