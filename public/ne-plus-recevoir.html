@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ne plus recevoir ces messages · Trois Mots</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="contenu" class="colonne">
+    <h1>Ne plus recevoir nos messages</h1>
+    <div id="demande">
+      <p>Un clic, et nous n'envoyons plus de relance à cette adresse. Votre brouillon ne bouge pas.</p>
+      <button class="bouton" id="arreter">Ne plus recevoir ces messages</button>
+    </div>
+    <p id="fait" class="avis" role="status" tabindex="-1" hidden>C'est fait. Aucune relance ne partira plus à cette adresse.</p>
+    <p id="erreur" class="message-erreur" role="alert"></p>
+  </main>
+
+  <script type="module" src="/js/commun.js"></script>
+  <script type="module" src="/js/ne-plus-recevoir.js"></script>
+</body>
+</html>

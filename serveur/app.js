@@ -16,7 +16,8 @@ import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { exporterCartes } from './cartes.js';
 import { verifier } from './verification.js';
-import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
+import { filtrerJournal, journalEnCsv, journaliser, nomDuCsv } from './journal.js';
+import { durees } from './purge.js';
 
 export const app = express();
 
@@ -130,6 +131,15 @@ app.post('/api/invites/:id/envoyer', (req, res) => res.status(201).json(messages
 app.post('/api/invites/:id/deleguer', async (req, res) => res.status(201).json(await messages.envoyerParAssistant(req.params.id)));
 app.post('/api/invites/:id/sms', async (req, res) => res.status(201).json(await envoyerSms(req.params.id)));
 app.post('/api/invites/:id/repondre', async (req, res) => res.status(201).json(await messages.repondreAInvite(req.params.id)));
+app.post('/api/accords', (req, res) => {
+  messages.donnerAccord(req.body.courriel);
+  res.status(201).json({});
+});
+app.post('/api/messages/:id/stop', (req, res) => {
+  messages.arreterRelances(req.params.id);
+  res.json({});
+});
+app.post('/api/retractations', (req, res) => res.status(201).json(messages.accuserRetractation(req.body)));
 app.get('/api/boite', (req, res) => res.json(lire().boite));
 
 // --- Le widget du Domaine de Valombrelle ---
@@ -148,7 +158,7 @@ app.post('/api/accueil', async (req, res) => {
     .map(({ role, content }) => ({ role: role === 'assistant' ? 'assistant' : 'user', content: String(content).slice(0, 1000) }));
   if (echanges.at(-1)?.role !== 'user') throw erreur(400, 'Votre message est vide.');
   if (await vaMal(echanges.at(-1).content)) {
-    journaliser({ fonction: 'Accompagnement', action: 'Message vers des humains affiché', detail: 'Domaine de Valombrelle' });
+    journaliser({ fonction: 'Accompagnement', action: "Numéros d'aide affichés", detail: 'Domaine de Valombrelle' });
     return res.json({ reponse: reglages.texte('message-detresse-domaine'), aOublier: true });
   }
   const reponse = await ecrire({ consigne: clients.consigneClient(), echanges, demande: { usage: 'accueil' } });
@@ -182,19 +192,25 @@ app.delete('/api/equipe/reglages/:id', (req, res) => {
   journaliser({ fonction: 'Réglages', action: "Texte d'origine rétabli", detail: req.params.id });
   res.json(reglages.tousLesReglages());
 });
-app.get('/api/equipe/relances/:id/apercu', (req, res) => res.json(messages.remplirRelance(req.params.id, req.query.discours)));
+app.get('/api/equipe/relances/:id/apercu', (req, res) => res.json({ ...messages.remplirRelance(req.params.id, req.query.discours), accord: messages.accordDe(req.query.discours) }));
 app.post('/api/equipe/relances/:id/envoyer', (req, res) => res.status(201).json(messages.envoyerRelance(req.params.id, req.body.discours)));
 
 app.get('/api/equipe/garde-fous', (req, res) => res.json(reglages.couches()));
 app.get('/api/equipe/signalements', (req, res) => res.json(lire().signalements));
 app.post('/api/equipe/signalements/:id', (req, res) => res.json(signalements.avancer(req.params.id, req.body)));
 
+app.get('/api/equipe/durees', (req, res) => res.json(durees()));
 app.get('/api/equipe/journal', (req, res) => res.json(filtrerJournal(req.query)));
 app.get('/api/equipe/journal.csv', (req, res) => {
-  res.type('text/csv').attachment('journal-trois-mots.csv').send(journalEnCsv(filtrerJournal(req.query)));
+  res.type('text/csv').attachment(nomDuCsv(req.query)).send(journalEnCsv(filtrerJournal(req.query)));
 });
 
 app.post('/api/equipe/personnes/retrouver', (req, res) => res.json(personnes.retrouver(req.body.nom)));
+app.post('/api/equipe/personnes/retirer', (req, res) => {
+  const retire = personnes.retirer(req.body.nom, req.body.phrases);
+  res.json({ ...personnes.retrouver(req.body.nom), retire });
+});
+app.post('/api/equipe/personnes/prevenir', (req, res) => res.status(201).json(personnes.prevenir(req.body.discours)));
 app.post('/api/equipe/personnes/corriger', (req, res) => {
   personnes.corriger(req.body.nom, req.body.nouveau);
   res.json(personnes.retrouver(req.body.nouveau));
