@@ -10,7 +10,7 @@
 | Canevas (F0) | Un texte à trous rempli | Non : règles fixes | Non | — | — | Art. 3, 1) ; art. 50, § 2 | notre lecture |
 | Questions de l’entretien (F1) | Du texte à l’écran | Oui | Oui | Le modèle, si le réglage existe | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 | texte ; texte court : notre lecture |
 | Premier jet (F2) | Le texte copié | Oui | Oui | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 | texte |
-| Premier jet (F2) | Le PDF exporté | Oui | Oui | Trois Mots | IPTC, puis C2PA | Art. 50, § 2 | texte |
+| Premier jet (F2) | Le PDF exporté | Oui | Oui | Trois Mots | IPTC, puis C2PA : des métadonnées, une seule couche. Écart écrit en partie 5 | Art. 50, § 2 | texte |
 | Premier jet (F2) | Les cartes en PDF | Oui | Oui | Trois Mots | IPTC, puis C2PA | Art. 50, § 2 | texte |
 | Lecture (F3, maquette) et voix imitée (absente de cette version) | Rien aujourd’hui : aucun son n’est produit. Analyse préparée à l’avance | Oui, le jour venu | Oui | Le modèle, puis Trois Mots | À prévoir avec la fonction | Art. 50, § 2 | texte |
 | Images du diaporama (F4), coupées pour les clients | Une image, ou le montage, par le bouton d’export | Oui | Oui | Le modèle, puis Trois Mots | IPTC, puis C2PA. Marque d’origine du modèle : à remplir | Art. 50, § 2 | texte |
@@ -60,6 +60,7 @@ Le plus souvent, il en faut plusieurs. Trois Mots garde les métadonnées reçue
 | Sortie | Ce qui manque | Ce qu’on fait en attendant | Quand on revient dessus | Certitude |
 | --- | --- | --- | --- | --- |
 | Texte copié | Le détecteur du fournisseur est-il ouvert aux personnes qui reçoivent le texte ? à remplir | Si non : l’export PDF signé est proposé d’abord, la page « Vérifier un contenu » explique la limite, et la demande est faite au fournisseur (pièce 9a) | Chaque mois. Les signataires du code de marquage visent une détection commune pour le 2 février 2027 | Devoir de détection : texte ; détection commune : engagement volontaire ; solution d’attente : notre lecture |
+| PDF exporté | Un filigrane dans le texte : nos deux marques sont des métadonnées, et une copie du texte les perd | La fiche signée, et la page « Vérifier un contenu » | Quand le réglage du fournisseur du modèle sera allumé et vérifié | Une seule couche ne suffit pas ici : notre lecture (LD50 pt 72 et 86). Deux couches : code volontaire |
 | Fichier signé par Trois Mots | La signature est une signature de démonstration. Les outils de lecture l’affichent « non reconnue » | La page « Vérifier un contenu » lit le manifeste elle-même | Au prochain changement d’outil | notre lecture |
 
 **Ce qui sort sans notre fiche.** Notre fiche ne tient que dans un fichier exporté par nos boutons.
