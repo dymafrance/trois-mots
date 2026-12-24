@@ -1,6 +1,6 @@
 # Pièce 14b — Tests automatiques de Trois Mots
 
-> Droit vérifié le 22 décembre 2026. Responsable : Théo.
+> Droit vérifié le 24 décembre 2026. Responsable : Théo.
 > Les noms de fichiers et les résultats s’écrivent d’après le dépôt et les vrais essais.
 
 ## 1. Les tests
@@ -25,11 +25,12 @@
 | Commande pour lancer les tests | `npm test` |
 | Où ils tournent tout seuls | `.github/workflows/tests.yml`, à chaque envoi du code et à chaque demande de fusion |
 | Qui reçoit l’alerte | Théo |
-| Qui peut débloquer une sortie, et comment on le note | Personne ne passe outre un test rouge. On corrige, puis on relance. Le fichier lance les tests, il ne bloque rien seul : le dépôt GitHub doit exiger ce contrôle. Réglage du dépôt : à remplir |
+| Qui peut débloquer une sortie, et comment on le note | Personne ne passe outre un test rouge. On corrige, puis on relance. Le fichier lance les tests, il ne bloque rien seul : le dépôt GitHub doit exiger ce contrôle. Il faut pour cela un dépôt public, ou une offre payante (aide de GitHub, non datée, lue le 24 décembre 2026). Réglage du dépôt : à remplir |
 
 ## 4. Les résultats
 
 | Version | Mention | Marquage | Réglages | Date | Lien |
 | --- | --- | --- | --- | --- | --- |
-| 2.0.0 | réussi | réussi | réussi : allumés et appelés | 23 décembre 2026, sous Linux et sous Windows | à remplir |
+| Version d’avant la revue | **rouge** : le SMS | **rouge** : les cartes | réussi | 24 décembre 2026, sous Linux | à remplir |
+| 2.0.0 | réussi | réussi | réussi : allumés et appelés | 24 décembre 2026, sous Linux. Sous Windows : à refaire | à remplir |
 | Essai : mention retirée exprès | rouge, comme attendu | — | — | 23 décembre 2026, sous Linux | à remplir |

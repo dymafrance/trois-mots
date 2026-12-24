@@ -36,9 +36,9 @@
 | Autres textes |  |  |  |
 | Ce qui le ferait basculer |  |  |  |
 
-### 3. Un assistant de code pour des équipes
+### 3. Un outil de compte rendu de réunion
 
-**Le cas.** Un éditeur vend un assistant qui propose du code et l’explique. Seuls des développeurs professionnels y ont accès.
+**Le cas.** Un éditeur vend un outil qui écoute les réunions. Il écrit mot à mot ce que chacun a dit, puis il en fait un résumé.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
@@ -70,9 +70,9 @@
 
 Une seule ligne change. La réponse change avec elle.
 
-### 1. Le chatbot client détecte l’agacement dans la voix
+### 1. Le centre d’appels repère l’agacement dans la voix
 
-**Le cas.** Le chatbot d’un magasin répond au téléphone. On ajoute une fonction : repérer l’agacement du client dans sa voix.
+**Le cas.** Un outil aide les employés d’un centre d’appels. On ajoute une fonction : repérer l’agacement dans la voix.
 
 | Point | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
@@ -118,9 +118,9 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre |  |  |  |
 | Décision |  |  |  |
 
-### 5. Le bilan de l’entraînement va au jury
+### 5. L’assistant de code compare les développeurs
 
-**Le cas.** Une école propose un entraînement aux soutenances. On décide d’envoyer le bilan au jury.
+**Le cas.** Un assistant propose du code à une équipe. On ajoute un tableau de bord : il compare les développeurs, et leur responsable le reçoit.
 
 | Point | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre |  |  |  |
 | Décision |  |  |  |
 
-## 3. Quatre fiches déjà vues
+## 3. Six fiches déjà vues
 
 ### 1. Le chatbot client
 
@@ -212,7 +212,44 @@ Vu avec les publics fragiles (chapitre 7).
 | Autres textes |  |  |  |
 | Ce qui le ferait basculer |  |  |  |
 
+### 5. L’assistant de code
+
+Vu avec le tri des outils et le marquage (chapitres 4 et 5).
+
+**Le cas.** Un éditeur vend un assistant qui propose du code et l’explique. Seuls des développeurs professionnels y ont accès.
+
+| Question | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Notre rôle, si nous le vendons |  |  |  |
+| Interdit ? |  |  |  |
+| Dire que c’est une IA ? |  |  |  |
+| Marquer ? |  |  |  |
+| Étiquette du client ? |  |  |  |
+| Haut risque ? |  |  |  |
+| Autres textes |  |  |  |
+| Ce qui le ferait basculer |  |  |  |
+
+### 6. Le bilan envoyé au jury
+
+Vu avec la demande de l’école (chapitre 2). Une ligne change : le tableau est celui des variantes.
+
+**Le cas.** Une école propose un entraînement aux soutenances. On décide d’envoyer le bilan au jury.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
 ## 4. Ce qui fait basculer
+
+Trois questions pour lire vite un produit, ou un changement. C’est notre méthode : elle dit quelles questions de la grille rouvrir, elle ne la remplace pas.
+
+1. **Qu’est-ce qui sort ?** Un texte, une image, une note sur quelqu’un.
+2. **Qui le voit ?** La personne seule, son responsable, des clients.
+3. **À quoi ça sert ?** Aider quelqu’un, ou décider à son sujet.
 
 | Le changement | Ce qui en découle | Depuis | Article | Certitude |
 | --- | --- | --- | --- | --- |

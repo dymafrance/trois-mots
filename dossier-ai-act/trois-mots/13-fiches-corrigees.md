@@ -1,8 +1,7 @@
 # Pièce 13 — Fiches corrigées
 
-> Dix corrigés, quatre fiches écrites et une table. Droit vérifié le 22 décembre 2026.
+> Dix corrigés, six fiches déjà vues et une table. Droit vérifié le 24 décembre 2026.
 > Ces produits sont fictifs. Ils ne sont pas Trois Mots : ils montrent que la méthode marche ailleurs.
-> Le résultat du vérificateur officiel de la Commission est à remplir après un vrai passage.
 
 ## 1. Quatre produits
 
@@ -15,13 +14,11 @@
 | Notre rôle, si nous le vendons | Fournisseur. L’entreprise cliente est déployeur | Art. 3, 3) et 4) | texte |
 | Interdit ? | Non. Attention : déduire l’émotion d’un salarié de sa voix ou de son visage serait interdit | Art. 5, § 1, f) | texte |
 | Dire que c’est une IA ? | Oui en général. L’évidence est possible si l’outil est réservé à du personnel formé, qui sait qu’il utilise une IA | Art. 50, § 1 ; LD50 pt 45 | lignes directrices |
-| Marquer ? | Oui pour une synthèse. Exception si trois conditions sont réunies : sortie strictement technique, nombre limité de professionnels désignés, aucun partage dehors. Une synthèse non technique se marque même en interne | Art. 50, § 2 ; LD50 pt 87 | lignes directrices ; synthèse non technique : notre lecture |
+| Marquer ? | Retrouver un document et le montrer tel quel : non. Le résumer : oui, par exemple la politique de congés, même en interne. Exception si trois conditions sont réunies : sortie strictement technique, nombre limité de professionnels désignés, aucun partage dehors avec un accès qui le garantit. Un outil ouvert au public n’y a pas droit | Art. 50, § 2 ; LD50 pt 65 et 87 | lignes directrices ; politique de congés : notre lecture |
 | Étiquette du client ? | Non, tant que rien n’est publié | Art. 50, § 4 | notre lecture |
 | Haut risque ? | Non, s’il répond à des questions. Oui s’il évalue des salariés ou répartit le travail selon leur comportement | Annexe III, 4 b) | texte |
 | Autres textes | RGPD, droit du travail | Pièce 10 | texte (non relu) |
 | Ce qui le ferait basculer | Envoyer les synthèses à des clients. Noter des salariés | Table finale | notre lecture |
-
-**Vérificateur officiel** : résultat à remplir.
 
 ### 2. Un outil de rédaction marketing
 
@@ -38,24 +35,20 @@
 | Autres textes | Pratiques commerciales déloyales, droit d’auteur | Pièce 10 | texte (non relu) |
 | Ce qui le ferait basculer | Une image qui passe du dessin au réaliste. Un texte qui n’est plus relu | Table finale | notre lecture |
 
-**Vérificateur officiel** : résultat à remplir.
+### 3. Un outil de compte rendu de réunion
 
-### 3. Un assistant de code pour des équipes
-
-**Le cas.** Un éditeur vend un assistant qui propose du code et l’explique. Seuls des développeurs professionnels y ont accès.
+**Le cas.** Un éditeur vend un outil qui écoute les réunions. Il écrit mot à mot ce que chacun a dit, puis il en fait un résumé.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Notre rôle, si nous le vendons | Fournisseur. L’équipe qui l’achète est déployeur | Art. 3, 3) et 4) | texte |
-| Interdit ? | Non | Art. 5 | texte |
-| Dire que c’est une IA ? | Non : c’est évident pour des développeurs professionnels. À écrire dans la fiche | Art. 50, § 1 ; LD50 pt 42 et 45 | lignes directrices |
-| Marquer ? | Non pour le code et ses commentaires. Oui pour les explications rédigées à côté | LD50 pt 68 | lignes directrices ; explications : notre lecture |
-| Étiquette du client ? | Non | Art. 50, § 4 | notre lecture |
-| Haut risque ? | Non, s’il n’évalue pas les développeurs | Annexe III, 4 b) | texte |
-| Autres textes | Droit d’auteur, secret des affaires | Pièce 10 | texte (non relu) |
-| Ce qui le ferait basculer | L’ouvrir à des débutants : l’évidence disparaît. Mesurer la performance de chaque personne | LD50 pt 45 ; annexe III, 4 b) | lignes directrices ; texte |
-
-**Vérificateur officiel** : résultat à remplir.
+| Notre rôle, si nous le vendons | Fournisseur. L’entreprise cliente est déployeur | Art. 3, 3) et 4) | texte |
+| Interdit ? | Non. Déduire l’émotion d’un salarié de sa voix pendant la réunion le serait, sauf raison médicale ou de sécurité | Art. 5, § 1, f) | texte |
+| Dire que c’est une IA ? | Non, s’il écoute et écrit sans répondre à personne. Oui s’il répond à des questions | Art. 50, § 1 ; LD50 pt 30 | lignes directrices ; application à cet outil : notre lecture |
+| Marquer ? | La transcription : non. Le résumé : oui | Art. 50, § 2 ; LD50, exemples du pt 92 | lignes directrices |
+| Étiquette du client ? | Non, tant que rien n’est publié | Art. 50, § 4 | notre lecture |
+| Haut risque ? | Non, s’il ne note pas les participants | Annexe III, 4 b) | texte |
+| Autres textes | RGPD : prévenir les personnes enregistrées | RGPD, art. 13 | texte ; l’appliquer à une réunion : notre lecture |
+| Ce qui le ferait basculer | Mesurer qui parle et combien, pour évaluer un salarié. Lire l’humeur dans les voix | Annexe III, 4 b) ; art. 5, § 1, f) | texte |
 
 ### 4. Un correcteur d’orthographe et de grammaire
 
@@ -72,22 +65,20 @@
 | Autres textes | RGPD : le texte corrigé peut contenir des données personnelles | Pièce 10 | texte (non relu) |
 | Ce qui le ferait basculer | Réécrire le style ou résumer : il faut alors marquer | LD50 pt 90 et 92 | lignes directrices |
 
-**Vérificateur officiel** : résultat à remplir.
-
 ## 2. Six variantes qui basculent
 
 Une seule ligne change. La réponse change avec elle.
 
-### 1. Le chatbot client détecte l’agacement dans la voix
+### 1. Le centre d’appels repère l’agacement dans la voix
 
-**Le cas.** Le chatbot d’un magasin répond au téléphone. On ajoute une fonction : repérer l’agacement du client dans sa voix.
+**Le cas.** Un outil aide les employés d’un centre d’appels. On ajoute une fonction : repérer l’agacement dans la voix.
 
 | Point | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
 | Ce qui change | Une émotion est déduite de la voix | Art. 3, 39) | texte |
-| Aujourd’hui | Le déployeur informe les personnes. La mention « IA » et le marquage restent dus | Art. 50, § 1, 2 et 3 | texte |
-| Plus tard | Haut risque, au 2 décembre 2027 | Annexe III, 1 c) ; art. 113, c) | texte |
-| À ne pas confondre | Sur des salariés, ce serait interdit dès aujourd’hui, sauf raison médicale ou de sécurité | Art. 5, § 1, f) | texte |
+| Aujourd’hui | Côté client : pas interdit, mais on le prévient. Côté employé : interdit, sauf raison médicale ou de sécurité | Art. 50, § 3 ; art. 5, § 1, f) ; LD interdits pt 254 | texte ; centre d’appels : lignes directrices |
+| Plus tard | Côté client : haut risque, au 2 décembre 2027 | Annexe III, 1 c) ; art. 113, c) | texte |
+| À ne pas confondre | Le même micro entend les deux personnes. Avant de brancher l’outil, demander de quel côté il écoute | LD interdits pt 254 | notre lecture |
 | Décision | Ne pas ouvrir cet usage. Analyser les mots écrits, sans la voix, ne pose pas la même question | Art. 3, 34) et 39) | texte ; décision : notre lecture |
 
 ### 2. L’employeur reçoit le score de l’entretien d’entraînement
@@ -126,17 +117,17 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre | Un dessin que personne ne prend pour vrai ne s’étiquette pas | LD50 pt 113 | lignes directrices |
 | Décision | Oui, avec une étiquette proposée d’office et un essai encadré des garde-fous | Pièces 4b et 8b | notre lecture |
 
-### 5. Le bilan de l’entraînement va au jury
+### 5. L’assistant de code compare les développeurs
 
-**Le cas.** Une école propose un entraînement aux soutenances. On décide d’envoyer le bilan au jury.
+**Le cas.** Un assistant propose du code à une équipe. On ajoute un tableau de bord : il compare les développeurs, et leur responsable le reçoit.
 
 | Point | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Ce qui change | Le bilan sert à évaluer un étudiant | Annexe III, 3 b) | texte |
-| Aujourd’hui | Interdit s’il s’appuie sur une émotion déduite de la voix ou du visage | Art. 5, § 1, f) | texte |
-| Plus tard | Haut risque, au 2 décembre 2027 | Annexe III, 3 b) ; art. 113, c) | texte |
-| À ne pas confondre | Un bilan que l’étudiant est seul à voir n’y entre pas. Lecture fragile : le texte vise aussi l’évaluation qui sert à orienter l’apprentissage. Zone grise dès que le bilan guide la progression | Projet haut risque, annexe III, p. 54, 55 et 69 | notre lecture, par analogie avec un projet |
-| Décision | Ne pas ouvrir cet usage. Le bilan reste chez l’étudiant | — | notre lecture |
+| Ce qui change | L’outil sert à évaluer des salariés | Annexe III, 4 b) | texte |
+| Aujourd’hui | D’autres lois s’appliquent déjà, au travail et sur les données | Pièce 10 | texte (non relu) |
+| Plus tard | Haut risque, au 2 décembre 2027 | Annexe III, 4 b) ; art. 113, c) | texte |
+| À ne pas confondre | Aider à écrire du code, sans comparer personne, n’y entre pas | Annexe III, 4 b) | notre lecture |
+| Décision | Ne pas ouvrir cet usage. L’outil aide chacun, il ne note personne | — | notre lecture |
 
 ### 6. L’humain ne relit plus les messages de l’agent
 
@@ -150,7 +141,7 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre | Une relecture de façade ne compte pas. Le marquage du texte était déjà dû | LD50 pt 30, 59 et 63 | lignes directrices ; relecture sans effet sur le marquage : notre lecture (LD50 pt 59) |
 | Décision | Oui, si l’application ajoute la mention elle-même | Pièce 6 | notre lecture |
 
-## 3. Quatre fiches déjà vues
+## 3. Six fiches déjà vues
 
 ### 1. Le chatbot client
 
@@ -197,10 +188,10 @@ Vue avec la voix imitée (chapitre 6).
 | Notre rôle, si nous le vendons | Fournisseur. Le professionnel qui diffuse est déployeur. Un particulier ne l’est pas | Art. 3, 3) et 4) ; art. 2, § 10 | texte |
 | Interdit ? | Mêmes garde-fous que l’image contre les contenus interdits (article 5) | Art. 5, § 1, b bis), b ter) et § 1 bis | texte ; niveau : projet |
 | Dire que c’est une IA ? | Non pour une simple lecture. Oui si la voix répond à quelqu’un | Art. 50, § 1 ; LD50 pt 30 | lignes directrices ; application à la lecture : notre lecture |
-| Marquer ? | Oui | Art. 50, § 2 ; LD50 pt 60 et 92 | le son est visé : texte ; paroles réalistes avec la voix d’une personne précise : lignes directrices |
+| Marquer ? | Oui. Exception : une voix personnalisée qui aide une personne handicapée à communiquer, sans changer le sens | Art. 50, § 2 ; LD50 pt 60 et 92 | le son est visé : texte ; paroles réalistes avec la voix d’une personne précise, et exception : lignes directrices |
 | Étiquette du client ? | Oui si on peut la prendre pour vraie, même avec l’accord de la personne | Art. 50, § 4 ; LD50 pt 113 | texte ; lignes directrices ; accord sans effet : notre lecture |
 | Haut risque ? | Non | Annexe III | notre lecture |
-| Autres textes | Code pénal, art. 226-8 ; RGPD | Pièce 10 | texte (non relu) |
+| Autres textes | D’autres lois protègent la voix et l’image. RGPD | LD50 pt 129 ; pièce 10 | lignes directrices ; RGPD : texte (non relu) |
 | Ce qui le ferait basculer | Se passer de l’accord. Se servir de la voix pour identifier une personne à distance | Annexe III, 1 a) | texte ; accord : notre lecture |
 
 ### 4. Le compagnon virtuel
@@ -214,13 +205,50 @@ Vu avec les publics fragiles (chapitre 7).
 | Notre rôle, si nous le vendons | Fournisseur. L’utilisateur privé n’est pas déployeur | Art. 3, 3) et 4) | texte |
 | Interdit ? | Oui s’il manipule ou exploite une fragilité, avec un préjudice important, causé ou vraisemblable. Se faire passer pour un proche est une technique trompeuse | Art. 5, § 1, a) et b) ; LD interdits pt 73 | texte ; proche : lignes directrices |
 | Dire que c’est une IA ? | Oui, avec des rappels, et des mots adaptés aux enfants | Art. 50, § 1 et 5 ; LD50 pt 40 | texte ; rappels : lignes directrices |
-| Marquer ? | Oui : ses messages et sa voix sont générés | Art. 50, § 2 | texte |
+| Marquer ? | Oui : ses messages et sa voix sont générés | Art. 50, § 2 ; LD50 pt 92 | texte ; voix qui n’est celle de personne : notre lecture |
 | Étiquette du client ? | Non, en usage privé | Art. 2, § 10 | texte |
 | Haut risque ? | Non, sauf s’il déduit des émotions de la voix ou du visage | Annexe III, 1 c) | texte |
 | Autres textes | RGPD, âge, consommation | Pièce 10 | texte (non relu) |
 | Ce qui le ferait basculer | Déduire l’humeur de la voix. Pousser à l’achat dans un moment de détresse | Art. 5, § 1, b) ; annexe III, 1 c) | texte |
 
+### 5. L’assistant de code
+
+Vu avec le tri des outils et le marquage (chapitres 4 et 5).
+
+**Le cas.** Un éditeur vend un assistant qui propose du code et l’explique. Seuls des développeurs professionnels y ont accès.
+
+| Question | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Notre rôle, si nous le vendons | Fournisseur. L’équipe qui l’achète est déployeur | Art. 3, 3) et 4) | texte |
+| Interdit ? | Non | Art. 5 | texte |
+| Dire que c’est une IA ? | Non : c’est évident pour des développeurs professionnels. À écrire dans la fiche | Art. 50, § 1 ; LD50 pt 42 et 45 | lignes directrices |
+| Marquer ? | Non pour le code et ses commentaires. Oui pour les explications rédigées à côté | LD50 pt 68 | lignes directrices ; explications : notre lecture |
+| Étiquette du client ? | Non | Art. 50, § 4 | notre lecture |
+| Haut risque ? | Non, s’il n’évalue pas les développeurs | Annexe III, 4 b) | texte |
+| Autres textes | Droit d’auteur, secret des affaires | Pièce 10 | texte (non relu) |
+| Ce qui le ferait basculer | L’ouvrir à des débutants : l’évidence disparaît. Mesurer la performance de chaque personne | LD50 pt 45 ; annexe III, 4 b) | lignes directrices ; texte |
+
+### 6. Le bilan envoyé au jury
+
+Vu avec la demande de l’école (chapitre 2). Une ligne change : le tableau est celui des variantes.
+
+**Le cas.** Une école propose un entraînement aux soutenances. On décide d’envoyer le bilan au jury.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change | Le bilan sert à évaluer un étudiant | Annexe III, 3 b) | texte |
+| Aujourd’hui | Interdit s’il s’appuie sur une émotion déduite de la voix ou du visage | Art. 5, § 1, f) | texte |
+| Plus tard | Haut risque, au 2 décembre 2027 | Annexe III, 3 b) ; art. 113, c) | texte |
+| À ne pas confondre | Un bilan que l’étudiant est seul à voir n’y entre pas. Lecture fragile : le texte vise aussi l’évaluation qui sert à orienter l’apprentissage. Zone grise dès que le bilan guide la progression | Projet haut risque, annexe III, p. 54, 55 et 69 | notre lecture, par analogie avec un projet |
+| Décision | Ne pas ouvrir cet usage. Le bilan reste chez l’étudiant | — | notre lecture |
+
 ## 4. Ce qui fait basculer
+
+Trois questions pour lire vite un produit, ou un changement. C’est notre méthode : elle dit quelles questions de la grille rouvrir, elle ne la remplace pas.
+
+1. **Qu’est-ce qui sort ?** Un texte, une image, une note sur quelqu’un.
+2. **Qui le voit ?** La personne seule, son responsable, des clients.
+3. **À quoi ça sert ?** Aider quelqu’un, ou décider à son sujet.
 
 | Le changement | Ce qui en découle | Depuis | Article | Certitude |
 | --- | --- | --- | --- | --- |

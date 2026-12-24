@@ -9,7 +9,7 @@
 | Salle de réception réaliste, créée par l’application | Oui | On peut croire qu’elle existe | Art. 3, 60) ; LD50 pt 113 | texte ; lieu inventé mais plausible : lignes directrices |
 | Dessin des mariés | Non | Personne ne le prend pour vrai | LD50 pt 113 | notre lecture |
 | Photo fournie, lumière corrigée | Non | Retouche mineure | LD50 pt 116 | lignes directrices |
-| Voix imitée, diffusée par un professionnel (absente de cette version, analyse préparée à l’avance) | Oui, même avec l’accord de la personne | On peut croire à un enregistrement | Art. 50, § 4 ; LD50 pt 113 | texte ; lignes directrices ; accord sans effet : notre lecture |
+| Voix imitée, diffusée par un professionnel (absente, et pas prévue) | Oui, même avec l’accord de la personne | On peut croire à un enregistrement | Art. 50, § 4 ; LD50 pt 113 | texte ; lignes directrices ; accord sans effet : notre lecture |
 | Vœux du maire, publiés sur le site de la commune | Oui, sauf relecture de fond et responsable affiché | Texte d’intérêt public | Art. 50, § 4, al. 2 ; LD50 pt 131 | texte ; vœux : notre lecture |
 | Vœux dits de vive voix par le maire | Non | Un discours oral n’est pas un texte publié | Art. 50, § 4, al. 2 | notre lecture |
 | Tout contenu diffusé par un témoin, à titre privé | Non au titre de l’AI Act. Nous proposons l’annonce quand même | Il n’est pas déployeur | Art. 3, 4) | texte |
@@ -17,7 +17,7 @@
 | Notre sortie | Étiquette ? | Texte de l’étiquette | Où elle s’affiche |
 | --- | --- | --- | --- |
 | Image réaliste | Aucune image ne sort : fonction coupée pour les clients. À la réouverture, proposée d’office au client professionnel | « Image générée par IA » | Dans l’image, en bas |
-| Voix imitée (absente de cette version) | Prévue d’office pour tous | « La voix que vous allez entendre est générée par IA, avec l’accord de [prénom]. » | Annonce parlée, au début |
+| Voix imitée (absente, et pas prévue) | D’office pour tous, si elle existait | « La voix que vous allez entendre est générée par IA, avec l’accord de [prénom]. » | Annonce parlée, au début |
 | Texte sans validation | Ajoutée à l’export pour un client professionnel. Due seulement pour un texte publié sur un sujet d’intérêt public. Ailleurs, c’est un choix de l’équipe | « Texte généré par IA » | Près du titre |
 
 **Un trou à fermer** : un professionnel qui choisit « Pour moi » au départ n’a aucune mention sur son texte. À corriger dans l’application, ou à dire sur l’écran de choix.
