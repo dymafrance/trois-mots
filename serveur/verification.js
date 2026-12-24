@@ -13,7 +13,7 @@ const CONFIANCE = new Context({
   tsaTrust: { verifyTrustList: true, trustAnchors: liste('C2PA-TSA-TRUST-LIST.pem') },
 });
 
-const TYPES = { JPEG: 'image/jpeg', PNG: 'image/png', WebP: 'image/webp', PDF: 'application/pdf' };
+const TYPES = { JPEG: 'image/jpeg', PNG: 'image/png', WebP: 'image/webp', PDF: 'application/pdf', MP3: 'audio/mpeg' };
 
 // Trois issues : « intacte », « invalide », « absente ».
 export async function verifier(octets) {
