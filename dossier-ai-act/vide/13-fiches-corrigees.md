@@ -70,43 +70,7 @@
 
 Une seule ligne change. La réponse change avec elle.
 
-### 1. Le centre d’appels repère l’agacement dans la voix
-
-**Le cas.** Un outil aide les employés d’un centre d’appels. On ajoute une fonction : repérer l’agacement dans la voix.
-
-| Point | Réponse | Article | Certitude |
-| --- | --- | --- | --- |
-| Ce qui change |  |  |  |
-| Aujourd’hui |  |  |  |
-| Plus tard |  |  |  |
-| À ne pas confondre |  |  |  |
-| Décision |  |  |  |
-
-### 2. L’employeur reçoit le score de l’entretien d’entraînement
-
-**Le cas.** Une application aide un candidat à préparer un entretien. On ajoute un envoi : l’employeur reçoit son score.
-
-| Point | Réponse | Article | Certitude |
-| --- | --- | --- | --- |
-| Ce qui change |  |  |  |
-| Aujourd’hui |  |  |  |
-| Plus tard |  |  |  |
-| À ne pas confondre |  |  |  |
-| Décision |  |  |  |
-
-### 3. Les synthèses techniques internes partent aux clients
-
-**Le cas.** L’assistant interne rédige des synthèses techniques pour une équipe fermée. On décide de les envoyer aux clients.
-
-| Point | Réponse | Article | Certitude |
-| --- | --- | --- | --- |
-| Ce qui change |  |  |  |
-| Aujourd’hui |  |  |  |
-| Plus tard |  |  |  |
-| À ne pas confondre |  |  |  |
-| Décision |  |  |  |
-
-### 4. Le générateur d’illustrations passe du dessin au photoréaliste
+### 1. Un outil de dessin passe au style photo
 
 **Le cas.** Un outil crée des dessins pour des affiches. On ajoute un style « photo ».
 
@@ -118,7 +82,43 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre |  |  |  |
 | Décision |  |  |  |
 
-### 5. L’assistant de code compare les développeurs
+### 2. La note envoyée à l’employeur
+
+**Le cas.** Une application entraîne un candidat à un entretien d’embauche et lui donne une note, qu’il est seul à voir. On ajoute un envoi : l’employeur reçoit la note.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
+### 3. Les réponses envoyées toutes seules
+
+**Le cas.** Un client écrit, une IA prépare la réponse. Une personne la relisait avec soin et l’envoyait elle-même. Maintenant, les réponses partent toutes seules.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
+### 4. La procédure envoyée au client
+
+**Le cas.** Un assistant interne écrit une procédure de maintenance pour cinq techniciens désignés. On décide de l’envoyer aussi au client, technicien lui aussi.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
+### 5. Un tableau de bord des développeurs
 
 **Le cas.** Un assistant propose du code à une équipe. On ajoute un tableau de bord : il compare les développeurs, et leur responsable le reçoit.
 
@@ -130,9 +130,9 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre |  |  |  |
 | Décision |  |  |  |
 
-### 6. L’humain ne relit plus les messages de l’agent
+### 6. L’alerte du centre d’appels
 
-**Le cas.** Un agent prépare des réponses aux e-mails. Une personne les relisait et les envoyait. On passe à l’envoi automatique.
+**Le cas.** Un outil écoute les appels d’un centre d’appels et les met par écrit. On ajoute une alerte, quand on entend à sa voix que le client s’énerve.
 
 | Point | Réponse | Article | Certitude |
 | --- | --- | --- | --- |

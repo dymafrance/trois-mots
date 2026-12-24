@@ -54,16 +54,16 @@
 | Répondre à une autorité | Répond pour le système | Répond pour son usage | Art. 74 et 99, § 5 | texte ; partage : notre lecture |
 | Prévenir l’autre d’un changement | Prévient d’un changement de modèle ou de fonction | Prévient d’un nouvel usage ou d’un nouveau public | — | notre lecture |
 
-## Article 4 — Marque et modifications
+## Article 4 — Nom, logo et modifications
 
 4.1. Le Client choisit le nom et le ton de l’assistant. Ce nom ne contredit pas la mention : l’assistant ne se fait pas passer pour une personne. Le mot « IA » reste visible ou audible.
 
-4.2. Le Client peut vendre l’application avec son nom, son logo et ses couleurs, par un accord écrit séparé, relu par un juriste. Sans accord écrit, il ne la revend pas sous sa marque et ne la modifie pas.
+4.2. Le Client peut vendre l’application avec son nom, son logo et ses couleurs, par un accord écrit séparé, relu par un juriste. Sans accord écrit, il ne la revend pas sous son nom et son logo et ne la modifie pas.
 
 4.3. Quel que soit le nom affiché, trois choses restent chez le Fournisseur : la mention « IA », le marquage lisible par une machine et la consigne de l’assistant. Le Client règle le nom et le ton, dans l’application.
 *Note : la consigne porte la phrase qui demande à l’assistant de dire la vérité sur ce qu’il est. La garder est un choix du Fournisseur.*
 
-4.4. Quand le Client vend l’application sous sa marque, chaque partie se comporte en fournisseur. L’accord dit qui informe, qui marque, qui étiquette et qui répond aux autorités.
+4.4. Quand le Client vend l’application sous son nom et son logo, chaque partie se comporte en fournisseur. L’accord dit qui informe, qui marque, qui étiquette et qui répond aux autorités.
 *Note : aucun texte ne règle le cas du logo seul. Le Client serait fournisseur, parce qu’il vend sous son nom (art. 3, 3) ; LD50 pt 11, premier exemple), ou simple distributeur, parce qu’il n’a rien développé (art. 3, 7)). Notre lecture : se comporter en fournisseur convient dans les deux cas. S’il modifie aussi le système, il devient fournisseur du nouveau, et le premier reste responsable du sien (LD50 pt 11 — lignes directrices). Un contrat peut organiser l’étiquetage avec les partenaires (LD50 pt 12 — lignes directrices).*
 
 ## Article 5 — Voix et images de personnes
