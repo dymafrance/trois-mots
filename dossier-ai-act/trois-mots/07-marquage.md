@@ -13,7 +13,7 @@
 | Premier jet (F2) | Le PDF exporté | Oui | Oui | Trois Mots | IPTC, puis C2PA | Art. 50, § 2 | texte |
 | Premier jet (F2) | Les cartes en PDF | Oui | Oui | Trois Mots | IPTC, puis C2PA | Art. 50, § 2 | texte |
 | Lecture (F3, maquette) et voix imitée (absente de cette version) | Rien aujourd’hui : aucun son n’est produit. Analyse préparée à l’avance | Oui, le jour venu | Oui | Le modèle, puis Trois Mots | À prévoir avec la fonction | Art. 50, § 2 | texte |
-| Images du diaporama (F4) | Une image, ou le montage, par le bouton d’export | Oui | Oui | Le modèle, puis Trois Mots | IPTC, puis C2PA. Marque d’origine du modèle : à remplir | Art. 50, § 2 | texte |
+| Images du diaporama (F4), coupées pour les clients | Une image, ou le montage, par le bouton d’export | Oui | Oui | Le modèle, puis Trois Mots | IPTC, puis C2PA. Marque d’origine du modèle : à remplir | Art. 50, § 2 | texte |
 | Photo fournie, lumière corrigée (F4) | Une photo | Non | Non : modification mineure | — | — | LD50 pt 92 | lignes directrices |
 | Messages aux invités | Un e-mail ou un SMS | Oui | Oui, relu ou pas | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 ; LD50 pt 59 et 63 | texte ; agent : lignes directrices (LD50 pt 63) ; relecture sans effet : notre lecture (LD50 pt 59) |
 | Réponses du widget et de la messagerie | Du texte à l’écran | Oui | Oui | Le modèle | Pas encore vérifié chez le fournisseur du modèle. À constater avec une clé. Écart écrit en partie 5 | Art. 50, § 2 | texte |
@@ -40,7 +40,7 @@ Trois Mots peut s’appuyer sur le marquage du fournisseur. La démonstration re
 | --- | --- | --- | --- | --- | --- | --- |
 | Texte copié | à remplir | Détecteur du fournisseur, s’il est ouvert | Reconnu comme généré | à remplir | à remplir | Théo |
 | PDF exporté | à remplir | c2patool : version à remplir | Manifeste présent | à remplir | à remplir | Théo |
-| Image du diaporama recompressée | à remplir | c2patool : version à remplir | Manifeste présent et champ IPTC lisible | à remplir | à remplir | Théo |
+| Image du diaporama recompressée | à remplir | c2patool : version à remplir | Manifeste présent et champ IPTC lisible | sans objet tant que la fonction est coupée | à remplir | Théo |
 | Son après montage | sans objet : aucun son produit | sans objet | Marquage présent | sans objet | sans objet | Théo |
 
 **Test automatique.** `tests/marquage.test.js` exporte le PDF, les cartes, une image et le montage, puis contrôle la fiche et le champ IPTC. Lancé par `npm test`, réussi le 23 décembre 2026, sous Linux et sous Windows.
@@ -53,7 +53,7 @@ Trois Mots peut s’appuyer sur le marquage du fournisseur. La démonstration re
 | Export dans un autre format | à remplir | à remplir | à remplir |
 | Réécriture du texte | à remplir | à remplir | à remplir |
 
-Le plus souvent, il en faut plusieurs. Trois Mots garde les métadonnées reçues, ajoute les siennes et propose une étiquette visible.
+Le plus souvent, il en faut plusieurs. Trois Mots garde les métadonnées reçues et ajoute les siennes. L’étiquette visible sur une image est prête dans le code, mais ne sert pas : la création d’images est coupée pour les clients.
 
 ## 5. Les écarts de détection
 
