@@ -58,7 +58,7 @@
 | --- | --- | --- | --- |
 | Notre rôle, si nous le vendons | Fournisseur | Art. 3, 3) | texte |
 | Interdit ? | Non | Art. 5 | texte |
-| Dire que c’est une IA ? | Non : il corrige un texte, il ne converse pas | Art. 50, § 1 ; LD50 pt 30 | notre lecture |
+| Dire que c’est une IA ? | Non, d’après nous : il corrige un texte, il ne converse pas. La Commission dit que la saisie automatique, où l’on ne voit que la sortie de l’IA, n’est pas concernée. Sur cette question, elle ne parle pas des correcteurs : c’est une raison, pas une preuve | Art. 50, § 1 ; LD50 pt 30, et exemples après le pt 31 | notre lecture ; saisie automatique : lignes directrices |
 | Marquer ? | Non : c’est de la mise en forme standard | Art. 50, § 2 ; LD50 pt 90 et 92 | texte ; lignes directrices |
 | Étiquette du client ? | Non | Art. 50, § 4 | notre lecture |
 | Haut risque ? | Non, liste lue | Annexe III | notre lecture |
