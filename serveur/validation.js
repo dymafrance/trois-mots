@@ -16,7 +16,7 @@ export function valider(id, { nom, qualite, contact, verifie, texte }) {
     d.validation = { nom: n, qualite: q, contact: c, verifie: A_VERIFIER, version: d.version, date: new Date().toISOString() };
     return d;
   });
-  journaliser({ fonction: 'Relecture', action: 'Texte relu et assumé', detail: `Discours ${id}, version ${discours.version}, par ${n}, ${q}`, noms: [...decouperNoms(n), n] });
+  journaliser({ fonction: 'Relecture', action: 'Texte relu et assumé', detail: `Discours ${id}, version ${discours.version}, par ${n}`, noms: [...decouperNoms(n), n] });
   return discours;
 }
 
