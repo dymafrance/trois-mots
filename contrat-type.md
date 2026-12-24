@@ -106,13 +106,13 @@ Le Fournisseur : [signature] — Le Client : [signature]
 
 **Ce que vous devez faire**
 
-- Étiqueter une image réaliste qu’on peut prendre pour vraie, ou une voix imitée, même si la personne est d’accord.
-- Étiqueter un texte que vous publiez pour informer le public sur un sujet d’intérêt public. Le bouton « Relu et assumé par » vous en dispense, si la relecture porte vraiment sur le fond.
-- Le faire au plus tard quand la personne découvre le contenu. L’étiquette doit se voir ou s’entendre.
+- Étiqueter une image, un son ou une vidéo qu’une IA a générés ou modifiés, et qu’on peut prendre pour vrais. Une voix imitée aussi, même si la personne est d’accord.
+- Mettre la mention sur un texte généré que vous publiez pour informer le public sur un sujet d’intérêt public. Vous en êtes dispensé si une personne compétente a relu le fond et si quelqu’un en répond publiquement. Le bouton « Relu et assumé par » en garde la trace.
+- Le faire au plus tard quand la personne découvre le contenu. L’étiquette ou la mention doit se voir ou s’entendre.
 
 **Ce que vous ne devez pas faire**
 
-- Retirer la mention « IA » ou le marquage, ou donner à l’assistante un nom qui contredit cette mention.
+- Cacher la phrase qui dit qu’on parle à une IA, retirer le marquage, ou donner à l’assistante un nom qui contredit cette phrase.
 - Noter ou classer des candidats, des élèves ou des salariés.
 - Déduire une émotion d’une voix ou d’un visage.
 - Convaincre des électeurs.

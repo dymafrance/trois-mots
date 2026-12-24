@@ -14,7 +14,7 @@
 
 ## 2. La phrase à publier
 
-À publier seulement quand la mention et le marquage sont en place, donc après les chapitres 4 et 5.
+N’écrivez que ce qui est vrai aujourd’hui, et ce qui manque encore.
 
 > « [Produit] est un système d’IA. Nous en sommes le fournisseur. Nous disons aux personnes qu’elles parlent à une IA et nous marquons les contenus générés. Le client professionnel qui diffuse ces contenus les étiquette quand la loi le demande. »
 
