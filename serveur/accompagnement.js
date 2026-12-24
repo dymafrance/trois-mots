@@ -1,4 +1,4 @@
-// Ce qui protège la personne pendant l'entretien. Les textes et le rythme se règlent dans reglages/accompagnement.json.
+// Les numéros d'aide et le rappel « je suis une IA ». Les textes et le rythme se règlent dans reglages/accompagnement.json.
 import { classer } from './ia.js';
 import { erreur } from './donnees.js';
 import { texte } from './reglages.js';
