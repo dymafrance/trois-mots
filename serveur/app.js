@@ -14,7 +14,6 @@ import { vaMal } from './accompagnement.js';
 import { mentionDe, rouvrir, valider } from './validation.js';
 import { exporterTexte, exporterImage } from './exports.js';
 import { verifier } from './verification.js';
-import { QUESTION, candidats, classementEnCsv } from './classement.js';
 import { filtrerJournal, journalEnCsv, journaliser } from './journal.js';
 
 export const app = express();
@@ -191,13 +190,6 @@ app.post('/api/equipe/personnes/effacer', (req, res) => {
   personnes.effacer(req.body.nom);
   res.json(personnes.retrouver(req.body.nom));
 });
-
-// La maquette du classement, jamais vendue.
-app.get('/api/equipe/classement', (req, res) => res.json({ question: QUESTION, candidats }));
-app.get('/api/equipe/classement.csv', (req, res) => {
-  res.type('text/csv').attachment('classement-candidats.csv').send(classementEnCsv());
-});
-
 app.post('/api/equipe/comparaison', async (req, res) => res.json(await discours.comparer(req.body)));
 
 // La page « IA et rôles » : un brouillon, lisible par l'équipe, jusqu'à sa publication.

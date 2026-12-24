@@ -26,7 +26,7 @@ Elles élargissaient la destination vers l’emploi et vers la note donnée à u
 
 | Usage exclu | Pourquoi | Où c’est écrit | Ce que l’interface empêche | Article | Certitude |
 | --- | --- | --- | --- | --- | --- |
-| Noter ou classer des candidats | Haut risque, au 2 décembre 2027 | Contrat, conditions, site | Fonction absente de cette version : aucun classement à exporter | Annexe III, 4 a) | texte |
+| Noter ou classer des candidats | Haut risque, au 2 décembre 2027 | Contrat, conditions, site | Fonction absente de cette version : aucun classement à exporter, et un test le vérifie | Annexe III, 4 a) | texte |
 | Noter des élèves, montrer un bilan au jury | Haut risque, au 2 décembre 2027 | Contrat, conditions | Le bilan reste visible de la personne seule | Annexe III, 3 b) | texte |
 | Envoyer à une école ou à un employeur les résultats d’une personne | Haut risque, au 2 décembre 2027 : évaluer des élèves ou des salariés | Contrat, conditions | Aucun résultat envoyé à un tiers | Annexe III, 3 b) et 4 b) | texte, lecture prudente |
 | Déduire une émotion d’une voix ou d’un visage | Interdit au travail et à l’école depuis le 2 février 2025 ; haut risque ailleurs | Contrat, conditions | Aucune fonction ne le fait | Art. 5, § 1, f) ; annexe III, 1 c) | texte |
