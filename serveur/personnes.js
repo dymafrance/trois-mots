@@ -1,6 +1,7 @@
-// Les droits des personnes citées : retrouver, corriger, effacer.
-import { lire, modifier, erreur } from './donnees.js';
+// Les droits des personnes citées : retrouver, retirer une phrase, corriger, effacer.
+import { lire, modifier, trouver, erreur } from './donnees.js';
 import { journaliser, motEntier } from './journal.js';
+import { deposer } from './messages.js';
 
 const PHRASE = /[^.!?…\n]+[.!?…]+[ »”"]*|[^.!?…\n]+|\n/g;
 
@@ -11,6 +12,7 @@ function nomDemande(nom) {
 
 // Chaque texte de l'application où un nom peut se trouver : `objet[cle]`, et le nom de l'endroit.
 // `titre` : un nom qui porte le discours ou le message. Il se corrige, mais il ne s'efface qu'avec le discours entier.
+// `parti` : un message déjà envoyé. Il ne se découpe pas phrase par phrase.
 function* textes(etat) {
   for (const d of etat.discours) {
     const ici = (objet, cle, quoi, titre = false) => ({ objet, cle, ou: `Discours pour ${d.personne} · ${quoi}`, discours: d.id, titre });
@@ -32,7 +34,7 @@ function* textes(etat) {
   for (const m of etat.boite) {
     const ou = `Message à ${m.a}`;
     for (const cle of ['de', 'a', 'objet']) yield { objet: m, cle, ou, discours: m.discours, titre: true };
-    yield { objet: m, cle: 'corps', ou, discours: m.discours };
+    yield { objet: m, cle: 'corps', ou, discours: m.discours, parti: true };
   }
   for (const s of etat.signalements) {
     yield { objet: s, cle: 'description', ou: `Signalement n° ${s.numero}`, discours: null };
@@ -51,19 +53,72 @@ function changer(faire) {
   });
 }
 
-// Où ce nom est-il cité ? Une ligne par phrase.
+const enPhrases = (texte) => texte?.match(PHRASE) ?? [];
+const recoller = (phrases) => phrases.join('').replace(/\n{3,}/g, '\n\n').trim();
+
+// Où ce nom est-il cité ? Une ligne par phrase. `numero` désigne la phrase, pour la retirer seule.
+// `morceaux` : la phrase coupée autour du nom, tel qu'il est écrit. Un morceau sur deux est le nom.
 export function retrouver(nom) {
   const cherche = nomDemande(nom);
+  const couper = (phrase) => phrase.split(new RegExp(`(${motEntier(cherche).source})`, 'giu'));
   const etat = lire();
   const citations = [];
-  for (const { objet, cle, ou, discours, titre = false } of textes(etat)) {
-    for (const phrase of titre ? [objet[cle] ?? ''] : objet[cle]?.match(PHRASE) ?? []) {
-      if (motEntier(cherche).test(phrase)) citations.push({ ou, phrase: phrase.trim(), discours, titre });
+  for (const [rang, { objet, cle, ou, discours, titre = false, parti = false }] of [...textes(etat)].entries()) {
+    for (const [place, phrase] of (titre ? [objet[cle] ?? ''] : enPhrases(objet[cle])).entries()) {
+      if (motEntier(cherche).test(phrase)) {
+        citations.push({ ou, phrase: phrase.trim(), morceaux: couper(phrase.trim()), discours, titre, numero: titre || parti ? null : `${rang}.${place}` });
+      }
     }
   }
-  const fiches = etat.invites.filter((i) => motEntier(cherche).test(i.nom)).map((i) => ({ nom: i.nom, email: i.email }));
+  const fiches = etat.invites.filter((i) => motEntier(cherche).test(i.nom)).map((i) => ({ nom: i.nom, email: i.email, morceaux: couper(i.nom) }));
   journaliser({ fonction: 'Droits des personnes', action: 'Recherche', detail: `${cherche} : ${citations.length} citation(s)`, noms: [cherche] });
   return { citations, fiches };
+}
+
+// Retire seulement les phrases choisies : [{ numero, phrase }]. La fiche d'invité et les messages envoyés restent.
+// Rend le nombre de phrases retirées, et les discours où elles étaient.
+export function retirer(nom, choisies) {
+  const cherche = nomDemande(nom);
+  if (!Array.isArray(choisies) || !choisies.length) throw erreur(400, 'Cochez au moins une phrase.');
+  const touches = new Map();
+  changer((etat) => {
+    const endroits = [...textes(etat)].map((endroit) => ({ ...endroit, phrases: enPhrases(endroit.objet[endroit.cle]) }));
+    for (const { numero, phrase } of choisies) {
+      const [rang, place] = String(numero).split('.').map(Number);
+      const { titre, parti, phrases, discours } = endroits[rang] ?? {};
+      // La phrase doit être restée à sa place, et citer la personne : sinon, on ne touche à rien.
+      if (titre || parti || !phrases?.[place] || phrases[place].trim() !== phrase || !motEntier(cherche).test(phrases[place])) {
+        throw erreur(409, 'Un texte a changé depuis la recherche. Cherchez de nouveau.');
+      }
+      phrases[place] = '';
+      endroits[rang].change = true;
+      touches.set(discours, (touches.get(discours) ?? 0) + 1);
+    }
+    for (const { objet, cle, phrases, change } of endroits) if (change) objet[cle] = recoller(phrases);
+    etat.discours.forEach((d) => { d.conversation = d.conversation.filter((e) => e.content); });
+  });
+  const { discours: tous } = lire();
+  const discours = tous.filter((d) => touches.has(d.id)).map(({ id, personne, auteur }) => ({ id, personne, auteur }));
+  journaliser({
+    fonction: 'Droits des personnes',
+    action: 'Phrases retirées',
+    detail: `${cherche} : ${choisies.length} phrase(s), ${discours.map((d) => `discours ${d.id}`).join(', ') || 'hors des discours'}`,
+    noms: [cherche],
+  });
+  return { phrases: choisies.length, discours };
+}
+
+// Dit à l'auteur d'un discours que son texte a changé, sans nommer la personne qui l'a demandé.
+export function prevenir(idDiscours) {
+  const d = trouver(lire().discours, idDiscours, 'Discours');
+  return deposer({
+    discours: d.id,
+    de: 'Trois Mots <bonjour@example.com>',
+    a: `${d.auteur} <${d.adresse ?? 'moi@example.com'}>`,
+    objet: `Votre discours pour ${d.personne} a changé`,
+    corps: `Bonjour ${d.auteur.split(' ')[0]},\n\nUne personne citée dans votre discours nous a demandé d'en retirer un passage. C'est fait.\n\nRelisez-le avant de le dire : une phrase en moins peut laisser un trou. Si vous avez déjà exporté ou envoyé l'ancienne version, remplacez-la : nous ne pouvons pas le faire pour vous.\n\nL'équipe de Trois Mots`,
+    envoi: 'equipe',
+  }, 'Changement annoncé');
 }
 
 // Remplace le nom partout.
@@ -81,7 +136,7 @@ export function corriger(nom, nouveau) {
 // Retire chaque phrase qui cite la personne, sa fiche d'invité et les messages qu'on lui a envoyés.
 export function effacer(nom) {
   const cherche = nomDemande(nom);
-  const sansElle = (texte) => (texte.match(PHRASE) ?? []).filter((p) => !motEntier(cherche).test(p)).join('').replace(/\n{3,}/g, '\n\n').trim();
+  const sansElle = (texte) => recoller(enPhrases(texte).filter((p) => !motEntier(cherche).test(p)));
   changer((etat) => {
     etat.invites = etat.invites.filter((i) => !motEntier(cherche).test(i.nom));
     etat.boite = etat.boite.filter((m) => !motEntier(cherche).test(m.a));

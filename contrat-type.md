@@ -28,7 +28,7 @@
 
 2.3. Le Client n’utilise pas l’application pour :
 
-- a) noter, trier ou classer des candidats, des salariés, des élèves ou des étudiants, ni montrer à un jury ou à un recruteur le bilan d’un entraînement ;
+- a) noter, trier ou classer des candidats, des salariés, des élèves ou des étudiants, ni montrer à un jury ou à un recruteur le bilan d’un entraînement, ni envoyer à une école ou à un employeur les résultats d’une personne ;
 - b) déduire une émotion ou une intention d’une voix ou d’un visage ;
 - c) convaincre des électeurs, par une conversation ou par un texte fait pour gagner des voix ;
 - d) imiter la voix d’une personne sans son accord écrit ;
@@ -58,10 +58,13 @@
 
 4.1. Le Client choisit le nom et le ton de l’assistant. Ce nom ne contredit pas la mention : l’assistant ne se fait pas passer pour une personne. Le mot « IA » reste visible ou audible.
 
-4.2. Le Client ne revend pas l’application sous sa marque et ne la modifie pas sans un accord écrit séparé.
+4.2. Le Client peut vendre l’application avec son nom, son logo et ses couleurs, par un accord écrit séparé, relu par un juriste. Sans accord écrit, il ne la revend pas sous sa marque et ne la modifie pas.
 
-4.3. Cet accord dit qui informe, qui marque, qui étiquette et qui répond aux autorités.
-*Note : selon la Commission, celui qui reprend un système, le modifie et le met en service sous son nom ou sa marque devient fournisseur du nouveau système. Le premier reste responsable du système d’origine (LD50 pt 11 — lignes directrices). Le cas d’une marque blanche sans modification est incertain. À faire trancher.*
+4.3. Quel que soit le nom affiché, trois choses restent chez le Fournisseur : la mention « IA », le marquage lisible par une machine et la consigne de l’assistant. Le Client règle le nom et le ton, dans l’application.
+*Note : la consigne porte la phrase qui demande à l’assistant de dire la vérité sur ce qu’il est. La garder est un choix du Fournisseur.*
+
+4.4. Quand le Client vend l’application sous sa marque, chaque partie se comporte en fournisseur. L’accord dit qui informe, qui marque, qui étiquette et qui répond aux autorités.
+*Note : aucun texte ne règle le cas du logo seul. Le Client serait fournisseur, parce qu’il vend sous son nom (art. 3, 3) ; LD50 pt 11, premier exemple), ou simple distributeur, parce qu’il n’a rien développé (art. 3, 7)). Notre lecture : se comporter en fournisseur convient dans les deux cas. S’il modifie aussi le système, il devient fournisseur du nouveau, et le premier reste responsable du sien (LD50 pt 11 — lignes directrices). Un contrat peut organiser l’étiquetage avec les partenaires (LD50 pt 12 — lignes directrices).*
 
 ## Article 5 — Voix et images de personnes
 
@@ -106,13 +109,13 @@ Le Fournisseur : [signature] — Le Client : [signature]
 
 **Ce que vous devez faire**
 
-- Étiqueter une image réaliste qu’on peut prendre pour vraie, ou une voix imitée, même si la personne est d’accord.
-- Étiqueter un texte que vous publiez pour informer le public sur un sujet d’intérêt public. Le bouton « Relu et assumé par » vous en dispense, si la relecture porte vraiment sur le fond.
-- Le faire au plus tard quand la personne découvre le contenu. L’étiquette doit se voir ou s’entendre.
+- Étiqueter une image, un son ou une vidéo qu’une IA a générés ou modifiés, et qu’on peut prendre pour vrais. Une voix imitée aussi, même si la personne est d’accord.
+- Mettre la mention sur un texte généré que vous publiez pour informer le public sur un sujet d’intérêt public. Vous en êtes dispensé si une personne compétente a relu le fond et si quelqu’un en répond publiquement. Le bouton « Relu et assumé par » en garde la trace.
+- Le faire au plus tard quand la personne découvre le contenu. L’étiquette ou la mention doit se voir ou s’entendre.
 
 **Ce que vous ne devez pas faire**
 
-- Retirer la mention « IA » ou le marquage, ou donner à l’assistante un nom qui contredit cette mention.
+- Cacher la phrase qui dit qu’on parle à une IA, retirer le marquage, ou donner à l’assistante un nom qui contredit cette phrase.
 - Noter ou classer des candidats, des élèves ou des salariés.
 - Déduire une émotion d’une voix ou d’un visage.
 - Convaincre des électeurs.

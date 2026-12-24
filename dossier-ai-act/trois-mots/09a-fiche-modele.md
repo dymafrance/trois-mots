@@ -39,7 +39,7 @@
 
 ## 3. La demande au fournisseur
 
-Prête à partir, si un élément manque.
+Prête à partir, pour ce qui reste « à demander ».
 
 > Objet : documentation pour l’intégration de [modèle et version : à remplir]
 >
@@ -69,9 +69,11 @@ Prête à partir, si un élément manque.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Affinez-vous le modèle ? | Pas aujourd’hui. Le grand compte le demande, sur ses 2 000 discours | LD GPAI pt 59 à 61 | lignes directrices |
-| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin : voir la pièce 9b. Trois Mots ne deviendrait pas fournisseur du modèle | LD GPAI pt 60 | lignes directrices |
-| L’auteur du modèle a-t-il clairement exclu l’Union de sa licence ? | À lire avant de choisir : à remplir | LD GPAI pt 56 | lignes directrices |
+| Affinez-vous le modèle ? | Pas aujourd’hui. Le grand compte le demande, sur ses 2 000 discours | LD GPAI, section 3.2 (pt 59 à 61) | lignes directrices |
+| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin : voir la pièce 9b. Trois Mots ne deviendrait pas fournisseur du modèle | LD GPAI, section 3.2 (pt 60) | lignes directrices |
+| La licence nous autorise-t-elle, nous, société de l’Union ? Sinon, un autre modèle | À lire avant de choisir : à remplir | La licence elle-même | à remplir |
+| L’auteur a-t-il clairement exclu l’Union ? Celui qui intègre quand même son modèle en est considéré comme le fournisseur | À lire avant de choisir : à remplir | LD GPAI, section 3.1.3 (pt 56) | lignes directrices |
+| La licence est-elle vraiment libre : consulter, utiliser, modifier, redistribuer, sans seuil d’utilisateurs ni interdiction commerciale ? | À lire avant de choisir : à remplir | LD GPAI, section 4.2 | lignes directrices |
 | Qui marque les sorties d’un modèle hébergé chez vous ? | Trois Mots, seul | Art. 50, § 2 | texte |
 
 **Réponse au grand compte**

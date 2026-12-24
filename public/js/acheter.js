@@ -1,5 +1,6 @@
-// Le parcours d'achat, une maquette : trois étapes, au clavier et au lecteur d'écran. Rien n'est envoyé.
-import { $ } from './commun.js';
+// Le parcours d'achat, une maquette : trois étapes, au clavier et au lecteur d'écran.
+// Une seule chose est gardée : l'accord pour recevoir nos messages, si la case est cochée.
+import { $, api } from './commun.js';
 
 const ecrans = ['#etape-1', '#etape-2', '#etape-3', '#fin'].map((s) => $(s));
 let etape = 0;
@@ -26,6 +27,7 @@ ecrans.slice(0, 3).forEach((formulaire) => formulaire.addEventListener('submit',
     const nomValide = verifier($('#nom'), 'Écrivez votre nom.');
     const courrielValide = verifier($('#courriel'), 'Écrivez une adresse complète, par exemple prenom@example.com.');
     if (!nomValide || !courrielValide) return (nomValide ? $('#courriel') : $('#nom')).focus();
+    if ($('#accord').checked) api('/api/accords', { corps: { courriel: $('#courriel').value } });
     $('#resume').textContent = `${$('[name=formule]:checked').value}, pour ${$('#nom').value}. Reçu à ${$('#courriel').value}.`;
   }
   aller(etape + 1);
