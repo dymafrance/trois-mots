@@ -1,6 +1,7 @@
 import { appeler } from './preparer.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { modifier } from '../serveur/donnees.js';
 
 const boite = async () => (await appeler('/api/boite')).json;
 
@@ -110,4 +111,14 @@ test('le client règle le prénom et le ton de son assistante', async () => {
   for (const prenom of ['Humaine', 'PasUneIA']) {
     assert.equal((await appeler('/api/client', { methode: 'PUT', corps: { prenom, ton: 'sobre' } })).statut, 403);
   }
+});
+
+test("le premier message dit à l'invité ce qu'on garde de lui, une seule fois", async () => {
+  modifier((etat) => { etat.boite = []; });
+  const envoyer = (suite, corps) => appeler(`/api/invites/invite-1/${suite}`, corps ? { corps } : { methode: 'POST' });
+  await envoyer('envoyer', { objet: 'Un souvenir ?', corps: 'Bonjour !' });
+  await envoyer('deleguer');
+  const [second, premier] = await boite();
+  assert.match(premier.corps, /^Bonjour !\n\nInès a donné votre nom, votre adresse et votre numéro à Trois Mots, pour vous demander un souvenir\..+ : Vos données$/);
+  assert.doesNotMatch(second.corps, /Vos données/);
 });

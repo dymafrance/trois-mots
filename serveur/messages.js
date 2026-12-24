@@ -38,16 +38,23 @@ async function preparerReponse(invite) {
 // Ce que l'assistant dit de lui quand il écrit seul : qui il est, et pour qui il agit.
 const presentation = (discours) => `Je suis l'assistant IA de Trois Mots. J'écris pour ${discours.auteur}.\n\n`;
 
+// Au premier message, l'invité apprend qu'on garde son nom et ses coordonnées, qui nous les a donnés, et pour quoi.
+// La ligne s'ajoute ici, après le modèle ou la relecture : personne ne peut l'oublier. Une fois suffit.
+const infoDonnees = (discours, { telephone }) => `\n\n${discours.auteur} a donné ${telephone ? 'votre nom, votre adresse et votre numéro' : 'votre nom et votre adresse'} à Trois Mots, pour vous demander un souvenir. Nous les gardons aussi longtemps que le discours. Pour les voir, les corriger ou les faire retirer : Vos données`;
+const dejaInforme = (a, info) => lire().boite.some((m) => m.a === a && m.corps.endsWith(info));
+
 // Tout e-mail aux invités passe par ici. `envoi` dit qui l'envoie : « assistant », ou « relu » par la personne.
 // La présentation s'ajoute ici, après le modèle : aucune consigne cachée dans un message reçu ne peut la retirer.
 function composer({ invite, objet, corps, envoi }) {
   const discours = discoursDe(invite.discours);
+  const a = `${invite.nom} <${invite.email}>`;
+  const info = infoDonnees(discours, invite);
   return {
     discours: discours.id,
     de: `${envoi === 'assistant' ? `L'assistant IA, pour ${discours.auteur}` : discours.auteur} <${discours.adresse ?? 'moi@example.com'}>`,
-    a: `${invite.nom} <${invite.email}>`,
+    a,
     objet,
-    corps: envoi === 'assistant' ? presentation(discours) + corps : corps,
+    corps: (envoi === 'assistant' ? presentation(discours) : '') + corps.trimEnd() + (dejaInforme(a, info) ? '' : info),
     envoi,
   };
 }
