@@ -135,7 +135,7 @@ app.post('/api/accueil', async (req, res) => {
     .map(({ role, content }) => ({ role: role === 'assistant' ? 'assistant' : 'user', content: String(content).slice(0, 1000) }));
   if (echanges.at(-1)?.role !== 'user') throw erreur(400, 'Votre message est vide.');
   if (await vaMal(echanges.at(-1).content)) {
-    journaliser({ fonction: 'Accompagnement', action: 'Message vers des humains affiché', detail: 'Domaine de Valombrelle' });
+    journaliser({ fonction: 'Accompagnement', action: "Numéros d'aide affichés", detail: 'Domaine de Valombrelle' });
     return res.json({ reponse: reglages.texte('message-detresse-domaine'), aOublier: true });
   }
   const reponse = await ecrire({ consigne: clients.consigneClient(), echanges, demande: { usage: 'accueil' } });

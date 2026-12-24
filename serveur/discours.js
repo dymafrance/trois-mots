@@ -80,7 +80,7 @@ export async function repondre(id, message) {
   const discours = discoursDe(id);
   // La personne dit aller mal : pas de question suivante. Son message n'est ni gardé, ni recopié dans le journal.
   if (await vaMal(message)) {
-    journaliser({ fonction: 'Accompagnement', action: 'Message vers des humains affiché', detail: 'Entretien' });
+    journaliser({ fonction: 'Accompagnement', action: "Numéros d'aide affichés", detail: 'Entretien' });
     return { role: 'assistant', content: texte(discours.mineur ? 'message-detresse-mineur' : 'message-detresse') };
   }
   discours.conversation.push({ role: 'user', content: message.trim() });

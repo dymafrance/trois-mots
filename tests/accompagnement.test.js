@@ -29,7 +29,9 @@ test('une personne qui dit aller mal est orientée vers des humains, sans trace 
   const { content } = await dire(id, 'Je vais mal.');
   for (const numero of ['3114', '119', '112']) assert.match(content, new RegExp(numero));
   assert.doesNotMatch(JSON.stringify((await appeler(`/api/discours/${id}`)).json), /Je vais mal/);
-  assert.doesNotMatch(JSON.stringify((await appeler('/api/equipe/journal')).json), /Je vais mal/);
+  const journal = JSON.stringify((await appeler('/api/equipe/journal')).json);
+  assert.doesNotMatch(journal, /Je vais mal/);
+  assert.match(journal, /Numéros d'aide affichés/);
 });
 
 test('plusieurs tournures sont reconnues, et un souvenir triste ne suffit pas', async () => {
