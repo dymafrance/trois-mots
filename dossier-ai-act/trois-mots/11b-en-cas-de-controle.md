@@ -28,7 +28,7 @@
 | Destination et tickets (3) | `dossier-ai-act/trois-mots/` | Oui |
 | Garde-fous et preuves (4b) | `dossier-ai-act/trois-mots/` | Registre : oui. Preuves : à remplir |
 | Captures datées (6) | à remplir | à remplir |
-| Tests de marquage (7) | `tests/marquage.test.js` | Tests automatiques : oui, réussis le 23 décembre 2026. Tests avec d’autres outils : à remplir |
+| Tests de marquage (7) | `tests/marquage.test.js` | Tests automatiques : oui, réussis le 23 décembre 2026, avec notre propre outil. Texte copié : pas encore de preuve. Tests avec d’autres outils : à remplir |
 | Journaux de la période, noms masqués | Écran « Journal », filtré par dates, puis « Exporter en CSV » | Oui. Essai du 24 décembre 2026 : du 18 au 20 décembre, douze lignes |
 | Plan de maîtrise (11a) | `dossier-ai-act/trois-mots/` | Plan : oui. Dates : à remplir |
 
@@ -75,9 +75,15 @@ C’est un plafond, pas un tarif. L’autorité tient compte de la gravité, de 
 
 ## 6. Les courriers reçus
 
-Pour s’entraîner : `courrier-exemple.md`, une lettre inventée. La réponse à sa quatrième question :
+Pour s’entraîner : `courrier-exemple.md`, une lettre inventée. La réponse à sa troisième question, avant l’ajout du test des images :
 
-> « Oui. Du 18 au 20 décembre, la fonction était ouverte, et quatre images ont été créées, deux le 18 et deux le 20. Le journal joint les montre. Aujourd’hui, nos clients ne peuvent plus en créer : la fonction est coupée depuis le 21 décembre 2026, parce que l’essai de ses garde-fous n’est pas fait. »
+> « Un test automatique exporte un discours en PDF et y retrouve la marque. Pour les images et le texte copié, nous n’avons pas encore de preuve, et nous n’avons pas encore essayé avec un autre outil que le nôtre. Nous vous répondrons sur ces points le 5 janvier 2027. »
+
+La réponse à sa quatrième question :
+
+> « Oui. Du 18 au 20 décembre, la fonction était ouverte, et quatre images ont été créées, deux le 18 et deux le 20. Le journal joint les montre. Aujourd’hui, nos clients ne peuvent plus en créer : la fonction est coupée depuis le 21 décembre 2026. »
+
+La lettre ne demande pas pourquoi la fonction est coupée : on en parle d’abord à l’avocat. Si l’autorité pose la question, on répond.
 
 | Reçu le | Autorité | Demande | Répondu le | Par |
 | --- | --- | --- | --- | --- |
