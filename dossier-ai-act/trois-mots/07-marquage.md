@@ -2,6 +2,8 @@
 
 > Droit vérifié le 22 décembre 2026. Responsable : Théo.
 > Les réglages, les outils et les résultats s’écrivent après les vrais essais.
+>
+> Ce dossier rempli décrit l’application finie, branche `finale`. Les tests qu’il cite s’y trouvent.
 
 ## 1. Les sorties
 
