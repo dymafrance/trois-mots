@@ -6,7 +6,7 @@
 
 **Trois mots à connaître**
 
-- **Métadonnées signées** : une fiche attachée au fichier, qui dit d’où il vient. L’IPTC est un champ de description plus simple. C2PA est une norme ouverte pour cette fiche, appelée « manifeste ».
+- **Métadonnées signées** : une fiche attachée au fichier, qui dit d’où il vient. L’IPTC est un champ de description plus simple, **non signé**. C2PA est une norme ouverte pour cette fiche, appelée « manifeste ».
 - **Filigrane** : un signal caché dans le contenu lui-même.
 - **Étiquette** : une mention que l’œil ou l’oreille perçoit. Elle ne remplace pas le marquage.
 
