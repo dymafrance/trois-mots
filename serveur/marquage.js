@@ -1,4 +1,4 @@
-// Le marquage des contenus générés, en deux couches, toujours dans cet ordre :
+// Le marquage des contenus générés : deux écritures dans le fichier, toujours dans cet ordre :
 // 1. le champ IPTC « Digital Source Type », que lisent les moteurs et les photothèques ;
 // 2. la fiche C2PA signée, en dernier : tout ce qu'on écrit après elle la rend invalide.
 import { Builder, LocalSigner } from '@contentauth/c2pa-node';
@@ -33,7 +33,7 @@ const blocXmp = (source) => `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc
 async function signer({ octets, type, titre, source, composants }) {
   const fiche = await Builder.withJsonAsync({
     claim_generator_info: [{ name: 'Trois Mots', version: '2.0.0' }],
-    title: titre,
+    title: 'Contenu exporté de Trois Mots',
     format: type,
     assertions: [],
   });
