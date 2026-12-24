@@ -153,10 +153,10 @@ Le code pénal (art. 226-8) s’applique aussi aux particuliers : à relire sur 
 | Version | Ce qu’elle fait | Réponse | Article | Certitude |
 | --- | --- | --- | --- | --- |
 | A, en ligne | Compte le débit, les pauses et le volume. Ne conclut rien | Hors de la reconnaissance des émotions | Art. 3, 39) ; considérant 18 ; LD interdits pt 249 | texte ; lignes directrices |
-| C, prévue, absente de cette version. Analyse préparée à l’avance | Commenterait le **texte écrit**. Répondrait à la personne et livrerait un texte | Hors de la reconnaissance des émotions : un texte n’est pas une donnée biométrique. Mention et marquage dus | Art. 3, 34) et 39) ; art. 50, § 1 et 2 ; LD interdits pt 251 | texte ; lignes directrices |
+| C, écartée, non construite | Commenterait le **texte écrit**. Répondrait à la personne et livrerait un texte | Hors de la reconnaissance des émotions : un texte n’est pas une donnée biométrique. Mention et marquage dus | Art. 3, 34) et 39) ; art. 50, § 1 et 2 ; LD interdits pt 251 | texte ; lignes directrices |
 | B, abandonnée | « Vous semblez stressé », déduit de la voix | Interdit pour des salariés, des élèves ou des candidats. Haut risque ailleurs, au 2 décembre 2027 | Art. 5, § 1, f) ; annexe III, 1 c) ; LD interdits pt 254 et 255 | texte ; candidats : lignes directrices |
 
-**Preuve gardée** : le code de A (`public/js/souffleur.js`) compte et n’en déduit aucune émotion. Celui de C viendra avec la fonction.
+**Preuve gardée** : le code de A (`public/js/souffleur.js`) compte et n’en déduit aucune émotion. B et C ne seront pas construits.
 
 ### Page « Vérifier un contenu »
 
