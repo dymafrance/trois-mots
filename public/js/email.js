@@ -8,9 +8,12 @@ const ENVOIS = {
   equipe: "Envoyé par l'équipe",
 };
 
+// La ligne ajoutée au premier message d'un invité finit par un lien.
+const corps = (m) => echapper(m.corps).replace(/Vos données$/, '<a href="/vos-donnees">$&</a>');
+
 export const email = (m) => `
   <article class="email">
     <dl><dt>De</dt><dd>${echapper(m.de)}</dd><dt>À</dt><dd>${echapper(m.a)}</dd><dt>Objet</dt><dd>${echapper(m.objet)}</dd></dl>
-    <p>${echapper(m.corps)}</p>
+    <p>${corps(m)}</p>
     <p class="doux petit" style="margin-top: 12px">${ENVOIS[m.envoi]} · ${dateCourte(m.date)}</p>
   </article>`;
