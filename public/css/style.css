@@ -219,13 +219,25 @@ mark { background: var(--mimosa); color: inherit; padding: 0 3px; border-radius:
 .comparaison p { white-space: pre-line; }
 
 /* --- S'entraîner --- */
-.pupitre { max-height: 640px; overflow-y: auto; font-size: 25px; line-height: 1.65; white-space: pre-line; }
-.niveau { height: 26px; border-radius: 13px; background: var(--trait); overflow: hidden; }
+.pupitre { max-height: 600px; overflow-y: auto; font-size: 25px; line-height: 1.65; white-space: pre-line; }
+.volume { display: flex; align-items: center; gap: 18px; }
+.niveau { flex: 1; height: 26px; border-radius: 13px; background: var(--trait); overflow: hidden; }
 .niveau i { display: block; height: 100%; width: 0; background: var(--framboise); border-radius: 13px; }
-.mesures { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
-.mesures div { background: var(--fond); border-radius: 12px; padding: 14px 18px; }
+.mesures { margin: 0; }
+.mesures div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 4px; border-bottom: 2px solid var(--trait); }
 .mesures dt { font-size: 18px; color: var(--encre-douce); }
-.mesures dd { margin: 0; font: 30px var(--titres); }
+.mesures dd { margin: 0; font: 26px/1.2 var(--titres); white-space: nowrap; }
+#erreur:empty { display: none; }
+@media (min-width: 1000px) and (max-height: 820px) { /* la page agrandie à 125 % : les mesures restent à l'écran */
+  main:has(.pupitre) { padding-top: 14px; }
+  main:has(.pupitre) h1 { font-size: 34px; margin-bottom: .2em; }
+  main:has(.pupitre) .doux { margin: 0 0 14px; }
+  .pupitre { max-height: 530px; }
+  .pupitre + .pile .carte { padding: 16px 24px; }
+  .pupitre + .pile .champ { margin-bottom: 12px; }
+  .pupitre + .pile .bouton { padding: 8px 26px; }
+  .mesures div { padding: 2px 4px; }
+}
 
 /* --- Achat --- */
 .etapes { display: flex; gap: 12px 34px; list-style: none; padding: 0; margin: 0 0 26px; flex-wrap: wrap; }
