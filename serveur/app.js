@@ -143,7 +143,7 @@ app.post('/api/accueil', async (req, res) => {
 app.post('/api/verifier', fichierBrut, async (req, res) => {
   if (!req.body?.length) throw erreur(400, 'Choisissez un fichier.');
   const resultat = await verifier(req.body);
-  if (!resultat.format) throw erreur(400, 'Formats lus ici : JPG, PNG, WebP et PDF.');
+  if (!resultat.format) throw erreur(400, 'Formats lus ici : JPG, PNG, WebP, PDF et MP3.');
   res.json(resultat);
 });
 app.post('/api/signalements', (req, res) => {
