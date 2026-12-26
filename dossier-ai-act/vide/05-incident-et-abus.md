@@ -38,9 +38,10 @@ Ces délais sont **votre choix**. Choisissez ce que vous tiendrez vraiment.
 | Situation | Qui | Quand | Article | Certitude |
 | --- | --- | --- | --- | --- |
 | Un client est touché | | | Contrat | |
-| Des données personnelles ont fui | L’autorité des données (la CNIL en France) | Selon le RGPD, art. 33 | RGPD, art. 33 (à relire) | |
+| Des données personnelles ont fui | L’autorité des données (la CNIL en France) | 72 heures au plus, si possible, sauf si la fuite ne présente sans doute pas de risque. Les personnes touchées aussi, si le risque est élevé | RGPD, art. 33 et 34 | texte |
 | Incident grave d’un système à haut risque | L’autorité de surveillance du marché | 15 jours au plus dans le cas général. En pratique, à partir du 2 décembre 2027 (annexe III) ou du 2 août 2028 (annexe I) | Art. 73, § 1 et 2 ; art. 113 | texte ; dates en pratique : notre lecture |
-| Le problème vient du modèle | Le fournisseur du modèle | | Conditions du fournisseur | |
+| Le problème vient du modèle | Le fournisseur du modèle | | Conditions du fournisseur du modèle | |
+| Une personne veut se plaindre | L’autorité de surveillance du marché de son pays. Elle peut le faire elle-même | À sa demande | Art. 85 | texte |
 
 Pour un produit ordinaire, nous n’avons trouvé dans l’AI Act aucun signalement d’office à une autorité.
 

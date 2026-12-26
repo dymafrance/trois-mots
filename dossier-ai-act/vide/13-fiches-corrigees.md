@@ -36,9 +36,9 @@
 | Autres textes |  |  |  |
 | Ce qui le ferait basculer |  |  |  |
 
-### 3. Un assistant de code pour des équipes
+### 3. Un outil de compte rendu de réunion
 
-**Le cas.** Un éditeur vend un assistant qui propose du code et l’explique. Seuls des développeurs professionnels y ont accès.
+**Le cas.** Un éditeur vend un outil qui écoute les réunions. Il écrit mot à mot ce que chacun a dit, puis il en fait un résumé.
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
@@ -70,43 +70,7 @@
 
 Une seule ligne change. La réponse change avec elle.
 
-### 1. Le chatbot client détecte l’agacement dans la voix
-
-**Le cas.** Le chatbot d’un magasin répond au téléphone. On ajoute une fonction : repérer l’agacement du client dans sa voix.
-
-| Point | Réponse | Article | Certitude |
-| --- | --- | --- | --- |
-| Ce qui change |  |  |  |
-| Aujourd’hui |  |  |  |
-| Plus tard |  |  |  |
-| À ne pas confondre |  |  |  |
-| Décision |  |  |  |
-
-### 2. L’employeur reçoit le score de l’entretien d’entraînement
-
-**Le cas.** Une application aide un candidat à préparer un entretien. On ajoute un envoi : l’employeur reçoit son score.
-
-| Point | Réponse | Article | Certitude |
-| --- | --- | --- | --- |
-| Ce qui change |  |  |  |
-| Aujourd’hui |  |  |  |
-| Plus tard |  |  |  |
-| À ne pas confondre |  |  |  |
-| Décision |  |  |  |
-
-### 3. Les synthèses techniques internes partent aux clients
-
-**Le cas.** L’assistant interne rédige des synthèses techniques pour une équipe fermée. On décide de les envoyer aux clients.
-
-| Point | Réponse | Article | Certitude |
-| --- | --- | --- | --- |
-| Ce qui change |  |  |  |
-| Aujourd’hui |  |  |  |
-| Plus tard |  |  |  |
-| À ne pas confondre |  |  |  |
-| Décision |  |  |  |
-
-### 4. Le générateur d’illustrations passe du dessin au photoréaliste
+### 1. Un outil de dessin passe au style photo
 
 **Le cas.** Un outil crée des dessins pour des affiches. On ajoute un style « photo ».
 
@@ -118,21 +82,9 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre |  |  |  |
 | Décision |  |  |  |
 
-### 5. Le bilan de l’entraînement va au jury
+### 2. La note envoyée à l’employeur
 
-**Le cas.** Une école propose un entraînement aux soutenances. On décide d’envoyer le bilan au jury.
-
-| Point | Réponse | Article | Certitude |
-| --- | --- | --- | --- |
-| Ce qui change |  |  |  |
-| Aujourd’hui |  |  |  |
-| Plus tard |  |  |  |
-| À ne pas confondre |  |  |  |
-| Décision |  |  |  |
-
-### 6. L’humain ne relit plus les messages de l’agent
-
-**Le cas.** Un agent prépare des réponses aux e-mails. Une personne les relisait et les envoyait. On passe à l’envoi automatique.
+**Le cas.** Une application entraîne un candidat à un entretien d’embauche et lui donne une note, qu’il est seul à voir. On ajoute un envoi : l’employeur reçoit la note.
 
 | Point | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
@@ -142,7 +94,55 @@ Une seule ligne change. La réponse change avec elle.
 | À ne pas confondre |  |  |  |
 | Décision |  |  |  |
 
-## 3. Quatre fiches déjà vues
+### 3. Les réponses envoyées toutes seules
+
+**Le cas.** Un client écrit, une IA prépare la réponse. Une personne la relisait avec soin et l’envoyait elle-même. Maintenant, les réponses partent toutes seules.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
+### 4. La procédure envoyée au client
+
+**Le cas.** Un assistant interne écrit une procédure de maintenance pour cinq techniciens désignés. On décide de l’envoyer aussi au client, technicien lui aussi.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
+### 5. Un tableau de bord des développeurs
+
+**Le cas.** Un assistant propose du code à une équipe. On ajoute un tableau de bord : il compare les développeurs, et leur responsable le reçoit.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
+### 6. L’alerte du centre d’appels
+
+**Le cas.** Un outil écoute les appels d’un centre d’appels et les met par écrit. On ajoute une alerte, quand on entend à sa voix que le client s’énerve.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
+## 3. Six fiches déjà vues
 
 ### 1. Le chatbot client
 
@@ -212,7 +212,44 @@ Vu avec les publics fragiles (chapitre 7).
 | Autres textes |  |  |  |
 | Ce qui le ferait basculer |  |  |  |
 
+### 5. L’assistant de code
+
+Vu avec le tri des outils et le marquage (chapitres 4 et 5).
+
+**Le cas.** Un éditeur vend un assistant qui propose du code et l’explique. Seuls des développeurs professionnels y ont accès.
+
+| Question | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Notre rôle, si nous le vendons |  |  |  |
+| Interdit ? |  |  |  |
+| Dire que c’est une IA ? |  |  |  |
+| Marquer ? |  |  |  |
+| Étiquette du client ? |  |  |  |
+| Haut risque ? |  |  |  |
+| Autres textes |  |  |  |
+| Ce qui le ferait basculer |  |  |  |
+
+### 6. Le bilan envoyé au jury
+
+Vu avec la demande de l’école (chapitre 2). Une ligne change : le tableau est celui des variantes.
+
+**Le cas.** Une école propose un entraînement aux soutenances. On décide d’envoyer le bilan au jury.
+
+| Point | Réponse | Article | Certitude |
+| --- | --- | --- | --- |
+| Ce qui change |  |  |  |
+| Aujourd’hui |  |  |  |
+| Plus tard |  |  |  |
+| À ne pas confondre |  |  |  |
+| Décision |  |  |  |
+
 ## 4. Ce qui fait basculer
+
+Trois questions pour lire vite un produit, ou un changement. C’est notre méthode : elle dit quelles questions de la grille rouvrir, elle ne la remplace pas.
+
+1. **Qu’est-ce qui sort ?** Un texte, une image, une note sur quelqu’un.
+2. **Qui le voit ?** La personne seule, son responsable, des clients.
+3. **À quoi ça sert ?** Aider quelqu’un, ou décider à son sujet.
 
 | Le changement | Ce qui en découle | Depuis | Article | Certitude |
 | --- | --- | --- | --- | --- |

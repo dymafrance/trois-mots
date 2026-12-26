@@ -7,8 +7,8 @@
 
 | À remplir | Réponse |
 | --- | --- |
-| Nom et version exacte | Texte : à remplir. Image : à remplir. Contrôle : à remplir. Voix : sans objet dans cette version |
-| Fournisseur | à remplir |
+| Nom et version exacte | Texte : `gpt-6-luna`. Image : `gpt-image-2.6-flare`. Contrôle : `omni-moderation-latest`, un nom sans version : ce modèle peut changer sans qu’on touche à rien. Voix : sans objet dans cette version |
+| Fournisseur du modèle | à remplir |
 | Fonctions qui l’utilisent | Texte : F1, F2, messages aux invités, widget, classe-tickets. Image : F4. Contrôle : F4, pour la description, la photo fournie et l’image produite. Voix : aucune dans cette version |
 | Accès : API, ou hébergé chez nous | API : à confirmer |
 | Licence, si le modèle est ouvert | à remplir |
@@ -32,14 +32,14 @@
 | Moyens techniques d’intégration (notice, outils) | à remplir | à remplir |
 | Taille maximale des entrées et des sorties | à remplir | à remplir |
 | Données d’entraînement : type et provenance | à remplir | à remplir |
-| Politique de droit d’auteur (art. 53, § 1, c)) | à remplir | à remplir |
-| Résumé public des données d’entraînement (art. 53, § 1, d)) | à remplir | à remplir |
+| Politique de droit d’auteur (art. 53, § 1, c)) | à demander | Cherchée, pas trouvée, 24 décembre 2026 |
+| Résumé public des données d’entraînement (art. 53, § 1, d)) | à demander | Page d’aide d’OpenAI, 24 décembre 2026 : ne nomme pas notre modèle |
 
 **Modèle ouvert** : c’est le souhait du grand compte. Dans ce cas, on lit ce qui est public : son auteur ne doit pas la documentation, sauf risque systémique (art. 53, § 2 — texte).
 
-## 3. La demande au fournisseur
+## 3. La demande au fournisseur du modèle
 
-Prête à partir, si un élément manque.
+Prête à partir, quand on n’a pas trouvé un élément.
 
 > Objet : documentation pour l’intégration de [modèle et version : à remplir]
 >
@@ -58,20 +58,22 @@ Prête à partir, si un élément manque.
 | --- | --- | --- | --- |
 | Documentation et détecteur | à remplir | à remplir | à remplir |
 
-## 4. Les conditions, fournisseur par fournisseur
+## 4. Les conditions de chaque fournisseur de modèle
 
-| Fournisseur | Usages interdits | Âge | Pays | Lieu de traitement des données | Date de la version lue |
+| Fournisseur du modèle | Usages interdits | Âge | Pays | Lieu de traitement des données | Date de la version lue |
 | --- | --- | --- | --- | --- | --- |
-| Fournisseur principal : à remplir | à remplir | à remplir | à remplir | à remplir | à remplir |
-| Fournisseur de secours : à remplir | à remplir | à remplir | à remplir | à remplir | à remplir |
+| Fournisseur du modèle principal : à remplir | à remplir | à remplir | à remplir | à remplir | à remplir |
+| Fournisseur du modèle de secours : à remplir | à remplir | à remplir | à remplir | à remplir | à remplir |
 
 ## 5. Affiner ou héberger
 
 | Question | Réponse | Article | Certitude |
 | --- | --- | --- | --- |
-| Affinez-vous le modèle ? | Pas aujourd’hui. Le grand compte le demande, sur ses 2 000 discours | LD GPAI pt 59 à 61 | lignes directrices |
-| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin, avec des valeurs d’exemple : voir la pièce 9b. Notre lecture : Trois Mots ne deviendrait pas le fournisseur du modèle modifié. À refaire avec le modèle choisi | LD GPAI pt 60 | lignes directrices |
-| L’auteur du modèle a-t-il clairement exclu l’Union de sa licence ? | À lire avant de choisir : à remplir | LD GPAI pt 56 | lignes directrices |
+| Affinez-vous le modèle ? | Pas aujourd’hui. Le grand compte le demande, sur ses 2 000 discours | LD GPAI, section 3.2 (pt 59 à 61) | lignes directrices |
+| Le calcul d’affinage dépasse-t-il le tiers du calcul d’origine ? | Non, de très loin, sur un modèle d’exemple : voir la pièce 9b. Notre lecture : Trois Mots ne deviendrait pas le fournisseur du modèle modifié. À refaire avec le modèle choisi | LD GPAI, section 3.2 (pt 60) | lignes directrices |
+| La licence nous autorise-t-elle, nous, société de l’Union ? Sinon, un autre modèle | À lire avant de choisir : à remplir | La licence elle-même | à remplir |
+| L’auteur a-t-il clairement exclu l’Union ? Celui qui intègre quand même son modèle est considéré comme le fournisseur du modèle | À lire avant de choisir : à remplir | LD GPAI, section 3.1.3 (pt 56) | lignes directrices |
+| La licence est-elle vraiment libre : consulter, utiliser, modifier, redistribuer, sans seuil d’utilisateurs ni interdiction commerciale ? | À lire avant de choisir : à remplir | LD GPAI, section 4.2 | lignes directrices |
 | Qui marque les sorties d’un modèle hébergé chez vous ? | Trois Mots, seul | Art. 50, § 2 | texte |
 
 **Réponse au grand compte**

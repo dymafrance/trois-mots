@@ -1,17 +1,17 @@
-﻿Échéance;Ce qui change;Degré;Source à lire;Pièce ou fiche touchée;Ce qu’on fera ce jour-là;Client à prévenir ?;Responsable;Dernière lecture;Certitude
-Aide (à supprimer);Une phrase;ferme, attendu ou incertain;La page officielle, jamais un article de presse seul;Le numéro de la pièce à rouvrir;Un geste;Oui ou non, lequel;Une personne;La date réelle;texte, lignes directrices, projet ou notre lecture
-Chaque mois;Réglages, conditions et modèles de nos fournisseurs;ferme;Pages officielles du fournisseur;;;;;;
-Sans date (consultation close le 8 janvier 2027);Précisions de la Commission sur les contenus interdits (article 5) ajoutés en 2026;attendu;Page des lignes directrices de la Commission;;;;;;
-Sans date;Lignes finales sur le haut risque;attendu;Page des lignes directrices de la Commission;;;;;;
-Sans date;Lignes sur la modification substantielle et sur la chaîne de valeur;attendu;Page des lignes directrices de la Commission;;;;;;
-Sans date;Lignes communes AI Act et RGPD;incertain;CNIL et Commission;;;;;;
-2 février 2027;Détection commune entre signataires du code de marquage;attendu : engagement volontaire;Code de marquage de la Commission;;;;;;
-28 février 2027;Fin du délai donné aux organismes de normalisation pour les normes du haut risque. Des retards ont déjà eu lieu;incertain;Journal officiel de l’Union;;;;;;
-1er août 2027;Lignes de la Commission sur les produits réglementés de l’annexe I;attendu : échéance légale;Page des lignes directrices de la Commission;;;;;;
-2 août 2027;Bac à sable national opérationnel dans chaque État;"ferme pour la date du règlement ; incertain en France";CNIL et dossier du Sénat;;;;;;
-2 août 2027;Fin du délai des modèles à usage général lancés avant le 2 août 2025;ferme;AI Act Service Desk (Commission) et Journal officiel de l’Union;;;;;;
-2 décembre 2027;"Obligations du haut risque, annexe III ; article 25";ferme;AI Act Service Desk (Commission) et Journal officiel de l’Union;;;;;;
-11 décembre 2027;Cybersécurité des produits : le reste des obligations;ferme;Journal officiel de l’Union;;;;;;
-2 août 2028;Haut risque pour les produits réglementés, annexe I;ferme;AI Act Service Desk (Commission) et Journal officiel de l’Union;;;;;;
-Sans date;Lois françaises : autorités de contrôle et sanctions (projets n° 118 et n° 192);incertain;Dossiers du Sénat;;;;;;
-Sans date;Décisions de justice sur le droit d’auteur et l’IA;incertain;Sites des juridictions;;;;;;
+﻿Échéance;Ce qui change;Degré;Source à lire;Pièce ou fiche touchée;Ce qu’on fera ce jour-là;Client à prévenir ?;Responsable;Dernière lecture;Rien n’a bougé, vu le;Certitude
+Aide (à supprimer);Une phrase;ferme, attendu ou incertain;La page officielle, jamais un article de presse seul;Le numéro de la pièce à rouvrir;Un geste;Oui ou non, lequel;Une personne;La date réelle;La date, quand vous avez relu et que rien n’a changé;texte, lignes directrices, projet ou notre lecture
+Chaque mois;Réglages, conditions et versions du fournisseur du modèle;ferme;Pages officielles du fournisseur du modèle;;;;;;;
+Sans date (consultation close le 8 janvier 2027);Précisions de la Commission sur les contenus interdits (article 5) ajoutés en 2026;attendu;Page des lignes directrices de la Commission;;;;;;;
+Annoncées pour la fin de 2026;Lignes finales sur le haut risque;attendu;Page des lignes directrices de la Commission;;;;;;;
+Sans date;Lignes sur la modification substantielle et sur la chaîne de valeur;attendu;Page des lignes directrices de la Commission;;;;;;;
+Sans date;Lignes communes AI Act et RGPD;incertain;CNIL et Commission;;;;;;;
+2 février 2027;Détection commune entre signataires du code de marquage;attendu : engagement volontaire;Code de marquage de la Commission;;;;;;;
+28 février 2027;Fin du délai donné aux organismes de normalisation pour les normes du haut risque. Des retards ont déjà eu lieu;incertain;EUR-Lex (Journal officiel de l’Union);;;;;;;
+1er août 2027;Lignes de la Commission sur les produits réglementés de l’annexe I;attendu : échéance légale;Page des lignes directrices de la Commission;;;;;;;
+2 août 2027;Bac à sable national opérationnel dans chaque État;"ferme pour la date du règlement ; incertain en France";CNIL et dossier du Sénat;;;;;;;
+2 août 2027;Fin du délai des modèles à usage général lancés avant le 2 août 2025;ferme;EUR-Lex (Journal officiel de l’Union), puis AI Act Service Desk (Commission);;;;;;;
+2 décembre 2027;"Obligations du haut risque, annexe III ; article 25";ferme;EUR-Lex (Journal officiel de l’Union), puis AI Act Service Desk (Commission);;;;;;;
+11 décembre 2027;Cybersécurité des produits : le reste des obligations;ferme;EUR-Lex (Journal officiel de l’Union);;;;;;;
+2 août 2028;Haut risque pour les produits réglementés, annexe I;ferme;EUR-Lex (Journal officiel de l’Union), puis AI Act Service Desk (Commission);;;;;;;
+Sans date;Lois françaises : autorités de contrôle et sanctions (projets n° 118 et n° 192);incertain;Dossiers du Sénat;;;;;;;
+Sans date;Décisions de justice sur le droit d’auteur et l’IA;incertain;Sites des juridictions;;;;;;;
